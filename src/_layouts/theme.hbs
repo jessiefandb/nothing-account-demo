@@ -1,0 +1,44 @@
+<!doctype html>
+<html class="no-js __prototype" lang="{{site.lang}}">
+
+  <head>
+    <meta charset="utf-8">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{#theme.color}}
+    <meta name="theme-color" content="{{.}}">
+    {{/theme.color}}
+
+    <link rel="apple-touch-icon" href="{{appleTouchIcon}}">
+    <!-- Place favicon.ico in the root directory -->
+
+    {{#theme.googlefont}}
+    <link href="{{.}}" rel="stylesheet">
+    {{/theme.googlefont}}
+    <!--[if (gt IE 9)|!(IE)]><!--><script src="/assets/scripts/vendor/lazysizes.js" defer="defer"></script><!--<![endif]-->
+    <!--[if lte IE 9]><script src="/assets/scripts/vendor/lazysizes.js"></script><![endif]-->
+
+    <script>
+      window.lazySizesConfig = window.lazySizesConfig || {};
+      window.lazySizesConfig.customMedia = {
+        '--small': '(max-width: 576px)',
+        '--medium': '(max-width: 768px)',
+        '--large': '(max-width: 992px)',
+        '--xlarge': '(max-width: 1200px)',
+        '--xxlarge': '(max-width: 992px)',
+      };
+    </script>
+  </head>
+
+  <body class="bg-dark">
+    <!--[if IE]>
+      <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+
+    <!-- Add your site or application content here -->
+    {{{ content }}}
+
+  </body>
+
+</html>

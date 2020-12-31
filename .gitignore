@@ -1,0 +1,14 @@
+theme/config.yml
+_site
+node_modules
+htmls
+debug
+build
+dist
+.DS_Store
+theme/*.sh
+.sass-cache/
+src/pages/demo
+yarn-error.log
+relx-shopify
+*.LICENSE.txt
