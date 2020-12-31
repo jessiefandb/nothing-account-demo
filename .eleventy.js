@@ -2,6 +2,7 @@ module.exports = function(eleventyConfig) {
   // Add a filter using the Config API
   // eleventyConfig.addFilter( "myFilter", function() {})
   eleventyConfig.addWatchTarget("./src/views/")
+  eleventyConfig.addPassthroughCopy({'src/styles': 'styles'})
 
   // You can return your Config object (optional).
   return {
