@@ -1,4 +1,5 @@
 theme/config.yml
+_compiled
 _site
 node_modules
 htmls

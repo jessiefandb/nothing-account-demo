@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="no-js __prototype" lang="{{site.lang}}">
+<html class="no-js __prototype" lang="{{settings.lang}}">
 
   <head>
     <meta charset="utf-8">
@@ -16,9 +16,8 @@
     {{#theme.googlefont}}
     <link href="{{.}}" rel="stylesheet">
     {{/theme.googlefont}}
-    <link rel="stylesheet" href="{{ url '/styles/index.css' }}">
-    <!--[if (gt IE 9)|!(IE)]><!--><script src="/assets/scripts/vendor/lazysizes.js" defer="defer"></script><!--<![endif]-->
-    <!--[if lte IE 9]><script src="/assets/scripts/vendor/lazysizes.js"></script><![endif]-->
+    <link rel="stylesheet" href="{{ url '/assets/index.css' }}">
+    <script src="{{ url '/assets/scripts/vendor/lazysizes.js'}}" defer="defer"></script>
 
     <script>
       window.lazySizesConfig = window.lazySizesConfig || {};
@@ -32,14 +31,60 @@
     </script>
   </head>
 
-  <body class="bg-dark">
+  <body class="bg-light">
     <!--[if IE]>
       <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
     <![endif]-->
-
-    <!-- Add your site or application content here -->
+    {{> 'components/header' }}
     {{{ content }}}
-
+    <aside>
+      <div class="modal" id="nav-modal" tabindex="-1" aria-labelledby="nav-modal-label" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+          <div class="modal-content bg-dark text-white">
+            <div class="modal-header">
+              <h5 class="modal-title" id="nav-modal-label">Nothing</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="d-flex h-100 justify-content-center align-items-center">
+                <nav class="text-center">
+                  <ul class="nav flex-column">
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">Careers</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">Newsroom</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">Contact</a>
+                    </li>
+                  </ul>
+                  <ul class="nav flex-column small mt-8">
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">Subscribe to our newsletter</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">Privacy policy</a>
+                    </li>
+                    <li class="nav-item d-flex justify-content-center">
+                      <a class="nav-link" href="#">
+                        <%=require('html-loader!assets/fonts/svgs/icons/instagram.svg')%>
+                      </a>
+                      <a class="nav-link" href="#">
+                        <%=require('html-loader!assets/fonts/svgs/icons/twitter.svg')%>
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
   </body>
 
 </html>
