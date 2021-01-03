@@ -1,3 +1,4 @@
-require('./index.scss')
-var Bootstrap = require('bootstrap')
-console.log('....')
+require('@layouts/theme.js')
+const logerr = '.......we are using typescript'
+console.log(logerr)
+console.log(logerr)
