@@ -1,4 +1,5 @@
 require('dotenv').config()
+const _ = require('lodash')
 // const contentful = require("contentful")
 // const client = contentful.createClient({
 //   // This is the space ID. A space is like a project folder in Contentful terms
@@ -80,22 +81,26 @@ module.exports = async () => {
         query: `{
           homepageCollection(locale: "${locale.code}") {
             items {
-              sys {
-                id
-                spaceId
-                environmentId
-                publishedAt
-                firstPublishedAt
-                publishedVersion
-              }
-              title
               banner {
                 image {
-                  url
-                }
-                desktopImage {
+                  title
+                  description
+                  contentType
+                  fileName
                   size
                   url
+                  width
+                  height
+                }
+                desktopImage {
+                  title
+                  description
+                  contentType
+                  fileName
+                  size
+                  url
+                  width
+                  height
                 }
                 overline
                 title
@@ -105,7 +110,7 @@ module.exports = async () => {
                 primaryLinkText
                 secondaryLinkText
                 desktopContentPosition
-              }
+              } 
             } 
           }
         }`
@@ -131,11 +136,20 @@ module.exports = async () => {
     }))
       .then(function (response) {
         const formated = response.map(function (content) {
-          console.log('...homepage...')
-          console.log(content.data.homepageCollection.items)
+          let banner = content.data.homepageCollection.items[0].banner
+          // console.log(banner.leadGraph.json.content)
+          banner.leadGraph = banner.leadGraph && _.get(banner, 'leadGraph.json.content[0].content[0].value')
+          const map = {
+            'top': 'align-items-md-start',
+            'center': 'align-items-md-start',
+            'bottom': 'align-items-md-start'
+          }
+          const key = banner.desktopContentPosition ? banner.desktopContentPosition.toLowerCase() : 'top'
+          banner.desktopContentPosition = map[key]
+
           return {
             locale: content.locale,
-            data: content.data.homepageCollection.items[0]
+            data: { banner: banner }
           }
         })
         console.log('..........cms data')
