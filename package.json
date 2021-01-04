@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "eleventy --watch --serve --port=8081",
+    "develop": "yarn run develop:11ty & yarn run develop:webpack",
+    "develop:11ty": "eleventy --watch --serve --port=8081",
     "develop:webpack": "webpack --watch --config webpack.common.config.js --output-path=./_compiled",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -18,6 +19,7 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^0.11.1",
+    "@11ty/eleventy-cache-assets": "^2.0.4",
     "autoprefixer": "^10.1.0",
     "contentful": "^8.1.6",
     "css-loader": "^5.0.1",
@@ -25,6 +27,7 @@
     "dotenv": "^8.2.0",
     "fibers": "^5.0.0",
     "mini-css-extract-plugin": "^1.3.3",
+    "node-fetch": "^2.6.1",
     "postcss": "^8.2.2",
     "postcss-assets": "^5.0.0",
     "postcss-color-function": "^4.1.0",

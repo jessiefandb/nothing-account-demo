@@ -1,22 +1,22 @@
-@import "../../node_modules/bootstrap/scss/functions";
-@import "../styles/variables";
-@import "../styles/utilities";
+@import "../../../node_modules/bootstrap/scss/functions";
+@import "../../styles/variables";
+@import "../../styles/utilities";
 
-@import "../../node_modules/bootstrap/scss/bootstrap";
-@import "../styles/helpers";
-@import "../styles/appendix";
+@import "../../../node_modules/bootstrap/scss/bootstrap";
+@import "../../styles/helpers";
+@import "../../styles/appendix";
 
 // @import "sections/header/with-mega-dropdown";
 // @import "sections/sidebar/cart";
 // @import "sections/announcement/redirect-store/redirect-store";
 
-@import "../styles/header";
-@import "../styles/footer";
-@import "../styles/404";
-@import "../styles/article";
-@import "../styles/policy";
-@import "../styles/challenge";
-@import "../styles/loading";
+@import "../../styles/header";
+@import "../../styles/footer";
+@import "../../styles/404";
+@import "../../styles/article";
+@import "../../styles/policy";
+@import "../../styles/challenge";
+@import "../../styles/loading";
 
 .message-toast {
   position: fixed;

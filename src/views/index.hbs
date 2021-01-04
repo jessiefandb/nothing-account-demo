@@ -1,17 +1,20 @@
 ---
 title: Homepage
-layout: theme.hbs
+layout: default
+pagination:
+  data: cms
+  size: 1
+  alias: page
+permalink: "{{ slug page.locale.code }}/index.html"
 ---
 
 {{#> layout}}
 <main class="main templates" role="main" id="root">
   {{> 'sections/call-to-action/subscribe-or-follow-us' }}
-  {{#with cms.data.homepageCollection}}
-    {{#each items}}
-      {{title}}
-      <p>{{ banner.overline }}</p>
-      <h1>{{ banner.title }}</h1>
-    {{/each}}
+  {{#with page.data}}
+    {{title}}
+    <p>{{ banner.overline }}</p>
+    <h1>{{ banner.title }}</h1>
   {{/with}}
 </main>
 

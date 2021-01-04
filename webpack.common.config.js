@@ -70,6 +70,7 @@ module.exports = function (env, argv) {
   console.log(entries)
 
   var webpackConfig = {
+    watch: true,
     mode: 'development',
     entry: entries,
     context: path.resolve(__dirname, 'src'),

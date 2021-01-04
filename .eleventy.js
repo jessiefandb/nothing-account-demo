@@ -9,8 +9,14 @@ module.exports = function(eleventyConfig) {
   });
 
   eleventyConfig.addWatchTarget("./src/views/")
+  // index.css index.js → _site/assets/
   eleventyConfig.addPassthroughCopy({'_compiled': 'assets'})
-  eleventyConfig.addPassthroughCopy({'src/scripts/vendor': 'assets/scripts/vendor'})
+  // src/scripts/vendor/*.js → _site/assets/*.js
+  eleventyConfig.addPassthroughCopy({'src/scripts/vendor': 'assets'})
+
+  // 设置 layout 的别名
+  eleventyConfig.addLayoutAlias('default', 'default/theme.hbs')
+
 
   // You can return your Config object (optional).
   return {

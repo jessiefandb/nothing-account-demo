@@ -1,0 +1,12 @@
+{
+  "locales": [
+    {
+      "lang": "en-US",
+      "name": "English"
+    },
+    {
+      "lang": "zh-CN",
+      "name": "简体中文"
+    }
+  ]
+}

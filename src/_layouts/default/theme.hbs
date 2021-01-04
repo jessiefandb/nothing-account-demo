@@ -17,7 +17,7 @@
     <link href="{{.}}" rel="stylesheet">
     {{/theme.googlefont}}
     <link rel="stylesheet" href="{{ url '/assets/index.css' }}">
-    <script src="{{ url '/assets/scripts/vendor/lazysizes.js'}}" defer="defer"></script>
+    <script src="{{ url '/assets/lazysizes.js'}}" defer="defer"></script>
 
     <script>
       window.lazySizesConfig = window.lazySizesConfig || {};
@@ -35,7 +35,7 @@
     <!--[if IE]>
       <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
     <![endif]-->
-    {{> 'components/header' }}
+    {{> 'sections/headers/header' }}
     {{{ content }}}
     <aside>
       <div class="modal" id="nav-modal" tabindex="-1" aria-labelledby="nav-modal-label" aria-hidden="true">
