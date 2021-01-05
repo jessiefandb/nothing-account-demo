@@ -99,6 +99,11 @@ module.exports = async () => {
     console.log('..............')
     // const res = await requestWithFetch(params, locale)
     const res = await requestWithCache(params, locale)
+    if (locale.default) {
+      const duplicated = JSON.parse(JSON.stringify(res))
+      duplicated.locale.code = ''
+      result.push(duplicated)
+    }
     result.push(res)
     console.log(res)
   }
