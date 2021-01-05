@@ -7,7 +7,7 @@
     "develop": "yarn run develop:11ty & yarn run develop:webpack",
     "develop:11ty": "eleventy --watch --serve --port=8081",
     "develop:webpack": "webpack --watch --config webpack.common.config.js --output-path=./_compiled",
-    "build": "yarn run build:11ty & yarn run build:webpack",
+    "build": "yarn run build:webpack && yarn run build:11ty",
     "build:11ty": "eleventy",
     "build:webpack": "webpack --config webpack.production.config.js --output-path=./_compiled",
     "test": "echo \"Error: no test specified\" && exit 1"
