@@ -18,7 +18,7 @@ function format (data) {
 module.exports = async () => {
   return client.getLocales()
     .then((response) => {
-      console.log(format(response))
+      // console.log(format(response))
       return format(response)
     })
     .catch(console.error)

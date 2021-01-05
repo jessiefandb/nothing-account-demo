@@ -23,193 +23,150 @@ const _ = require('lodash')
 // }
 // https://www.11ty.dev/docs/plugins/cache/
 const cache = require('@11ty/eleventy-cache-assets')
-const getLocales = require('./locales')
-// const fetch = require('node-fetch')
+const getLocales = require('../../locales')
+const fetch = require('node-fetch')
 const space = process.env.CTFL_SPACE
 const token = process.env.CTFL_ACCESSTOKEN
 // const environment = 'published'
 
-module.exports = async () => {
-  // const fetched = await fetch(`https://graphql.contentful.com/content/v1/spaces/${space}`, {
-  //   method: 'post',
-  //   headers: {
-  //     'Content-Type': 'application/json',
-  //     Accept: 'application/json',
-  //     Authorization: `Bearer ${token}`
-  //   },
-  //   body: JSON.stringify({
-  //     query: `{
-  //       homepageCollection {
-  //         items {
-  //           sys {
-  //             id
-  //             spaceId
-  //             environmentId
-  //             publishedAt
-  //             firstPublishedAt
-  //             publishedVersion
-  //           }
-  //           title
-  //           banner {
-  //             image {
-  //               url
-  //             }
-  //             desktopImage {
-  //               size
-  //               url
-  //             }
-  //             overline
-  //             title
-  //             leadGraph {
-  //               json
-  //             }
-  //             primaryLinkText
-  //             secondaryLinkText
-  //             desktopContentPosition
-  //           }
-  //         } 
-  //       }
-  //     }`
-  //   })
-  // })
+function getParams (localeCode) {
+  const query = JSON.stringify({
+    query: `{
+      homepageCollection(locale: "${localeCode}") {
+        items {
+          banner {
+            image {
+              title
+              description
+              contentType
+              fileName
+              size
+              url
+              width
+              height
+            }
+            desktopImage {
+              title
+              description
+              contentType
+              fileName
+              size
+              url
+              width
+              height
+            }
+            overline
+            title
+            leadGraph {
+              json
+            }
+            primaryLinkText
+            secondaryLinkText
+            desktopContentPosition
+          } 
+        } 
+      }
+    }`
+  })
 
-  try {
-    const locales = await getLocales()
-    return Promise.all(locales.map(async (locale) => {
-      console.log('...........code')
-      const query = JSON.stringify({
-        query: `{
-          homepageCollection(locale: "${locale.code}") {
-            items {
-              banner {
-                image {
-                  title
-                  description
-                  contentType
-                  fileName
-                  size
-                  url
-                  width
-                  height
-                }
-                desktopImage {
-                  title
-                  description
-                  contentType
-                  fileName
-                  size
-                  url
-                  width
-                  height
-                }
-                overline
-                title
-                leadGraph {
-                  json
-                }
-                primaryLinkText
-                secondaryLinkText
-                desktopContentPosition
-              } 
-            } 
-          }
-        }`
-      })
+  const url = localeCode ? `https://graphql.contentful.com/content/v1/spaces/${space}?locale=${localeCode}` : `https://graphql.contentful.com/content/v1/spaces/${space}`
 
-      const collectionByLocale = await cache(`https://graphql.contentful.com/content/v1/spaces/${space}?locale=${locale.code}`, {
-        duration: '30m',
-        type: 'json',
-        fetchOptions: {
-          method: 'post',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-            Authorization: `Bearer ${token}`
-          },
-          body: query
-        }
-      })
-      collectionByLocale.locale = locale
-      console.log(collectionByLocale)
+  const options = {
+    method: 'post',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      Authorization: `Bearer ${token}`
+    },
+    body: query
+  }
 
-      return collectionByLocale
-    }))
-      .then(function (response) {
-        const formated = response.map(function (content) {
-          let banner = content.data.homepageCollection.items[0].banner
-          // console.log(banner.leadGraph.json.content)
-          banner.leadGraph = banner.leadGraph && _.get(banner, 'leadGraph.json.content[0].content[0].value')
-          const map = {
-            'top': 'align-items-md-start',
-            'center': 'align-items-md-start',
-            'bottom': 'align-items-md-start'
-          }
-          const key = banner.desktopContentPosition ? banner.desktopContentPosition.toLowerCase() : 'top'
-          banner.desktopContentPosition = map[key]
-
-          return {
-            locale: content.locale,
-            data: { banner: banner }
-          }
-        })
-        console.log('..........cms data')
-        console.log(formated)
-        return formated
-      })
-
-    // const response = await cache(`https://graphql.contentful.com/content/v1/spaces/${space}`, {
-    //   duration: '30m',
-    //   type: 'json',
-    //   fetchOptions: {
-    //     method: 'post',
-    //     headers: {
-    //       'Content-Type': 'application/json',
-    //       Accept: 'application/json',
-    //       Authorization: `Bearer ${token}`
-    //     },
-    //     body: JSON.stringify({
-    //       query: `{
-    //         homepageCollection {
-    //           items {
-    //             sys {
-    //               id
-    //               spaceId
-    //               environmentId
-    //               publishedAt
-    //               firstPublishedAt
-    //               publishedVersion
-    //             }
-    //             title
-    //             banner {
-    //               image {
-    //                 url
-    //               }
-    //               desktopImage {
-    //                 size
-    //                 url
-    //               }
-    //               overline
-    //               title
-    //               leadGraph {
-    //                 json
-    //               }
-    //               primaryLinkText
-    //               secondaryLinkText
-    //               desktopContentPosition
-    //             }
-    //           } 
-    //         }
-    //       }`
-    //     })
-    //   }
-    // })
-
-    // response.data.homepageCollection.items.map(function (homepage) {
-
-    // })
-
-    // return response
-  } catch (err) {
-    console.error(err)
+  return {
+    url: url,
+    query: query,
+    options: options
   }
 }
+
+module.exports = async () => {
+  const locales = await getLocales()
+
+  const result = []
+
+  for (let i = 0, locale; i < locales.length; i++) {
+    locale = locales[i]
+    const params = getParams(locale.code)
+    console.log('..............')
+    // const res = await requestWithFetch(params, locale)
+    const res = await requestWithCache(params, locale)
+    result.push(res)
+    console.log(res)
+  }
+
+  return result
+}
+
+function formatHomepage (item, locale) {
+  const banner = item.banner
+  // console.log(banner.leadGraph.json.content)
+  banner.leadGraph = banner.leadGraph && _.get(banner, 'leadGraph.json.content[0].content[0].value')
+  const map = {
+    top: 'align-items-md-start',
+    center: 'align-items-md-start',
+    bottom: 'align-items-md-start'
+  }
+  const key = banner.desktopContentPosition ? banner.desktopContentPosition.toLowerCase() : 'top'
+  banner.desktopContentPosition = map[key]
+
+  return {
+    locale: locale,
+    data: { banner: banner }
+  }
+}
+
+async function requestWithFetch (params, locale) {
+  const fetched = await fetch(params.url, params.options)
+  console.log('..............')
+  const res = await fetched.json()
+  const formated = formatHomepage(res.data.homepageCollection.items[0], locale)
+  return formated
+}
+
+async function requestWithCache (params, locale) {
+  return await cache(params.url, {
+    duration: '30m',
+    // 如果使用 type: 'json' 有数据缓存出错的 bug
+    type: 'text',
+    fetchOptions: params.options
+  }).then(function (dataByLocale) {
+    const json = JSON.parse(dataByLocale)
+    const formated = formatHomepage(json.data.homepageCollection.items[0], locale)
+    return formated
+  })
+}
+
+// const fetched = await fetch(fetchUrl, fetchOptions)
+
+// try {
+//   const locales = await getLocales()
+//   return Promise.all(locales.map(async (locale) => {
+//     const params = getParams(locale.code)
+
+//     const collectionByLocale = await cache(params.url, {
+//       duration: '30m',
+//       type: 'json',
+//       fetchOptions: params.options
+//     })
+//     collectionByLocale.locale = locale
+
+//     return collectionByLocale
+//   }))
+//     .then(function (response) {
+//       const formated = response.map(function (content) {
+//         return formatHomepage(content.data.homepageCollection.items[0], content.locale)
+//       })
+//       return formated
+//     })
+// } catch (err) {
+//   console.error(err)
+// }
