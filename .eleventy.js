@@ -21,6 +21,7 @@ module.exports = function(eleventyConfig) {
   // You can return your Config object (optional).
   return {
     templateFormats: ['html', 'liquid', 'njk', 'md', 'hbs'],
+    jsDataFileSuffix: '.data',
     dir: {
       input: "src/views",
       data: '../_data',

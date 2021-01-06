@@ -4,13 +4,13 @@ layout: default
 pagination:
   data: home
   size: 1
-  alias: page
-permalink: "{{ slug page.locale.code }}/index.html"
+  alias: tpl
+permalink: "{{ slug tpl.locale.code }}/index.html"
 ---
 
 {{#> layout}}
 <main class="main templates" role="main" id="root">
-  {{#with page.data.banner}}
+  {{#with tpl.data.banner}}
     <div class="bg-light">
       <div class="container-topic px-0">
         <div class="h-7 h-lg-10 img-wrapper rigid-wrapper card rounded-0 border-0">
