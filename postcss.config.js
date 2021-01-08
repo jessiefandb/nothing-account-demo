@@ -1,10 +1,10 @@
 'use strict'
-var assets = require('postcss-assets')
+const assets = require('postcss-assets')
 // var url = require('postcss-url')
 
 // plugins 需要严格保持顺序
 
-var plugins = [
+const plugins = [
   require('autoprefixer'),
   // https://github.com/postcss/postcss-color-function
   require('postcss-color-function')(),
