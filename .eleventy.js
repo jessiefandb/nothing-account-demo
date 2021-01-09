@@ -6,7 +6,11 @@ module.exports = function(eleventyConfig) {
   // eleventyConfig.addFilter( "myFilter", function() {})
   eleventyConfig.addHandlebarsHelper("inline", function(filepath) { 
     return fs.readFileSync(path.join(__dirname, 'src/assets', filepath), 'utf8')
-  });
+  })
+
+  eleventyConfig.addHandlebarsHelper("json", function(obj) { 
+    return JSON.stringify(obj)
+  })
 
   eleventyConfig.addWatchTarget("./src/views/")
   // index.css index.js → _site/assets/

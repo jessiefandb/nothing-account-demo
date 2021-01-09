@@ -1,9 +1,25 @@
 ---
 title: Homepage
 layout: default
-permalink: "posts/index.html"
+# 将所有博客文章按照国家/地区及 URL 分页
+pagination:
+  data: posts
+  size: 1
+  alias: post
+permalink: "{{ slug post.node._meta.lang }}/posts/{{ slug post.node._meta.uid }}/index.html"
 ---
 
 <main>
-  {{ dataname }}
+  <div class="container">
+    <div class="row">
+      <div class="offset-md-2 col-md-8">
+        <article>
+          {{#each post.node.title }}
+          <h1>{{text}}</h1>
+          {{/each}}
+          {{{ post.node.content_html }}}
+        </article>
+      </div>
+    </div>
+  </div>
 </main>
