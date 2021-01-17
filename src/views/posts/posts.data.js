@@ -1,20 +1,7 @@
-require('dotenv').config()
 const _ = require('lodash')
-const InMemoryCache = require("apollo-cache-inmemory").InMemoryCache
-const ApolloClient = require("apollo-client").ApolloClient
+const client = require('../../_server/client')
 const gql = require("graphql-tag")
-const PrismicLink = require("apollo-link-prismic").PrismicLink
 const PrismicDOM = require('prismic-dom')
-
-const client = new ApolloClient({
-  link: PrismicLink({
-    uri: process.env.PRISMIC_GRAPHQL_ENDPOINT,
-    accessToken: process.env.PRISMIC_ACCESSTOKEN
-  }),
-  cache: new InMemoryCache({
-    // resultCaching: false
-  })
-})
 
 const posts = client.query({
   query: gql` {

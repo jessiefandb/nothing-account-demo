@@ -1,0 +1,20 @@
+---
+title: Ordinary Page
+layout: default
+# 将所有博客文章按照国家/地区及 URL 分页
+pagination:
+  data: pages
+  size: 1
+  alias: page
+permalink: "{{ slug page.node._meta.lang }}/pages/{{ slug page.node._meta.uid }}/index.html"
+---
+
+<main>
+  <div class="container">
+    <div class="row">
+      <div class="offset-md-2 col-md-8">
+        {{ page.seo.page_title }}
+      </div>
+    </div>
+  </div>
+</main>
