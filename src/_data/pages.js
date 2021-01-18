@@ -3,29 +3,25 @@ const client = require('../_server/client')
 const gql = require("graphql-tag")
 const format = require('../_server/prismic/format')
 
+const fragment = gql`
+	fragment StackedImage on PageBodyStacked_image_text {
+	  type
+	  primary {
+	    title
+	    lead_graph
+	  }
+	}
+`
+
 const schema = gql`{
-	allPages {
+  allPages {
     edges {
       node {
-        body1 {
-          __typename
-          ...on PageBody1Seo {
-            type
-            primary {
-              page_title
-              page_description
-              page_image
-            }
-          }
-        }
+        page_title
+        page_description
+        page_image
         body {
-          ...on PageBodyBanner_with_background {
-            type
-            primary {
-              title_of_banner
-            }
-          }
-          ...on PageBodyStacked_image_text {
+					...on PageBodyStacked_image_text {
             type
             primary {
               title
@@ -34,7 +30,7 @@ const schema = gql`{
           }
           __typename
         }
-        _meta {
+      	_meta {
           uid
           lang
           alternateLanguages {
@@ -47,11 +43,15 @@ const schema = gql`{
 }
 `
 
-const pages = client.query({ query: schema })
+// client.readFragment({ fragment: fragment })
+
+const pages = client
+	.query({ query: schema })
   .then(response => {
     const obj = _.get(response, 'data.allPages')
-    console.log(response)
-    return format(obj.edges)
+		const result = format.pages(obj.edges)
+    // console.log(JSON.stringify(result, null, 2))
+    return result
   }).catch(error => {
     console.error(error)
   })

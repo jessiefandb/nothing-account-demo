@@ -1,11 +1,13 @@
 const _ = require('lodash')
+const PrismicDOM = require('prismic-dom')
 
 const format = {
   pages: function (edges) {
+    console.log('...........')
+    console.log(edges)
     return edges.map(node => {
-      return {
-        seo: formatSEO(_.get(node, 'body1[0]'))
-      }
+      node.page_description = PrismicDOM.RichText.asText(node.page_description)
+      return node
     })
   },
 
@@ -16,10 +18,10 @@ const format = {
 
 function formatSEO (data) {
   return {
-    page_title: _.get(data, 'primary.page_title[0].text'),
-    page_description: _.get(data, 'primary.page_description[0].text'),
+    page_title: _.get(data, 'page_title[0].text'),
+    page_description: _.get(data, 'page_description[0].text'),
     page_image: {
-      url: _.get(data, 'primary.page_image.url')
+      url: _.get(data, 'page_image.url')
     }
   }
 }
