@@ -96,7 +96,6 @@ module.exports = async () => {
   for (let i = 0, locale; i < locales.length; i++) {
     locale = locales[i]
     const params = getParams(locale.code)
-    console.log('..............')
     // const res = await requestWithFetch(params, locale)
     const res = await requestWithCache(params, locale)
     if (locale.default) {

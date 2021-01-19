@@ -2,8 +2,24 @@ const fs = require('fs')
 const path = require('path')
 
 module.exports = function(eleventyConfig) {
-  // Add a filter using the Config API
-  // eleventyConfig.addFilter( "myFilter", function() {})
+  // setUseGitIgnore 和 addWatchTarget 这两个要配合使用
+  // https://www.11ty.dev/docs/ignores/
+  eleventyConfig.setUseGitIgnore(false)
+  // 额外监视 _compiled 下的 js 和 css文件，触发构建及浏览器重载
+  eleventyConfig.addWatchTarget('./_compiled')
+
+  // index.css index.js → _site/assets/
+  eleventyConfig.addPassthroughCopy({
+    '_compiled': 'assets',
+    'src/scripts/vendor': 'assets/scripts/vendor',
+    'src/assets': 'assets'
+  })
+  // src/scripts/vendor/*.js → _site/assets/*.js
+  // eleventyConfig.addPassthroughCopy({'src/scripts/vendor': 'assets'})
+
+  // 设置 layout 的别名
+  eleventyConfig.addLayoutAlias('default', 'default/theme.hbs')
+
   eleventyConfig.addHandlebarsHelper("inline", function(filepath) { 
     return fs.readFileSync(path.join(__dirname, 'src/assets', filepath), 'utf8')
   })
@@ -11,16 +27,6 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addHandlebarsHelper("json", function(obj) { 
     return JSON.stringify(obj)
   })
-
-  eleventyConfig.addWatchTarget("./src/views/")
-  // index.css index.js → _site/assets/
-  eleventyConfig.addPassthroughCopy({'_compiled': 'assets'})
-  // src/scripts/vendor/*.js → _site/assets/*.js
-  eleventyConfig.addPassthroughCopy({'src/scripts/vendor': 'assets'})
-
-  // 设置 layout 的别名
-  eleventyConfig.addLayoutAlias('default', 'default/theme.hbs')
-
 
   // You can return your Config object (optional).
   return {

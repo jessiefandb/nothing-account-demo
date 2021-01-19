@@ -5,9 +5,9 @@ const format = {
   pages: function (edges) {
     console.log('...........')
     console.log(edges)
-    return edges.map(node => {
-      node.page_description = PrismicDOM.RichText.asText(node.page_description)
-      return node
+    return edges.map(edge => {
+      const node = edge.node
+      return Object.assign({}, formatSEO(node), formatMeta(node), formatSections(node))
     })
   },
 
@@ -16,13 +16,36 @@ const format = {
   }
 }
 
-function formatSEO (data) {
-  return {
-    page_title: _.get(data, 'page_title[0].text'),
-    page_description: _.get(data, 'page_description[0].text'),
-    page_image: {
-      url: _.get(data, 'page_image.url')
+function formatSections (node) {
+  const sections = node.body.map(slice => {
+    if (slice.type === 'stacked_image_text') {
+      return {
+        stacked_image_text: true,
+        title: _.get(slice, 'primary.title[0].text'),
+        lead_graph: PrismicDOM.RichText.asText(slice.primary.lead_graph),
+        lead_graph_html: PrismicDOM.RichText.asHtml(slice.primary.lead_graph),
+        image: _.get(slice, 'primary.image')
+      }
     }
+    return {}
+  })
+
+  return { sections: sections }
+}
+
+function formatMeta (node) {
+  return {
+    handle: node._meta.uid,
+    lang: node._meta.lang,
+    alternates: node._meta.alternateLanguages
+  }
+}
+
+function formatSEO (node) {
+  return {
+    page_title: _.get(node, 'page_title[0].text'),
+    page_description: _.get(node, 'page_description[0].text'),
+    page_image: node.page_image
   }
 }
 

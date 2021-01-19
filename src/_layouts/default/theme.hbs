@@ -17,8 +17,10 @@
     <link href="{{.}}" rel="stylesheet">
     {{/theme.googlefont}}
     <link rel="stylesheet" href="{{ url '/assets/index.css' }}">
-    <script src="{{ url '/assets/lazysizes.js'}}" async></script>
-    <script src="{{ url '/assets/index.js'}}" defer="defer"></script>
+    <script src="{{ url '/assets/scripts/vendor/lazysizes.js'}}" async></script>
+    {{#script}}
+      <script src="{{.}}" defer="defer"></script>
+    {{/script}}
     <script>
       window.lazySizesConfig = window.lazySizesConfig || {};
       window.lazySizesConfig.customMedia = {

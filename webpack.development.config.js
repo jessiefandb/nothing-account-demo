@@ -7,18 +7,18 @@ const __ = require('lodash')
 
 // 将所有入口文件自动整理成 [路径名：文件路径] 键值对
 function getEntry () {
-  var files = glob.sync(path.join(__dirname, 'src/views/**/index.js'))
-  var entries = {}
-  var entry, chunkname
+  const files = glob.sync(path.join(__dirname, 'src/views/**/index.js'))
+  const entries = {}
+  let entry, chunkname
 
-  for (var i = 0; i < files.length; i++) {
+  for (let i = 0; i < files.length; i++) {
     entry = path.normalize(files[i])
     chunkname = path.relative(path.resolve(__dirname, 'src/views'), entry)
     // chunkname的形式为'demo/entry'，其中包含了入口文件的路径信息和文件后缀信息，这样打包后的文件会按照指定路径直接写入到output指定文件夹下
     // 去掉了后缀
     // 将 chunkname 中的路径符号都替换为 -
     // chunkname = chunkname.replace(/\.js$/, '').replace(new RegExp(path.sep, 'g'), '-')
-    chunkname = chunkname.replace(/\.js$/, '').split(path.sep).join('-')
+    chunkname = chunkname.replace(/\.js$/, '')
     //  此配置中只有允许有一个入口文件
     entries[chunkname] = entry
   }
@@ -26,30 +26,30 @@ function getEntry () {
 }
 
 module.exports = function (env, argv) {
-  var _ = {
+  const _ = {
     // 公共js文件的chunk name
     vendor: 'assets/scripts/vendor',
     htmlPath: __.get(argv, 'outputPath') || '_compiled',
     dist: __.get(argv, 'outputPath') || '_compiled'
   }
 
-  var entries = {}
+  let entries = {}
   // 是否传入了入口文件
-  let = entryArgv = __.get(argv, 'entry')
+  const entryArgv = __.get(argv, 'entry')
 
-  console.log(argv)
-  console.log(_)
+  // console.log(argv)
+  // console.log(_)
 
   // 如果没有传入入口文件, 那么获取所有入口文件
   if (entryArgv) {
     // 截取未 cook 的参数
-    for (var i = 0, entry, chunkname; i < entryArgv.length; i++) {
+    for (let i = 0, entry, chunkname; i < entryArgv.length; i++) {
       entry = entryArgv[i]
       if (entry.indexOf('/index.js') !== -1) {
         // 将处理过的参数干掉, 否则 webpack 会重复 cook 参数
         // entryArgv.splice(i, 1)
         // i--
-        
+
         entry = path.normalize(path.join(__dirname, entry))
         chunkname = path.relative(path.resolve(__dirname, 'src/views'), entry)
         // chunkname的形式为'demo/entry'，其中包含了入口文件的路径信息和文件后缀信息，这样打包后的文件会按照指定路径直接写入到output指定文件夹下
@@ -62,14 +62,11 @@ module.exports = function (env, argv) {
     }
     // 将处理过的参数干掉, 否则 webpack 会重复 cook 参数
     argv.entry = undefined
-
   } else {
     entries = getEntry()
   }
 
-  console.log(entries)
-
-  var webpackConfig = {
+  const webpackConfig = {
     watch: true,
     mode: 'development',
     entry: entries,
@@ -90,10 +87,11 @@ module.exports = function (env, argv) {
       // 设置优先于node模块的查找路径
       modules: [path.resolve(__dirname, 'src'), 'node_modules'],
       alias: {
-        '@views': path.resolve(__dirname, 'src/views'),
         '@assets': path.resolve(__dirname, 'src/assets'),
+        '@widgets': path.resolve(__dirname, 'src/widgets'),
+        '@snippets': path.resolve(__dirname, 'src/_includes/snippets'),
         '@layouts': path.resolve(__dirname, 'src/_layouts'),
-        '@includes': path.resolve(__dirname, 'src/_includes'),
+        '@sections': path.resolve(__dirname, 'src/_includes/sections')
       }
     },
 
@@ -103,21 +101,28 @@ module.exports = function (env, argv) {
         // 例如: background-image: url(~/assets/)
         // [参考链接](https://github.com/bholloway/resolve-url-loader/issues/5)
         {
-          test: /\.(jpe?g|png|gif|svg|ico)$/i,
+          test: /\.(jpeg|jpg|png|gif|svg|ico)$/i,
           // 指定仅处理images文件夹下的指定文件类型
           include: path.resolve(__dirname, 'src/assets/images'),
           use: {
             loader: 'file-loader',
             // 另外还有一个 url-loader 可以设定，当图片小于某个情况时，可以以base64的形式嵌入到样式文件中
             options: {
-              context: path.resolve(__dirname, 'src'),  // 指定图片路径所相对的根路径，如果未设定此值，那么 name 中path所保存的路径将会从项目根目录开始
+              context: path.resolve(__dirname, 'src'), // 指定图片路径所相对的根路径，如果未设定此值，那么 name 中path所保存的路径将会从项目根目录开始
               // name: _.production ? '[path][name].[sha512:hash:base64:8].[ext]' : '[path][name].[ext]'
               // name: '[path][name].[ext]'
               emitFile: true,
               name:
                 function (pathname) {
-                  var name = path.relative(path.resolve(__dirname, 'src/assets/images'), pathname).split(path.sep).join('-')
-                  return name
+                  if (webpackConfig.mode === 'development') {
+                    // 调整输出路径 src/assets/images/dir/dir/image.jpg → assets/images/dir-dir-image.jpg
+                    // 此处的调整会影响引用的调整
+                    return path.relative(path.resolve(__dirname, 'src'), pathname)
+                  }
+                  // 调整输出路径 src/assets/images/dir/dir/image.jpg → assets/images/dir-dir-image.jpg
+                  // 此处的调整会影响引用的调整
+                  return path.relative(path.resolve(__dirname, 'src/assets/images'), pathname).split(path.sep).join('-')
+                  // return '[contenthash].[ext]'
                 }
             }
           }
@@ -133,31 +138,47 @@ module.exports = function (env, argv) {
             options: {
               context: path.resolve(__dirname, 'src'),
               // limit: 10000, // 小于10KB的会被嵌入到css文件中
-              // name: _.production ? '[path][name].[sha512:hash:base64:8].[ext]' : '[path][name].[ext]' 
+              // name: _.production ? '[path][name].[sha512:hash:base64:8].[ext]' : '[path][name].[ext]'
               // name: '[path][name].[ext]'
               name:
                 function (pathname) {
                   // 将路径分隔符替换为 - 分隔符
-                  var name = path.relative(path.resolve(__dirname, 'src/assets/fonts'), pathname).split(path.sep).join('-')
-                  return name
+                  return 'assets/' + path.relative(path.resolve(__dirname, 'src/assets/fonts'), pathname).split(path.sep).join('-')
                 }
             }
           }
         },
+        // {
+        //   // require vue 文件
+        //   test: /\.vue$/,
+        //   use: {
+        //     loader: 'vue-loader',
+        //     options: {
+        //       loaders: {
+        //         // 针对产生的css使用MiniCssExtractPlugin插件提取
+        //         sass: MiniCssExtractPlugin.extract({
+        //           // 注意：loader的参数可以通过JSON.stringify(OptionObject)这种形式传入
+        //           use: 'css-loader!postcss-loader!sass-loader?' + JSON.stringify({includePaths: [path.resolve(__dirname, 'src')]}),
+        //           fallback: 'vue-style-loader'
+        //         })
+        //       }
+        //     }
+        //   }
+        // },
         {
           test: /\.scss$/,
-          use: 
+          use:
           [
             {
               loader: MiniCssExtractPlugin.loader
             },
-            'css-loader', 
+            'css-loader',
             'postcss-loader',
             {
               loader: 'sass-loader',
               options: {
                 sassOptions: {
-                  includePaths: [path.resolve(__dirname, 'src')],
+                  includePaths: [path.resolve(__dirname, 'src'), path.resolve(__dirname, 'src/_includes')],
                   fiber: Fiber,
                   outputStyle: 'expanded'
                 }
@@ -172,9 +193,16 @@ module.exports = function (env, argv) {
             {
               loader: MiniCssExtractPlugin.loader
             },
-            'css-loader', 
+            'css-loader',
             'postcss-loader'
           ]
+        },
+        {
+          test: /\.json$/,
+          // 用于匹配loaders所处理文件拓展名的正则表达式
+          use: 'json-loader',
+          // 具体loader的名称
+          exclude: /node_modules/
         }
       ]
     },
@@ -184,34 +212,17 @@ module.exports = function (env, argv) {
       new webpack.optimize.ModuleConcatenationPlugin(),
       new MiniCssExtractPlugin({
         // Name of the result file. May contain [name], [id] and [contenthash]
-        filename: '[name].css',
+        filename: '[name].css'
         // chunkFilename: function (data) {
         //   var name = (data.name + '.css').replace(/\.js.css$/, '.css').replace('/scripts/vendor.css', '/styles/vendor.css')
         //   name = name.replace('.css','.css.liquid')
         //   return name
         // }
       })
-
     ],
 
-    devServer: {
-      // index: 'index.html',
-      // https: true,
-      // 服务器指向的本地硬盘目录，除非想要serve静态文件（也就是不经webpack编译的文件），否则不必使用此项，并且publicPath设定的路由优先级更高
-      contentBase: [path.join(__dirname, _.dist), path.join(__dirname, 'src')],
-      publicPath: '/',
-      disableHostCheck: true,
-      historyApiFallback: true,
-      // 在开发单页应用时非常有用，它依赖于HTML5 history API，如果设置为true，所有的 404 跳转将指向index.html
-      inline: true,
-      // 源码改变实时刷新,
-      port: 8000,
-      // 服务器所用的端口
-      stats: 'minimal'
-    },
-
     devtool: 'inline-source-map',
-    
+
     stats: 'errors-warnings'
   }
 
