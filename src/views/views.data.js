@@ -1,6 +1,10 @@
 module.exports = {
   title: 'Default website title',
   layout: 'default',
-  // 此处有问题
-  script: '/assets/index.js'
+  eleventyComputed: {
+    script: function (data) {
+      // 此处有坑，可能不需要 JS
+      return data.page.inputPath.replace('./src/views', '/assets').replace('.hbs', '.js').replace('.liquid', '.js').replace('.md', '.js')
+    }
+  }
 }

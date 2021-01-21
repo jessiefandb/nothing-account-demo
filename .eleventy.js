@@ -28,6 +28,10 @@ module.exports = function(eleventyConfig) {
     return JSON.stringify(obj)
   })
 
+  eleventyConfig.addFilter('asset_url', function (url) {
+    return url.startsWith('/') ? '/assets' + url : '/assets/' + url
+  })
+
   // You can return your Config object (optional).
   return {
     templateFormats: ['html', 'liquid', 'njk', 'md', 'hbs'],
