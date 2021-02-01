@@ -4,12 +4,13 @@ const IntrospectionFragmentMatcher = require("apollo-cache-inmemory").Introspect
 const ApolloClient = require("apollo-client").ApolloClient
 const PrismicLink = require("apollo-link-prismic").PrismicLink
 const pageQuerySchema = require('../schemas/page.json')
+const accountQuerySchema = require('../schemas/account.json')
 
 // https://github.com/apollographql/react-apollo/issues/756
 const fragmentMatcher = new IntrospectionFragmentMatcher({
   introspectionQueryResultData: {
     __schema: {
-      types: [ pageQuerySchema ]
+      types: [ pageQuerySchema, accountQuerySchema ]
     }
   }
 })

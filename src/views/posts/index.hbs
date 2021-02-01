@@ -13,7 +13,7 @@ permalink: "{{ slug post.node._meta.lang }}/posts/{{ slug post.node._meta.uid }}
     <div class="row">
       <div class="offset-md-2 col-md-8">
         <article>
-          {{#each post.node.title }}
+          {{#each post.node.title.text }}
           <h1>{{text}}</h1>
           {{/each}}
           {{{ post.node.content_html }}}
