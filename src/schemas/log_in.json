@@ -1,0 +1,123 @@
+{
+  "Main" : {
+    "title" : {
+      "type" : "StructuredText",
+      "config" : {
+        "single" : "heading1",
+        "label" : "Title",
+        "placeholder" : "Sign In"
+      }
+    },
+    "email_field_label" : {
+      "type" : "StructuredText",
+      "config" : {
+        "single" : "paragraph",
+        "label" : "Email Field Label",
+        "placeholder" : "Email Field Label"
+      }
+    },
+    "password_field_label" : {
+      "type" : "StructuredText",
+      "config" : {
+        "multi" : "paragraph",
+        "label" : "Password Field Label",
+        "placeholder" : "Password Field Label"
+      }
+    },
+    "submit_button_label" : {
+      "type" : "StructuredText",
+      "config" : {
+        "single" : "paragraph",
+        "label" : "Submit Button Label",
+        "placeholder" : "Submit"
+      }
+    },
+    "forgot_password_link" : {
+      "type" : "Link",
+      "config" : {
+        "label" : "Forgot Password Link",
+        "placeholder" : "Forgot Password Link"
+      }
+    },
+    "forgot_password_link_label" : {
+      "type" : "StructuredText",
+      "config" : {
+        "single" : "paragraph",
+        "label" : "Forgot Password Link Label",
+        "placeholder" : "Forgot Password Link Label"
+      }
+    },
+    "sign_up_link_label" : {
+      "type" : "StructuredText",
+      "config" : {
+        "single" : "paragraph",
+        "label" : "Sign Up Link Label",
+        "placeholder" : "Sign Up Link Label"
+      }
+    },
+    "sign_up_link" : {
+      "type" : "Link",
+      "config" : {
+        "label" : "Sign Up Link",
+        "placeholder" : "Sign Up Link"
+      }
+    },
+    "email_format_error_message" : {
+      "type" : "StructuredText",
+      "config" : {
+        "single" : "paragraph",
+        "label" : "Email Format Error Message",
+        "placeholder" : "Message shown when users input an invalid email"
+      }
+    },
+    "mismatch_error_message" : {
+      "type" : "StructuredText",
+      "config" : {
+        "single" : "paragraph",
+        "label" : "Mismatch Error Message",
+        "placeholder" : "Message shown when email and password mismatch"
+      }
+    },
+    "default_error_message" : {
+      "type" : "StructuredText",
+      "config" : {
+        "single" : "paragraph",
+        "label" : "Default Error Message",
+        "placeholder" : "Message shown when general error occurs"
+      }
+    },
+    "sso_login_title" : {
+      "type" : "StructuredText",
+      "config" : {
+        "single" : "paragraph",
+        "label" : "SSO Login Title",
+        "placeholder" : "Or login with"
+      }
+    }
+  },
+  "SEO" : {
+    "uid" : {
+      "type" : "UID",
+      "config" : {
+        "label" : "URL and handle",
+        "placeholder" : "Page Handle"
+      }
+    },
+    "page_title" : {
+      "type" : "StructuredText",
+      "config" : {
+        "single" : "heading6",
+        "label" : "Page Title",
+        "placeholder" : "Page Title"
+      }
+    },
+    "description" : {
+      "type" : "StructuredText",
+      "config" : {
+        "single" : "paragraph",
+        "label" : "Description",
+        "placeholder" : "Page description"
+      }
+    }
+  }
+}
