@@ -1,0 +1,51 @@
+---
+title: Register
+# page 是关键字，不能用
+permalink: "account/register/"
+---
+
+<main>
+  <section class="container py-9">
+    <div class="as-initial-page">
+      <h2 class="fs-3 text-center">CREATE YOUR ACCOUNT</h2>
+      <div class="container-form">
+        <form action="/" method="post" class="" novalidate>
+          <div class="form-floating as-form-input-wrap">
+            <input type="email" name="email" class="form-control" id="floatingInput" placeholder="name@example.com" pattern="^[a-zA-Z0-9._-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$" required>
+            <label for="floatingInput">Email address</label>
+            <div class="as-field-error as-error-tips text-danger d-none small">Please provide a valid email address</div>
+          </div>
+        
+          <div class="form-check mt-3">
+            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" required>
+            <label class="form-check-label" for="flexCheckDefault">
+                To continue, please read Privacy Policy and agree to the Terms of Use.
+            </label>
+          </div>
+          <button type="submit" class="as-submit btn btn-primary w-100 mt-3">Create account</button>
+          <div class="as-form-error text-danger d-none small">Your email or password may wrong</div>
+        </form>
+        <div class="mt-3 text-center">
+          <a class="btn-link" href="">Already have an account? Log in</a>
+        </div>
+      </div>
+    </div>
+    <div class="as-confirm-page d-none">
+      <h2 class="fs-3 text-center">Confirm your email</h2>
+      <div class="container-form">
+        <div class="text-center">
+          <p>We have sent a verification code to your Email: <span class="text-decoration-underline">Masker@fstln.io</span>  <a class="btn-link">Change</a></p>
+          <p>Please activate your account within 24 hours</p>
+        </div>
+        <form action="">
+          <div class="form-floating">
+            <input type="email" name="email" class="form-control" id="floatingInput" placeholder="name@example.com" pattern="^[a-zA-Z0-9._-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$" required>
+            <label for="floatingInput">Verification code</label>
+            <div class="as-field-error as-error-tips text-danger d-none small">Please provide a valid verification code</div>
+          </div>
+          <button type="submit" class="as-submit btn btn-primary w-100 mt-3">Confirm</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>

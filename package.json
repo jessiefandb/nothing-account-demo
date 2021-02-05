@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "develop": "yarn run develop:11ty & yarn run develop:webpack",
+    "develop": "yarn run develop:11ty && yarn run develop:webpack",
     "develop:11ty": "eleventy --watch --serve --port=8081",
     "develop:webpack": "webpack --watch --config webpack.development.config.js --output-path=./_compiled",
     "build": "yarn run build:webpack && yarn run build:11ty",
@@ -19,6 +19,8 @@
     "@popperjs/core": "^2.6.0",
     "axios": "^0.21.1",
     "bootstrap": "^5.0.0-beta1",
+    "hogan.js": "^3.0.2",
+    "js-cookie": "^2.2.1",
     "lodash": "^4.17.20"
   },
   "devDependencies": {

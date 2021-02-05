@@ -1,4 +1,4 @@
-let bus = require('@assets/scripts/events.js')
+// let bus = require('@assets/scripts/events.js')
 
 function ajax (options) {
   if (!options) return
@@ -29,7 +29,7 @@ function ajax (options) {
       if (typeof options.fail === 'function') options.fail(response)
     }
 
-    bus.emit(bus.EVENT.HIDE_PROGRESS)
+    // bus.emit(bus.EVENT.HIDE_PROGRESS)
   }
 
   xhr.addEventListener('progress', function (event) {
@@ -47,7 +47,7 @@ function ajax (options) {
     xhr.send(decodeURI(options.param))
   }
 
-  bus.emit(bus.EVENT.SHOW_PROGRESS)
+  // bus.emit(bus.EVENT.SHOW_PROGRESS)
 }
 /**
  *
