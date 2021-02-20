@@ -16,21 +16,16 @@
     {{#theme.googlefont}}
     <link href="{{.}}" rel="stylesheet">
     {{/theme.googlefont}}
-    <link rel="stylesheet" href="{{ asset_url '/index.css' }}">
+    {{#stylesheets}}
+    <link rel="stylesheet" href="{{.}}">
+    {{/stylesheets}}
+    {{^stylesheets}}
+    <link rel="stylesheet" href="/index.css">
+    {{/stylesheets}}
     <script src="{{ asset_url '/scripts/vendor/lazysizes.js'}}" async></script>
-    {{#script}}
+    {{#scripts}}
       <script src="{{.}}" defer="defer"></script>
-    {{/script}}
-    <script>
-      window.lazySizesConfig = window.lazySizesConfig || {};
-      window.lazySizesConfig.customMedia = {
-        '--small': '(max-width: 576px)',
-        '--medium': '(max-width: 768px)',
-        '--large': '(max-width: 992px)',
-        '--xlarge': '(max-width: 1200px)',
-        '--xxlarge': '(max-width: 992px)',
-      };
-    </script>
+    {{/scripts}}
   </head>
 
   <body class="bg-light invisible">
