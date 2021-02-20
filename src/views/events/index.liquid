@@ -5,8 +5,8 @@ pagination:
   size: 1
   alias: view
 # page 是关键字，不能用
-permalink: "{{ view.lang | slug }}/events/{{ view.handle | slug }}/index.html"
-script: /pages/index.js
+permalink: "{{ slug view._meta.lang }}/pages/{{ slug view._meta.handle }}/"
+scripts: /pages/index.js
 ---
 
 <main>

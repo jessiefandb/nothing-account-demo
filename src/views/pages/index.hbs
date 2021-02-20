@@ -5,7 +5,7 @@ pagination:
   size: 1
   alias: view
 # page 是关键字，不能用
-permalink: "{{ slug view.lang }}/pages/{{ slug view.handle }}/"
+permalink: "{{ slug view._meta.lang }}/pages/{{ slug view._meta.handle }}/"
 ---
 
 <main>

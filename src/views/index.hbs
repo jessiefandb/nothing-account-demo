@@ -1,9 +1,9 @@
 ---
 pagination:
-  data: home
+  data: homepages
   size: 1
   alias: tpl
-permalink: "{{ slug tpl.locale.code }}/index.html"
+permalink: "/{{ slug tpl._meta.lang }}/"
 ---
 
 {{#> layout}}
