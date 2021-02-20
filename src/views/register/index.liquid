@@ -21,7 +21,7 @@ permalink: "account/register/"
             <label class="form-check-label" for="flexCheckDefault">
               To continue, please read <a href="">Privacy Policy</a> and agree to the <a href="">Terms of Use</a>.
             </label>
-            <div class="as-field-error as-error-tips text-danger d-none small">please read Privacy Policy and agree to theTerms of Use</div>
+            <div class="as-field-error as-error-tips text-danger d-none small">please agree to theTerms of Use</div>
           </div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-3">CREATE ACCOUNT</button>
           <div class="as-form-error text-danger d-none small">Your email or password may wrong</div>
@@ -34,7 +34,7 @@ permalink: "account/register/"
       <div class="as-confirm-section d-none">
         <h2 class="fs-3 text-center">Confirm your email</h2>
         <div class="text-center">
-          <p class="mb-0">We have sent a verification code to your Email: <span class="as-render-email text-decoration-underline"></span>  <a type="button">Change</a></p>
+          <p class="mb-0">We have sent a verification code to your Email: <span class="as-render-email text-decoration-underline"></span>  <a class="as-change btn-link" type="button">Change</a></p>
           <p class="mb-0">Please activate your account within 24 hours</p>
         </div>
         <form action="http://dev.fstlncls.com/verification/email/verify" method="post" class="as-verification-form mt-3" novalidate>
@@ -45,7 +45,7 @@ permalink: "account/register/"
           </div>
           <input type="hidden" class="as-email-param" name="email">
           <div class="text-end mt-2">
-            <a type="button">Send again</a>
+            <a class="as-send-again btn-link" type="button">Send again</a>
           </div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-3">CONFIRM</button>
           <div class="as-form-error text-danger d-none small">Your verification code may wrong</div>

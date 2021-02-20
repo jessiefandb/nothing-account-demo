@@ -21,7 +21,8 @@ const Register = class {
   } 
   init () {
     this.showPage()
-    this.submitEmail()
+    // this.submitEmail()
+    this.renderConfirm()
   }
   showPage() {
     document.body.classList.remove('invisible')
@@ -49,8 +50,9 @@ const Register = class {
     this.$confirmSection.classList.remove('d-none')
     this.renderEmail()
 
-    //render send again button
-  
+    this.addChangeEmailListener()
+    this.addSendAgainListener()
+
     this.submitVerification()
   }
   renderEmail() {
@@ -61,6 +63,18 @@ const Register = class {
     Array.prototype.map.call(this.$emailParam, (param) => {
       param.value = email
     })
+  }
+  addChangeEmailListener() {
+    let change = this.$confirmSection.querySelector('.as-change')
+    change.addEventListener('click', this.updateEmail())
+  }
+  updateEmail() {
+    this.$confirmSection.classList.add('d-none')
+    this.$initialSection.classList.remove('d-none')
+  }
+  addSendAgainListener() {
+    let sendAgain = this.$confirmSection.querySelector('.as-send-again')
+    sendAgain.addEventListener('click', this.$getCodeForm.dispatchEvent(new Event('submit')))
   }
   submitVerification() {
     this.$verificationForm = this.$confirmSection.querySelector('.as-verification-form')
