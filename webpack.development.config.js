@@ -103,7 +103,7 @@ module.exports = function (env, argv) {
         {
           test: /\.(jpeg|jpg|png|gif|svg|ico)$/i,
           // 指定仅处理images文件夹下的指定文件类型
-          include: path.resolve(__dirname, 'src/assets/images'),
+          include: path.resolve(__dirname, 'src/assets/media'),
           use: {
             loader: 'file-loader',
             // 另外还有一个 url-loader 可以设定，当图片小于某个情况时，可以以base64的形式嵌入到样式文件中
@@ -115,13 +115,13 @@ module.exports = function (env, argv) {
               name:
                 function (pathname) {
                   if (webpackConfig.mode === 'development') {
-                    // 调整输出路径 src/assets/images/dir/dir/image.jpg → assets/images/dir-dir-image.jpg
+                    // 调整输出路径 src/assets/media/dir/dir/image.jpg → assets/media/dir-dir-image.jpg
                     // 此处的调整会影响引用的调整
                     return path.relative(path.resolve(__dirname, 'src'), pathname)
                   }
-                  // 调整输出路径 src/assets/images/dir/dir/image.jpg → assets/images/dir-dir-image.jpg
+                  // 调整输出路径 src/assets/media/dir/dir/image.jpg → assets/media/dir-dir-image.jpg
                   // 此处的调整会影响引用的调整
-                  return path.relative(path.resolve(__dirname, 'src/assets/images'), pathname).split(path.sep).join('-')
+                  return path.relative(path.resolve(__dirname, 'src/assets/media'), pathname).split(path.sep).join('-')
                   // return '[contenthash].[ext]'
                 }
             }

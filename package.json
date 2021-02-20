@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "develop": "yarn run develop:11ty && yarn run develop:webpack",
+    "develop": "yarn run develop:11ty & yarn run develop:webpack",
     "develop:11ty": "eleventy --watch --serve --port=8081",
     "develop:webpack": "webpack --watch --config webpack.development.config.js --output-path=./_compiled",
     "build": "yarn run build:webpack && yarn run build:11ty",
@@ -26,8 +26,7 @@
   "devDependencies": {
     "@11ty/eleventy": "^0.11.1",
     "@11ty/eleventy-cache-assets": "^2.0.4",
-    "apollo-cache-inmemory": "^1.6.6",
-    "apollo-client": "^2.6.10",
+    "@apollo/client": "^3.3.10",
     "apollo-link-prismic": "^1.0.8",
     "autoprefixer": "^10.1.0",
     "contentful": "^8.1.6",
@@ -35,6 +34,7 @@
     "cssnano": "^4.1.10",
     "dotenv": "^8.2.0",
     "fibers": "^5.0.0",
+    "file-loader": "^6.2.0",
     "graphql": "^15.4.0",
     "graphql-tag": "^2.11.0",
     "mini-css-extract-plugin": "^1.3.3",
