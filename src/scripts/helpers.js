@@ -1,5 +1,8 @@
 // let bus = require('@assets/scripts/events.js')
-
+const Cookie = require('js-cookie')
+/**
+ * 请求头可能需要Authorization
+ */
 function ajax (options) {
   if (!options) return
 
@@ -8,6 +11,12 @@ function ajax (options) {
   // xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest')
   xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8')
   xhr.setRequestHeader('Accept', 'application/json, text/javascript, */*')
+
+  if (options.needAuthorization) {
+    var token = getToken()
+    token && xhr.setRequestHeader('Authorization', 'Bearer ' + token)
+  }
+
   xhr.withCredentials = true
   xhr.onload = function () {
     (typeof options.always === 'function') && options.always()
@@ -35,7 +44,7 @@ function ajax (options) {
   xhr.addEventListener('progress', function (event) {
     if (event.lengthComputable) {
       let percentComplete = event.loaded / event.total
-      // console.log(percentComplete)
+      console.log(percentComplete)
     }
   }, false)
 
@@ -49,6 +58,7 @@ function ajax (options) {
 
   // bus.emit(bus.EVENT.SHOW_PROGRESS)
 }
+
 /**
  *
  * @param {*} a JSON 数据
@@ -94,6 +104,45 @@ function param (a) {
   return buildParams('', a).join('&')
 }
 
+// 存储JWT
+function setToken ($token) {
+  Cookie.set('login_token', $token)
+}
+
+// 获取JWT
+function getToken () {
+  return Cookie.get('login_token')
+}
+
+// 删除JWT
+function removeToken () {
+  Cookie.remove('login_token')
+}
+
+// go to callback page
+function redirectTo ($source, $token) {
+  let url = spliceParams($source, $token)
+  window.location.href = url
+}
+
+// splice url
+function spliceParams ($source, $token) {
+  let return_to = searchParams('return_to')
+  let callback = searchParams('callback')
+  if ($source === 'store') {
+    var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
+  } else {
+    var redirectUrl = callback + "/" + $token
+  }
+  return redirectUrl
+}
+// get search params
+function searchParams (param) {
+  let currentUrl = new URL(window.self.location.href)
+  let searchParams = new URLSearchParams(currentUrl.search)
+  return searchParams.get(param)
+}
+
 const Component = {
   setup:
     function (options) {
@@ -119,5 +168,10 @@ const Component = {
 module.exports = {
   ajax: ajax,
   param: param,
+  setToken: setToken,
+  getToken: getToken,
+  removeToken: removeToken,
+  redirectTo: redirectTo,
+  searchParams: searchParams,
   Component: Component
 }

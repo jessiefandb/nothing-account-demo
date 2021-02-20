@@ -1,14 +1,11 @@
 var serialize = require('./serialize.js')
 var ajax = require('./helpers.js').ajax
-// var ajaxWithAuthorization = require('../../scripts/helpers.js').ajaxWithAuthorization
 
 function Form ($form, options) {
   if (!$form) return
   this.$form = $form
   this.options = options || {}
-
   this.$submit = this.$form.querySelector('.as-submit')
-
   this.$error = this.$form.querySelector('.as-form-error')
   this.$tips = this.$form.querySelector('.as-form-tips')
 
@@ -20,28 +17,18 @@ Form.prototype = {
   init:
     function () {
       var that = this;
-
-      (typeof this.options.init === 'function') && this.options.init.call(this)
-
+      (typeof this.options.init === 'function') && this.options.init.call(this) 
       this.$form.onsubmit = function (event) {
         event = event || window.event
 
         event.preventDefault()
         event.stopPropagation()
 
-        if (!that.validate()) {
-          let $flag = true
-          if ($flag) {
-            new ValidateForm(this.$form)
-            $flag = false
-          }
-          return false
-        }    
+        if (!that.validate()) return false
         // 运行自定义的校验函数
         if ((typeof that.options.validate === 'function') && !that.options.validate.call(that)) return false
 
         that.freeze()
-
         var param = serialize(that.$form)
         var ajaxOptions = {
           method: that.$form.method.toUpperCase(),
@@ -60,18 +47,36 @@ Form.prototype = {
               // that.unfreeze()
             }
         }
-        if (that.$form.dataset.jwt === 'true') {
-          ajaxOptions.needAuthorization = that.$form.dataset.needAuthorization === 'true' ? true : false
-          ajaxWithAuthorization(ajaxOptions)
-        } else {
-          ajax(ajaxOptions)
-        }
-
+        ajaxOptions.needAuthorization = that.$form.dataset.needAuthorization === 'true' ? true : false  
+        
+        ajax(ajaxOptions)
+ 
         return false
       }
-
-      that.clearErrorMessage()
-     
+      this.$form.addEventListener('input', function () {
+        that.clearErrorMessage()
+      })
+    },
+  validate:
+    function () {
+      var valid = true
+      var fields = this.fields()
+      console.log(fields)
+      for (var key in fields) {
+        var field = fields[key]
+        // 验空 或 根据 data-regx 指定的正则表达式进行验证 或checkbox未被勾选
+        if ((field.required && !field.value) || (field.regx && !field.regx.test(field.value)) ) {
+          field.$node.classList.add('is-invalid')
+          field.$error && field.$error.classList.remove('d-none')
+          valid = false
+        }
+        // 验证checkbox是否被勾选
+        if (field.type === 'checkbox' && field.required && !field.checked) {
+          field.$error && field.$error.classList.remove('d-none')
+          valid = false
+        }
+      }
+      return valid
     },
   fields:
     function () {
@@ -93,29 +98,15 @@ Form.prototype = {
           $node: $input,
           required: !!$input.required,
           value: $input.value,
+          type: $input.type,
+          checked: $input.checked,
           $tips: $tips,
           $error: $error
         }
       }
-
       return fields
     },
-  validate:
-    function () {
-      var valid = true
-      var fields = this.fields()
-      for (var key in fields) {
-        var field = fields[key]
-        // 验空 或 根据 data-regx 指定的正则表达式进行验证
-        if ((field.required && !field.value) || (field.regx && !field.regx.test(field.value))) {
-          field.$node.classList.add('is-invalid')
-          field.$error && field.$error.classList.remove('d-none')
-          valid = false
-        }
-      }
 
-      return valid
-    },
   freeze:
     function () {
       var that = this
@@ -131,6 +122,8 @@ Form.prototype = {
         that.unfreeze()
       }, 3000)
     },
+
+
   unfreeze:
     function () {
       var fields = this.fields()
@@ -141,30 +134,20 @@ Form.prototype = {
       this.$submit.disabled = false
       // this.$submit.classList.remove('debuzz')
     },
-  showFormError:
-    function (message) {
-      if (this.$error && message) this.$error.innerText = message
-      if (this.$error) this.$error.classList.remove('d-none')
-    },
   clearErrorMessage:
     function () {
-      this.$form.addEventListener('input', function() {
-        this.$error && this.$error.classList.add('d-none')
-      })
       var fields = this.fields()
       for (var key in fields) {
         var field = fields[key]
-        field.$node.addEventListener('focus', function() {
-          field.$node.classList.remove('is-invalid')
-          field.$error && field.$error.classList.add('d-none')     
-        })  
+        field.$error && field.$error.classList.add('d-none')
+        field.$node.classList.remove('is-invalid')
       }
     },
-  // showFormTips:
-  //   function (message) {
-  //     if (this.$tips && message) this.$tips.innerText = message
-  //     if (this.$tips) this.$tips.classList.remove('d-none')
-  //   }
+  showFormError:
+    function (errorDom) {
+      if (this.$error && errorDom) this.$error.innerText = errorDom.innerText
+      if (this.$error) this.$error.classList.remove('d-none')
+    }
 }
 
 module.exports = Form
