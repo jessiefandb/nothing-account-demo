@@ -1,7 +1,6 @@
 const Hogan = require('hogan.js')
-// var ValidateForm = require('../../scripts/validate.js')
-const Form = require('../../scripts/form.js')
-const helpers = require('../../scripts/helpers.js')
+const Form = require('scripts/form.js')
+const helpers = require('scripts/helpers.js')
 
 const Login = class {
   constructor () {
@@ -89,15 +88,19 @@ const Login = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          if (that.$source === 'store') {
-            helpers.redirectTo(that.$source, helpers.getToken())
+          if (that.$source) {
+            if (that.$source === 'store') {
+              helpers.redirectTo(that.$source, helpers.getToken())
+            } else {
+              helpers.redirectTo(that.$source, response.data.multipass)
+            }
           } else {
-            helpers.redirectTo(that.$source, response.data.multipass)
-          }  
+            helpers.removeToken()
+            that.renderLogin()
+          }
         }
       },
       fail: function () {
-        console.log('failed')
         // 清除cookie，渲染登录页面
         helpers.removeToken()
         that.renderLogin()

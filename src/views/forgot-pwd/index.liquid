@@ -15,12 +15,13 @@ scripts: '/forgot-pwd/index.js'
           <p>Enter your email to receive instructions on how to reset your password.</p>
         </div>
         <form action="https://fstlncls.bbxlk.cc/auth/pwd/forget" method="post" class="as-forgot-pwd-form" novalidate>
-          <div class="form-floating">
-            <input type="email" name="email" class="as-user-email form-control" id="email" placeholder="Email address" required>
+          <div class="form-floating form-pristine">
+            <input type="text" name="email" class="as-user-email form-control input-pristine" id="email" placeholder="Email address" required
+            data-pristine-required-message="Please input a email address">
             <label for="email">Email address</label>
-            <div class="as-field-error as-error-tips text-danger d-none small mt-2">Please enter a valid email address</div>
+            <!-- <div class="as-field-error as-error-tips text-danger d-none small mt-2">Please enter a valid email address</div> -->
           </div>
-          <div class="as-form-error text-danger d-none small mt-2"></div>
+          <div class="as-form-error text-danger d-none small"></div>
           <div class="as-invalid-error d-none">The account does not exist</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-3">Reset</button>
         </form>
@@ -35,7 +36,7 @@ scripts: '/forgot-pwd/index.js'
           <p>You should receive a link in a few moments. Please open that link to reset your password.</p>
           <p class="as-render-email"></p>
         </div>
-        <a href="/login/index.html" class="btn btn-primary w-100 mt-3">BACK TO LOG IN</a>
+        <a href="/login/" class="btn btn-primary w-100 mt-3">BACK TO LOG IN</a>
         
       </div>
     </div>

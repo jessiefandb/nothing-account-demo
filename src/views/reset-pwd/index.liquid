@@ -16,21 +16,20 @@ scripts: '/reset-pwd/index.js'
         <form action="https://fstlncls.bbxlk.cc/auth/pwd/reset" method="post" class="as-reset-pwd-form" novalidate>
           <input type="hidden" name="email" class="as-email-param">
           <input type="hidden" name="token" class="as-token-param">
-          <div class="form-floating">
-            <input type="password" name="password" class="as-pwd form-control" id="password" placeholder="Password" minlength="8" maxlength="20" 
-            data-regx="(?!^(\d+|[a-zA-Z]+|[\u0021-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u007E]+)$)^[\da-zA-Z\u0021-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u007E]{8,20}$" 
-            pattern="(?!^(\d+|[a-zA-Z]+|[\u0021-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u007E]+)$)^[\da-zA-Z\u0021-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u007E]{8,20}$"  required>
-            <label for="password">Password</label>
-            <div class="as-field-error as-error-tips text-danger d-none small">Your password must be 8-20 characters and be a combination of letters, numbers, and symbols (include at least two of the three).</div>
+          <div class="form-floating form-pristine">
+            <input type="password" name="password" class="as-pwd form-control input-pristine" id="reset-pwd" placeholder="Password" required
+            data-pristine-required-message="Please provide a password"
+            data-pristine-pattern= "/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$/"
+            data-pristine-pattern-message="Please match the requested format" >
+            <label for="reset-pwd">Password</label>
           </div>
-          <div class="form-floating mt-3">
-            <input type="password" class="as-confirm-pwd form-control" name="repeat_pwd" id="repeat_pwd" placeholder="Repeat Password" required>
+          <div class="form-floating mt-3 form-pristine">
+            <input type="password" class="as-confirm-pwd form-control input-pristine" id="repeat_pwd" placeholder="Repeat Password" required
+            data-pristine-equals="#reset-pwd" data-pristine-equals-message="onfirmed password does not match the new password, please enter again">
             <label for="repeat_pwd">Repeat Password</label>
-            <div class="as-field-error as-error-tips text-danger d-none small">Please confirm your password</div>
           </div>
           <div class="as-form-error text-danger d-none small mt-2"></div>
-          <div class="as-confirm-pwd-error d-none">Confirmed password does not match the new password, please enter again</div>
-          <div class="as-invalid-error d-none">Please enter a valid email address</div>
+          <div class="as-invalid-error d-none">Please try again.</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-4">UPDATE PASSWORD</button>
         </form>
       </div>

@@ -1,4 +1,4 @@
-const Form = require('../../scripts/form.js')
+const Form = require('scripts/form.js')
 
 const ForgotPwd = class {
   constructor () {
@@ -25,14 +25,12 @@ const ForgotPwd = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          this.renderSuccessPage()
+          that.renderSuccessPage()
         }
       },
       fail: function (response) {
-        if (!form) return
-        if (response.status_code == 404) {
-          form.showFormError(that.$forgotPwdform.querySelector('.as-invalid-error'))
-        }       
+        if (!form) return  
+        this.showFormError(that.$forgotPwdform.querySelector('.as-invalid-error'))       
       }
     })
   }

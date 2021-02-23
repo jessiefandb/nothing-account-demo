@@ -1,5 +1,5 @@
-const Form = require('../../scripts/form.js')
-const helpers = require('../../scripts/helpers.js')
+const Form = require('scripts/form.js')
+const helpers = require('scripts/helpers.js')
 
 
 const Register = class {
@@ -14,7 +14,7 @@ const Register = class {
     
     this.$getCodeForm = document.querySelector('.as-get-verification-code-form')
 
-    this.source = helpers.searchParams('source')
+    this.$source = helpers.searchParams('source')
 
     // record email
     this.$userEmail = this.$initialSection.querySelector('.as-user-email')
@@ -50,11 +50,13 @@ const Register = class {
           }    
         }
       },
-      fail: function () {
+      fail: function (response) {
         if (!form) return
         if (that.$confirmSection.classList.contains('d-none')) {
-          if (response.status_code == 404) {
-            that.showFormError(this.$getCodeForm.querySelector('.as-invalid-error'))
+          if (response.status_code == 429) {
+            this.showFormError(that.$getCodeForm.querySelector('.as-frequent-error'))
+          } else {
+            this.showFormError(that.$getCodeForm.querySelector('.as-invalid-error'))
           }
         } 
       }
@@ -131,7 +133,9 @@ const Register = class {
       },
       fail: function (response) {
         if (!form) return
-        if (response.status_code == 427) {
+        if (response.status_code == 429) {
+          this.showFormError(that.$verificationForm.querySelector('.as-frequent-error'))
+        } else {
           this.showFormError(that.$verificationForm.querySelector('.as-invalid-error'))
         }
       }
@@ -144,43 +148,21 @@ const Register = class {
   }
   submitSetPwd() {
     var that = this
-    this.$setPwdForm = document.querySelector('.as-set-pwd-form')
-
-    this.$pwd = this.$setPwdForm && this.$setPwdForm.querySelector('.as-pwd')
-    this.$confirmPwd = this.$setPwdForm && this.$setPwdForm.querySelector('.as-confirm-pwd')
-
-    that.$pwd && that.$pwd.classList.remove('is-invalid')
-    that.$confirmPwd && that.$confirmPwd.classList.remove('is-invalid')
-
+    this.$setPwdForm = document.querySelector('.as-set-pwd-form') 
     let form = this.$setPwdForm && new Form(this.$setPwdForm, {
-      validate: function () {
-        var pwd = that.$pwd && that.$pwd.value
-        var confirmPwd = that.$confirmPwd && that.$confirmPwd.value
-        
-        that.$confirmPwd && that.$confirmPwd.classList.remove('is-invalid')
-        that.$pwd && that.$pwd.classList.remove('is-invalid')
-        // 密码不一致
-        if (pwd !== confirmPwd) {
-          that.$pwd && that.$pwd.classList.add('is-invalid')
-          that.$confirmPwd && that.$confirmPwd.classList.add('is-invalid')
-          form.showFormError(that.$setPwdForm.querySelector('.as-confirm-pwd-error'))
-          return false
-        }
-        return true
-      },
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
           // 注册成功，设置已登录cookie
           helpers.setToken(response.data.token)
-          if (that.source === 'forum') {
+          if (that.$source === 'forum') {
             that.renderInvitationCode()
           } else {
             that.renderSetUsername()
           }
         }
       },
-      fail: function() {
+      fail: function(response) {
         if (!form) return
         this.showFormError(that.$setPwdForm.querySelector('.as-invalid-error'))
       }
@@ -190,28 +172,31 @@ const Register = class {
   renderInvitationCode() {
     this.$setPwd.classList.add('d-none')
     this.$invitationCode.classList.remove('d-none')
-
     this.addSkipListener()
-    this.submitInvitationCode()  
+    this.submitInvitationCode()
   }
   submitInvitationCode() {
+    var that = this
     this.$invitationCodeForm = document.querySelector('.as-invitation-code-form')
     let form = this.$invitationCodeForm && new Form(this.$invitationCodeForm, {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          this.renderSetUsername()
+          that.renderSetUsername()
         }
       },
-      fail: function () {
+      fail: function (response) {
         if (!form) return
-        this.showFormError(normalTip)
+        this.showFormError(that.$invitationCodeForm.querySelector('.as-invalid-error'))
       }
     })
   }
   addSkipListener() {
+    var that = this
     this.$skipBtn = this.$invitationCode.querySelector('.as-skip-button')
-    this.$skipBtn && this.$skipBtn.addEventListener('click', this.renderSetUsername())
+    this.$skipBtn && this.$skipBtn.addEventListener('click', () => {
+      that.renderSetUsername()
+    })
   }
   renderSetUsername() {
     this.$invitationCode.classList.add('d-none')
@@ -226,10 +211,10 @@ const Register = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          this.renderSetAvatar()
+          that.renderSetAvatar()
         }
       },
-      fail: function () {
+      fail: function (response) {
         if (!form) return
         this.showFormError(that.$setUsernameForm.querySelector('.as-invalid-error'))
       }

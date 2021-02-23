@@ -313,7 +313,9 @@
           }
           
           // custom invalid input
-          var errorClassElementChild = errorClassElement.querySelector('.' +self.config.classToInput)
+          if(errorClassElement) {
+            var errorClassElementChild = errorClassElement.querySelector('.' +self.config.classToInput)
+          } 
           if (errorClassElementChild) {
             return field.errorElements = [errorClassElementChild, errorTextElement];
           } else {

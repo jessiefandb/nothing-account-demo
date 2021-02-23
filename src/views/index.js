@@ -1,8 +1,7 @@
 require('./index.scss')
 const Hogan = require('hogan.js')
-// var ValidateForm = require('../../scripts/validate.js')
-const Form = require('../scripts/form.js')
-const helpers = require('../scripts/helpers.js')
+const Form = require('scripts/form.js')
+const helpers = require('scripts/helpers.js')
 
 const Login = class {
   constructor () {

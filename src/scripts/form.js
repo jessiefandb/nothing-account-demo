@@ -1,6 +1,5 @@
 var serialize = require('./serialize.js')
 var ajax = require('./helpers.js').ajax
-var ajax = require('./helpers.js').ajax
 
 var Pristine = require('./pristine.js')
 function Form ($form, options) {

@@ -130,10 +130,16 @@ function redirectTo ($source, $token) {
 function spliceParams ($source, $token) {
   let return_to = searchParams('return_to')
   let callback = searchParams('callback')
-  if ($source === 'store') {
-    var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
-  } else {
-    var redirectUrl = callback + "/" + $token
+  if ($source && callback) {
+    if ($source === 'store') {
+      if (return_to) {
+        var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
+      } else {
+        var redirectUrl = callback + "?token=" + $token
+      }
+    } else { 
+      var redirectUrl = callback + "/" + $token 
+    }
   }
   return redirectUrl
 }
