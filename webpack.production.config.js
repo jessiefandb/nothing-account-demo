@@ -8,13 +8,13 @@ require('dotenv').config({ path: '.env.production' })
 
 // 将所有入口文件自动整理成 [路径名：文件路径] 键值对
 function getEntry () {
-  const files = glob.sync(path.join(__dirname, 'src/pages/**/index.js'))
+  const files = glob.sync(path.join(__dirname, 'src/views/**/index.js'))
   const entries = {}
   let entry, chunkname
 
   for (let i = 0; i < files.length; i++) {
     entry = path.normalize(files[i])
-    chunkname = path.relative(path.resolve(__dirname, 'src/pages'), entry)
+    chunkname = path.relative(path.resolve(__dirname, 'src/views'), entry)
     // chunkname的形式为'demo/entry'，其中包含了入口文件的路径信息和文件后缀信息，这样打包后的文件会按照指定路径直接写入到output指定文件夹下
     // 去掉了后缀
     // 将 chunkname 中的路径符号都替换为 -
@@ -31,7 +31,8 @@ module.exports = function (env, argv) {
     // 公共js文件的chunk name
     vendor: 'assets/scripts/vendor',
     assetsPublicPath: '',
-    dist: 'build'
+    htmlPath: __.get(argv, 'outputPath') || '_compiled',
+    dist: __.get(argv, 'outputPath') || '_compiled'
   }
 
   let entries = {}
@@ -48,7 +49,7 @@ module.exports = function (env, argv) {
         // entryArgv.splice(i, 1)
         // i--
         entry = path.normalize(path.join(__dirname, entry))
-        chunkname = path.relative(path.resolve(__dirname, 'src/pages'), entry)
+        chunkname = path.relative(path.resolve(__dirname, 'src/views'), entry)
         // chunkname的形式为'demo/entry'，其中包含了入口文件的路径信息和文件后缀信息，这样打包后的文件会按照指定路径直接写入到output指定文件夹下
         // 去掉了后缀
         // 将 chunkname 中的路径符号都替换为 -
@@ -73,7 +74,7 @@ module.exports = function (env, argv) {
       // filename: _.production ? '[name].[chunkhash:8].js' : '[name].js',
       filename: '[name].js',
       // chunkFilename: _.production ? '[name].[chunkhash:8].js' : '[name].js',
-      chunkFilename: '[name].js',
+      // chunkFilename: '[name].js',
       // webpack output serve 地址，当设定后，访问地址为 [例]localhost:8000/demo/index.html
       publicPath: _.assetsPublicPath
     },
@@ -83,15 +84,11 @@ module.exports = function (env, argv) {
       // 设置优先于node模块的查找路径
       modules: [path.resolve(__dirname, 'src'), 'node_modules'],
       alias: {
-        '@pages': path.resolve(__dirname, 'src/pages'),
         '@assets': path.resolve(__dirname, 'src/assets'),
+        '@widgets': path.resolve(__dirname, 'src/widgets'),
         '@snippets': path.resolve(__dirname, 'src/_includes/snippets'),
-        '@layouts': path.resolve(__dirname, 'src/layouts'),
+        '@layouts': path.resolve(__dirname, 'src/_layouts'),
         '@sections': path.resolve(__dirname, 'src/_includes/sections')
-        // 解析vue的引入
-        // vue$: 'vue/dist/vue.common.js',
-        // 'vue-i18n$': 'vue-i18n/dist/vue-i18n.common.js',
-        // 'vue-router$': 'vue-router/dist/vue-router.common.js'
       }
     },
 
@@ -101,9 +98,9 @@ module.exports = function (env, argv) {
         // 例如: background-image: url(~/assets/)
         // [参考链接](https://github.com/bholloway/resolve-url-loader/issues/5)
         {
-          test: /\.(jpe?g|png|gif|svg|ico)$/i,
+          test: /\.(jpeg|jpg|png|gif|svg|ico)$/i,
           // 指定仅处理images文件夹下的指定文件类型
-          include: path.resolve(__dirname, 'src/assets/images'),
+          include: path.resolve(__dirname, 'src/assets/media'),
           use: {
             loader: 'file-loader',
             // 另外还有一个 url-loader 可以设定，当图片小于某个情况时，可以以base64的形式嵌入到样式文件中
@@ -111,10 +108,13 @@ module.exports = function (env, argv) {
               context: path.resolve(__dirname, 'src'), // 指定图片路径所相对的根路径，如果未设定此值，那么 name 中path所保存的路径将会从项目根目录开始
               // name: _.production ? '[path][name].[sha512:hash:base64:8].[ext]' : '[path][name].[ext]'
               // name: '[path][name].[ext]'
+              emitFile: true,
               name:
                 function (pathname) {
-                  // 图片路径 /src/assets/images/events/some-image.png → /events/some-image.png → events-some-image.png
-                  return path.relative(path.resolve(__dirname, 'src/assets/images'), pathname).split(path.sep).join('-')
+                  // 调整输出路径 src/assets/media/dir/dir/image.jpg → assets/media/dir-dir-image.jpg
+                  // 此处的调整会影响引用的调整
+                  // 图片路径 /src/assets/media/events/some-image.png → /events/some-image.png → events-some-image.png
+                  return path.relative(path.resolve(__dirname, 'src/assets/media'), pathname).split(path.sep).join('-')
                 }
             }
           }
@@ -179,12 +179,6 @@ module.exports = function (env, argv) {
           // 用于匹配loaders所处理文件拓展名的正则表达式
           use: 'json-loader',
           // 具体loader的名称
-          exclude: /node_modules/
-        },
-        {
-          // require react 文件
-          test: /\.js?$/,
-          use: 'babel-loader',
           exclude: /node_modules/
         }
       ]

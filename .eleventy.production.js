@@ -1,0 +1,54 @@
+const fs = require('fs')
+const path = require('path')
+
+module.exports = function(config) {
+  // setUseGitIgnore 和 addWatchTarget 这两个要配合使用
+  // https://www.11ty.dev/docs/ignores/
+  config.setUseGitIgnore(false)
+  // 额外监视 _compiled 下的 js 和 css文件，触发构建及浏览器重载
+  // config.addWatchTarget('./_compiled/**/*.js')
+  // config.addWatchTarget('./_compiled/**/*.css')
+  config.addWatchTarget('./_compiled')
+
+  // index.css index.js → built/
+  config.addPassthroughCopy({
+    '_compiled/**/*.js': '/assets/scripts',
+    '_compiled/**/*.css': '/assets/styles',
+    'src/scripts/vendor': 'assets/scripts/vendor',
+    'src/assets': 'assets'
+  })
+  // src/scripts/vendor/*.js → built/assets/*.js
+  // config.addPassthroughCopy({'src/scripts/vendor': 'assets'})
+
+  // 设置 layout 的别名
+  config.addLayoutAlias('default', 'default/theme.hbs')
+
+  config.addHandlebarsHelper("inline", function(filepath) { 
+    return fs.readFileSync(path.join(__dirname, 'src/assets', filepath), 'utf8')
+  })
+
+  config.addHandlebarsHelper("json", function(obj) { 
+    return JSON.stringify(obj)
+  })
+
+  config.addFilter('asset_url', function (url) {
+    return url.startsWith('/') ? '/assets' + url : '/assets/' + url
+  })
+
+  config.addFilter('asset_img_url', function (url) {
+    return url.startsWith('/') ? '/assets/media' + url : '/assets/media/' + url
+  })
+
+  // You can return your Config object (optional).
+  return {
+    templateFormats: ['html', 'liquid', 'md', 'hbs'],
+    jsDataFileSuffix: '.data',
+    dir: {
+      input: "src/views",
+      data: '../_data',
+      includes: '../_includes',
+      layouts: '../_layouts',
+      output: 'built'
+    }
+  }
+}
