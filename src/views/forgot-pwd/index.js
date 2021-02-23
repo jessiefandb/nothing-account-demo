@@ -19,6 +19,7 @@ const ForgotPwd = class {
     document.body.classList.remove('invisible')
   }
   submitForgotPwd() {
+    var that = this
     this.$forgotPwdform = document.querySelector('.as-forgot-pwd-form')
     var form = this.$forgotPwdform && new Form(this.$forgotPwdform, {
       done: function (response) {
@@ -30,7 +31,7 @@ const ForgotPwd = class {
       fail: function (response) {
         if (!form) return
         if (response.status_code == 404) {
-          form.showFormError(this.$forgotPwdform.querySelector('.as-invalid-error'))
+          form.showFormError(that.$forgotPwdform.querySelector('.as-invalid-error'))
         }       
       }
     })

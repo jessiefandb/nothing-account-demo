@@ -1,7 +1,7 @@
 ---
 title: Register
 # page 是关键字，不能用
-permalink: "account/register/"
+permalink: "/register/"
 scripts: '/register/index.js'
 ---
 
@@ -11,24 +11,28 @@ scripts: '/register/index.js'
 
       <div class="as-initial-section">
         <h2 class="fs-3 text-center">CREATE YOUR ACCOUNT</h2>
-        <form action="http://dev.fstlncls.com/verification/email/send" method="post" class="as-get-verification-code-form mt-3" novalidate>
-          <div class="form-floating as-form-input-wrap">
-            <input type="email" name="email" class="as-user-email form-control" id="email-register" placeholder="Email address" pattern="^[a-zA-Z0-9._-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$" required>
+        <form action="https://fstlncls.bbxlk.cc/auth/verification/email/send" method="post" class="as-get-verification-code-form mt-3" novalidate>
+          <div class="form-floating as-form-input-wrap form-pristine">
+            <input type="email" name="email" class="as-user-email form-control input-pristine" id="email-register" placeholder="Email address" required
+              data-pristine-required-message="Please input a email address"
+              data-pristine-email-message="Please provide a valid email address">
             <label for="email-register">Email address</label>
-            <div class="as-field-error as-error-tips text-danger d-none small">Please provide a valid email address</div>
+            <!-- <div class="as-field-error as-error-tips text-danger d-none small">Please provide a valid email address</div> -->
           </div>
-          <div class="form-check mt-3">
-            <input class="form-check-input" type="checkbox" name="is_check" id="flexCheckDefault" required>
+          <div class="form-check mt-3 form-pristine">
+            <input class="form-check-input" type="checkbox" name="is_agree" id="flexCheckDefault"
+              data-pristine-required-message="Please read and agree to the Terms of Use" required>
             <label class="form-check-label" for="flexCheckDefault">
               To continue, please read <a href="">Privacy Policy</a> and agree to the <a href="">Terms of Use</a>.
             </label>
-            <div class="as-field-error as-error-tips text-danger d-none small">please agree to theTerms of Use</div>
+            <!-- <div class="as-field-error as-error-tips text-danger d-none small">please agree to theTerms of Use</div> -->
           </div>
-          <button type="submit" class="as-submit btn btn-primary w-100 mt-3">CREATE ACCOUNT</button>
-          <div class="as-form-error text-danger d-none small">Your email or password may wrong</div>
+          <div class="as-form-error text-danger d-none small"></div>
+          <div class="as-invalid-error d-none">Please provide a valid email address</div>
+          <button type="submit" class="as-submit btn btn-primary w-100 mt-3">CREATE ACCOUNT</button>        
         </form>
         <div class="mt-4 text-center">
-          Already have an account? <a class="btn-link" href="">Log in</a>
+          Already have an account? <a class="btn-link" href="/login/">Log in</a>
         </div>     
       </div>
 
@@ -38,18 +42,22 @@ scripts: '/register/index.js'
           <p class="mb-0">We have sent a verification code to your Email: <span class="as-render-email text-decoration-underline"></span>  <a class="as-change btn-link" type="button">Change</a></p>
           <p class="mb-0">Please activate your account within 24 hours</p>
         </div>
-        <form action="http://dev.fstlncls.com/verification/email/verify" method="post" class="as-verification-form mt-3" novalidate>
-          <div class="form-floating">
-            <input type="text" name="verification_code" class="form-control" id="verification-code" placeholder="Verification code" required>
+        <form action="https://fstlncls.bbxlk.cc/auth/verification/email/verify" method="post" class="as-verification-form mt-3" novalidate>
+          <div class="form-floating form-pristine">
+            <input type="text" name="verification_code" class="form-control input-pristine" id="verification-code" placeholder="Verification code"
+              data-pristine-required-message="Please provide a valid verification code" required>
             <label for="verification-code">Verification code</label>
-            <div class="as-field-error as-error-tips text-danger d-none small">Please provide a valid verification code</div>
+            <!-- <div class="as-field-error as-error-tips text-danger d-none small">Please provide a valid verification code</div> -->
           </div>
           <input type="hidden" class="as-email-param" name="email">
           <div class="text-end mt-2">
             <a class="as-send-again btn-link" type="button">Send again</a>
+            <p class="as-countdown-wrap d-none mb-0" type="button">Send again <span class="as-countdown-number"></span>s later</p>
           </div>
+          
           <button type="submit" class="as-submit btn btn-primary w-100 mt-3">CONFIRM</button>
-          <div class="as-form-error text-danger d-none small">Your verification code may wrong</div>
+          <div class="as-form-error text-danger d-none small"></div>
+          <div class="as-invalid-error d-none">VerifyCode error, please input again</div>
         </form>
       </div>
 
@@ -58,18 +66,26 @@ scripts: '/register/index.js'
         <div class="text-center">
           <p class="mb-0">Your password must be 8-20 characters and be a combination of letters, numbers, and symbols (include at least two of the three).</p>
         </div>
-        <form action="http://dev.fstlncls.com/auth/register" class="as-set-pwd-form mt-3" method="post" novalidate>
+        <form action="https://fstlncls.bbxlk.cc/auth/register" class="as-set-pwd-form mt-3" method="post" novalidate>
           <div class="form-floating">
-            <input type="password" name="password" class="as-form-required form-control as-set-pwd" id="set-pwd" placeholder="Password" required>
+            <input type="password" name="password" class="as-pwd form-control" id="set-pwd" minlength="8" maxlength="20" 
+              data-pristine-required-message="Please provide a password"
+              data-pristine-pattern="(?!^(\d+|[a-zA-Z]+|[\u0021-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u007E]+)$)^[\da-zA-Z\u0021-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u007E]{8,20}$" 
+              data-pristine-pattern-message="Please provide a valid password"
+              placeholder="Password" required>
             <label for="set-pwd">Password</label>
-            <div class="as-field-error text-danger small d-none">Please provide a valid email password</div>
+            <!-- <div class="as-field-error text-danger small d-none">Please provide a valid email password</div> -->
           </div>
           <div class="form-floating mt-3">
-            <input type="password" class="as-form-required form-control as-pwd-confirm" id="confirm-pwd" placeholder="Password" required>
+            <input type="password" class="as-confirm-pwd form-control" id="confirm-pwd" placeholder="Password" required
+              data-pristine-equals="#set-pwd" data-pristine-equals-message="Passwords don't match">
             <label for="confirm-pwd">Confirm Password</label>
-            <div class="as-field-error text-danger small d-none">Please provide a valid email password</div>
+            <div class="as-field-error text-danger small d-none">Confirmed password does not match the new password, please enter again</div>
           </div>
-          <input type="hidden" class="as-email-param" name="email" value="cc">
+          <input type="hidden" class="as-email-param" name="email">
+          <div class="as-form-error text-danger d-none small"></div>
+          <!-- <div class="as-confirm-pwd-error d-none">Confirmed password does not match the new password, please enter again</div> -->
+          <div class="as-invalid-error d-none">Please ensure your password meets all requirements.</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-4">CONFIRM</button>
         </form>
       </div>
@@ -79,13 +95,14 @@ scripts: '/register/index.js'
         <div class="text-center">
           <p class="mb-0">Enter the code to have the fullest forum access.</p>
         </div>
-        <form action="http://dev.fstlncls.com/auth/invite/redeem" class="as-invitation-code-form mt-3" method="post" novalidate data-need-authorization="true">
-          <div class="form-floating">
-            <input type="text" name="invatation_code" class="as-form-required form-control" id="invitation-code" placeholder="Invitation Code" required>
+        <form action="https://fstlncls.bbxlk.cc/auth/invite/redeem" class="as-invitation-code-form mt-3" method="post" novalidate data-need-authorization="true">
+          <div class="form-floating form-pristine">
+            <input type="text" name="invatation_code" class="as-form-required form-control input-pristine" id="invitation-code" placeholder="Invitation Code" required>
             <label for="invitation-code">Invitation Code</label>
             <div class="as-field-error text-danger small d-none">Please provide a valid invitation code</div>
           </div>
-
+          <div class="as-form-error text-danger d-none small"></div>
+          <div class="as-invalid-error d-none">Invitation code error, please input again</div>
           <div class="d-flex justify-content-center mt-4">
             <button type="submit" class="as-submit btn btn-primary w-100 me-2" type="button">CONFIRM</button>
             <button class="as-skip-button btn btn-outline-primary w-100" type="button">SKIP</button>
@@ -98,14 +115,20 @@ scripts: '/register/index.js'
         <div class="text-center">
           <p class="mb-0">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna</p>
         </div>
-        <form action="http://dev.fstlncls.com/auth/update" class="as-set-username-form mt-3" method="post" novalidate data-need-authorization="true">
-          <div class="form-floating">
-            <input type="text" name="username" class="as-form-required form-control" id="username" placeholder="Name" required>
+        <form action="https://fstlncls.bbxlk.cc/auth/update" class="as-set-username-form mt-3" method="post" novalidate data-need-authorization="true">
+          <div class="form-floating form-pristine">
+            <input type="text" name="username" class="as-form-required form-control input-pristine" id="username" placeholder="Name" required>
             <label for="username">Name</label>
             <div class="as-field-error text-danger small d-none">Please provide a valid invitation username</div>
           </div>
+          <div class="as-form-error text-danger d-none small"></div>
+          <div class="as-invalid-error d-none">Please try again.</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-4">SAVE</button>
         </form>
+      </div>
+
+      <div class="as-set-avatar d-none">
+        <h2 class="fs-3 text-center">Set your Avatar</h2>
       </div>
 
     </div> 

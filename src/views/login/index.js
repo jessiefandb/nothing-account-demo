@@ -33,28 +33,29 @@ const Login = class {
     this.submitLogin()
   }
   submitLogin() {
+    var that = this
     this.$loginForm = document.querySelector('.as-login-form')
     this.updateParams(this.$loginForm, false)
-    var form = this.$loginForm && new Form(this.$loginForm, {
+    var form = this.$loginForm && new Form(that.$loginForm, {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
           if (response.data.token) {
             helpers.setToken(response.data.token)
-            if (this.$source === 'store') {
-              helpers.redirectTo(this.$source, response.data.token)
+            if (that.$source === 'store') {
+              helpers.redirectTo(that.$source, response.data.token)
             } else {
-              helpers.redirectTo(this.$source, response.data.multipass)
+              helpers.redirectTo(that.$source, response.data.multipass)
             }
           }
         }
       },
-      fail: function () {
+      fail: function (response) {
         if (!form) return
         if (response.status_code == 404) {
-          this.showFormError(this.$resetForm.querySelector('.as-invalid-error'))
+          this.showFormError(that.$loginForm.querySelector('.as-invalid-error'))
         } else {
-          this.showFormError(this.$resetForm.querySelector('.as-other-error'))
+          this.showFormError(that.$loginForm.querySelector('.as-other-error'))
         }
       }
     })
@@ -81,16 +82,17 @@ const Login = class {
     }
   }
   verifyLogin() {
+    var that = this
     this.$verifyForm = document.querySelector('.as-verify-form')
     this.updateParams(this.$verifyForm, true)
     var form = this.$verifyForm && new Form(this.$verifyForm, {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          if (this.$source === 'store') {
-            helpers.redirectTo(this.$source, helpers.getToken())
+          if (that.$source === 'store') {
+            helpers.redirectTo(that.$source, helpers.getToken())
           } else {
-            helpers.redirectTo(this.$source, response.data.multipass)
+            helpers.redirectTo(that.$source, response.data.multipass)
           }  
         }
       },
@@ -98,10 +100,10 @@ const Login = class {
         console.log('failed')
         // 清除cookie，渲染登录页面
         helpers.removeToken()
-        this.renderLogin()
+        that.renderLogin()
       }
     })
-    this.$verifyForm.dispatchEvent(new Event('submit'))
+    that.$verifyForm.dispatchEvent(new Event('submit'))
   }
 }
 

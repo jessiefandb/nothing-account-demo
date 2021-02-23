@@ -1,6 +1,8 @@
 var serialize = require('./serialize.js')
 var ajax = require('./helpers.js').ajax
+var ajax = require('./helpers.js').ajax
 
+var Pristine = require('./pristine.js')
 function Form ($form, options) {
   if (!$form) return
   this.$form = $form
@@ -24,7 +26,7 @@ Form.prototype = {
         event.preventDefault()
         event.stopPropagation()
 
-        if (!that.validate()) return false
+        if (!that.validate(that.$form)) return false
         // 运行自定义的校验函数
         if ((typeof that.options.validate === 'function') && !that.options.validate.call(that)) return false
 
@@ -58,24 +60,20 @@ Form.prototype = {
       })
     },
   validate:
-    function () {
-      var valid = true
-      var fields = this.fields()
-      console.log(fields)
-      for (var key in fields) {
-        var field = fields[key]
-        // 验空 或 根据 data-regx 指定的正则表达式进行验证 或checkbox未被勾选
-        if ((field.required && !field.value) || (field.regx && !field.regx.test(field.value)) ) {
-          field.$node.classList.add('is-invalid')
-          field.$error && field.$error.classList.remove('d-none')
-          valid = false
-        }
-        // 验证checkbox是否被勾选
-        if (field.type === 'checkbox' && field.required && !field.checked) {
-          field.$error && field.$error.classList.remove('d-none')
-          valid = false
-        }
+    function (form) {
+      let defaultConfig = {
+        // class of the parent element where the error/success class is added
+        classTo: 'form-pristine',
+        classToInput: 'input-pristine',
+        errorClass: 'is-invalid',
+        successClass: 'has-success',
+        // class of the parent element where error text element is appended
+        errorTextParent: 'form-pristine',
+        errorTextTag: 'div',
+        // class of the error text element
+        errorTextClass: 'text-danger small' 
       }
+      var valid = new Pristine(form, defaultConfig).validate()
       return valid
     },
   fields:
@@ -114,8 +112,7 @@ Form.prototype = {
       for (var key in fields) {
         fields[key].$node.disabled = true
       }
-
-      this.$submit.disabled = true
+      if (this.$submit) this.$submit.disabled = true
       // this.$submit.classList.add('debuzz')
 
       setTimeout(function () {
@@ -130,18 +127,18 @@ Form.prototype = {
       for (var key in fields) {
         fields[key].$node.disabled = false
       }
-
-      this.$submit.disabled = false
+      if (this.$submit) this.$submit.disabled = false 
       // this.$submit.classList.remove('debuzz')
     },
   clearErrorMessage:
     function () {
-      var fields = this.fields()
-      for (var key in fields) {
-        var field = fields[key]
-        field.$error && field.$error.classList.add('d-none')
-        field.$node.classList.remove('is-invalid')
-      }
+      this.$error && this.$error.classList.add('d-none')
+      // var fields = this.fields()
+      // for (var key in fields) {
+      //   var field = fields[key]
+      //   field.$error && field.$error.classList.add('d-none')
+      //   field.$node.classList.remove('is-invalid')
+      // }
     },
   showFormError:
     function (errorDom) {
