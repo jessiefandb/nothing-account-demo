@@ -189,7 +189,7 @@ module.exports = function (env, argv) {
       new webpack.optimize.ModuleConcatenationPlugin(),
       new MiniCssExtractPlugin({
         // Name of the result file. May contain [name], [id] and [contenthash]
-        filename: '[name].css.liquid'
+        filename: '[name].css'
       })
 
     ],

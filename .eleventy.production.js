@@ -32,7 +32,14 @@ module.exports = function(config) {
   })
 
   config.addFilter('asset_url', function (url) {
-    return url.startsWith('/') ? '/assets' + url : '/assets/' + url
+
+    if (url.endsWith('.js')) {
+      url = '/assets/scripts/' + ((url.indexOf('/') === 0) ? url.substring(1).split('/').join('-') : url.split('/').join('-'))
+    } else if (url.endsWith('.css')) {
+      url = '/assets/styles/' + ((url.indexOf('/') === 0) ? url.substring(1).split('/').join('-') : url.split('/').join('-'))
+    }
+
+    return url
   })
 
   config.addFilter('asset_img_url', function (url) {
