@@ -1,6 +1,8 @@
 const fs = require('fs')
 const path = require('path')
 
+const timestamp = Date.now()
+
 module.exports = function(config) {
   // setUseGitIgnore 和 addWatchTarget 这两个要配合使用
   // https://www.11ty.dev/docs/ignores/
@@ -33,13 +35,17 @@ module.exports = function(config) {
 
   config.addFilter('asset_url', function (url) {
 
-    if (url.endsWith('.js')) {
-      url = '/assets/scripts/' + ((url.indexOf('/') === 0) ? url.substring(1).split('/').join('-') : url.split('/').join('-'))
+    if (url.startsWith('/scripts/vendor')) {
+      return '/assets' + url + '?' + timestamp
+    } else if (url.startsWith('scripts/vendor')) {
+      return '/assets/' + url + '?' + timestamp
+    } else if (url.endsWith('.js')) {
+      return '/assets/scripts/' + ((url.indexOf('/') === 0) ? url.substring(1).split('/').join('-') : url.split('/').join('-')) + '?' + timestamp
     } else if (url.endsWith('.css')) {
-      url = '/assets/styles/' + ((url.indexOf('/') === 0) ? url.substring(1).split('/').join('-') : url.split('/').join('-'))
+      return '/assets/styles/' + ((url.indexOf('/') === 0) ? url.substring(1).split('/').join('-') : url.split('/').join('-')) + '?' + timestamp
     }
 
-    return url
+    return url + '?' + timestamp
   })
 
   config.addFilter('asset_img_url', function (url) {

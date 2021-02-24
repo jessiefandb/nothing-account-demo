@@ -22,7 +22,7 @@
     {{^stylesheets}}
     <link rel="stylesheet" href="{{ asset_url 'index.css' }}">
     {{/stylesheets}}
-    <script src="/scripts/vendor/lazysizes.js" async></script>
+    <script src="{{ asset_url '/scripts/vendor/lazysizes.js'}}" async></script>
     {{#scripts}}
       <script src="{{ asset_url .}}" defer="defer"></script>
     {{/scripts}}
