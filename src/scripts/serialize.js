@@ -62,4 +62,4 @@ function serialize (form) {
   return q.join('&')
 }
 
-export default serialize
+module.exports = serialize

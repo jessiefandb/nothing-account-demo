@@ -12,7 +12,7 @@ module.exports = function(config) {
 
   // index.css index.js → _site/
   config.addPassthroughCopy({
-    '_compiled': './',
+    '_compiled': '/assets',
     'src/scripts/vendor': 'assets/scripts/vendor',
     'src/assets': 'assets'
   })
@@ -31,7 +31,15 @@ module.exports = function(config) {
   })
 
   config.addFilter('asset_url', function (url) {
-    return url.startsWith('/') ? '/assets' + url : '/assets/' + url
+    if (url.startsWith('/scripts/vendor')) {
+      return '/assets' + url
+    } else if (url.startsWith('scripts/vendor')) {
+      return '/assets/' + url
+    } else if (url.endsWith('.js')) {
+      return '/assets/' + ((url.indexOf('/') === 0) ? url.substring(1) : url)
+    } else if (url.endsWith('.css')) {
+      return '/assets/' + ((url.indexOf('/') === 0) ? url.substring(1) : url)
+    }
   })
 
   config.addFilter('asset_img_url', function (url) {

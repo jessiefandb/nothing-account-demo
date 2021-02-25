@@ -1,5 +1,8 @@
-let bus = require('@assets/scripts/events.js')
-
+// let bus = require('@assets/scripts/events.js')
+const Cookie = require('js-cookie')
+/**
+ * 请求头可能需要Authorization
+ */
 function ajax (options) {
   if (!options) return
 
@@ -8,6 +11,12 @@ function ajax (options) {
   // xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest')
   xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8')
   xhr.setRequestHeader('Accept', 'application/json, text/javascript, */*')
+
+  if (options.needAuthorization) {
+    var token = getToken()
+    token && xhr.setRequestHeader('Authorization', 'Bearer ' + token)
+  }
+
   xhr.withCredentials = true
   xhr.onload = function () {
     (typeof options.always === 'function') && options.always()
@@ -29,26 +38,28 @@ function ajax (options) {
       if (typeof options.fail === 'function') options.fail(response)
     }
 
-    bus.emit(bus.EVENT.HIDE_PROGRESS)
+    // bus.emit(bus.EVENT.HIDE_PROGRESS)
   }
 
   xhr.addEventListener('progress', function (event) {
     if (event.lengthComputable) {
       let percentComplete = event.loaded / event.total
-      // console.log(percentComplete)
+      console.log(percentComplete)
     }
   }, false)
 
-  if (options.method.toUpperCase() === 'GET') {
-    // 如果是 get 请求,无视参数直接发送
-    xhr.send()
-  } else {
-    // 如果是 post 请求, 转化下
-    xhr.send(decodeURI(options.param))
-  }
+  // if (options.method.toUpperCase() === 'GET') {
+  //   // 如果是 get 请求,无视参数直接发送
+  //   xhr.send()
+  // } else {
+  //   // 如果是 post 请求, 转化下
+  //   xhr.send(decodeURI(options.param))
+  // }
+  xhr.send(decodeURI(options.param))
 
-  bus.emit(bus.EVENT.SHOW_PROGRESS)
+  // bus.emit(bus.EVENT.SHOW_PROGRESS)
 }
+
 /**
  *
  * @param {*} a JSON 数据
@@ -94,6 +105,51 @@ function param (a) {
   return buildParams('', a).join('&')
 }
 
+// 存储JWT
+function setToken ($token) {
+  Cookie.set('login_token', $token, { expires: 30 })
+}
+
+// 获取JWT
+function getToken () {
+  return Cookie.get('login_token')
+}
+
+// 删除JWT
+function removeToken () {
+  Cookie.remove('login_token')
+}
+
+// go to callback page
+function redirectTo ($source, $token) {
+  let url = spliceParams($source, $token)
+  window.location.href = url
+}
+
+// splice url
+function spliceParams ($source, $token) {
+  let return_to = searchParams('return_to')
+  let callback = searchParams('callback')
+  if ($source && callback) {
+    if ($source === 'store') {
+      if (return_to) {
+        var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
+      } else {
+        var redirectUrl = callback + "?token=" + $token
+      }
+    } else { 
+      var redirectUrl = callback + "/" + $token 
+    }
+  }
+  return redirectUrl
+}
+// get search params
+function searchParams (param) {
+  let currentUrl = new URL(window.self.location.href)
+  let searchParams = new URLSearchParams(currentUrl.search)
+  return searchParams.get(param)
+}
+
 const Component = {
   setup:
     function (options) {
@@ -119,5 +175,10 @@ const Component = {
 module.exports = {
   ajax: ajax,
   param: param,
+  setToken: setToken,
+  getToken: getToken,
+  removeToken: removeToken,
+  redirectTo: redirectTo,
+  searchParams: searchParams,
   Component: Component
 }

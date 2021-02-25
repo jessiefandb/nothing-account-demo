@@ -8,7 +8,7 @@
     "develop:11ty": "eleventy --watch --serve --port=8081",
     "develop:webpack": "webpack --watch --config webpack.development.config.js --output-path=./_compiled",
     "build": "yarn run build:webpack && yarn run build:11ty",
-    "build:11ty": "eleventy",
+    "build:11ty": "eleventy --config=.eleventy.production.js",
     "build:webpack": "webpack --config webpack.production.config.js --output-path=./_compiled",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -17,9 +17,11 @@
   "license": "ISC",
   "dependencies": {
     "@popperjs/core": "^2.6.0",
-    "axios": "^0.21.1",
     "bootstrap": "^5.0.0-beta1",
-    "lodash": "^4.17.20"
+    "hogan.js": "^3.0.2",
+    "js-cookie": "^2.2.1",
+    "lodash": "^4.17.20",
+    "pristinejs": "^0.1.9"
   },
   "devDependencies": {
     "@11ty/eleventy": "^0.11.1",

@@ -6,6 +6,7 @@ node_modules
 htmls
 debug
 build
+built
 dist
 .DS_Store
 theme/*.sh
