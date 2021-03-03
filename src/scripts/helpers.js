@@ -131,15 +131,19 @@ function spliceParams ($source, $token) {
   let return_to = searchParams('return_to')
   let callback = searchParams('callback')
   if ($source && callback) {
-    if ($source === 'store') {
-      if (return_to) {
-        var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
-      } else {
-        var redirectUrl = callback + "?token=" + $token
+    if ($token) {
+      if ($source === 'store') {  
+        if (return_to) {
+          var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
+        } else {
+          var redirectUrl = callback + "?token=" + $token
+        }    
+      } else { 
+        var redirectUrl = callback + "/" + $token 
       }
-    } else { 
-      var redirectUrl = callback + "/" + $token 
-    }
+    } else {
+      var redirectUrl = callback
+    }   
   }
   return redirectUrl
 }

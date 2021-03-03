@@ -3,12 +3,12 @@ title: Register
 # page 是关键字，不能用
 permalink: "/register/"
 scripts: '/register/index.js'
+stylesheets: '/register/index.css'
 ---
 
 <main>
   <section class="container py-9">
     <div class="container-form">
-
       <div class="as-initial-section">
         <h2 class="fs-3 text-center">CREATE YOUR ACCOUNT</h2>
         <form action="https://fstlncls.bbxlk.cc/auth/verification/email/send" method="post" class="as-get-verification-code-form mt-3" novalidate>
@@ -27,16 +27,15 @@ scripts: '/register/index.js'
             </label>
             <!-- <div class="as-field-error as-error-tips text-danger d-none small">please agree to theTerms of Use</div> -->
           </div>
-          <div class="as-form-error text-danger d-none small mt-3"></div>
+          <div class="as-form-error text-danger d-none small"></div>
           <div class="as-invalid-error d-none">Please provide a valid email address</div>
           <div class="as-frequent-error d-none">Too Many Attempts, please try later</div>
-          <button type="submit" class="as-submit btn btn-primary w-100">CREATE ACCOUNT</button>
+          <button type="submit" class="as-submit btn btn-primary w-100 mt-3">CREATE ACCOUNT</button>
         </form>
         <div class="mt-4 text-center">
           Already have an account? <a class="btn-link" href="/login/">Log in</a>
         </div>     
       </div>
-
       <div class="as-confirm-section d-none">
         <h2 class="fs-3 text-center">Confirm your email</h2>
         <div class="text-center">
@@ -62,7 +61,6 @@ scripts: '/register/index.js'
           <div class="as-frequent-error d-none">Too Many Attempts， please try later</div>
         </form>
       </div>
-
       <div class="as-set-pwd d-none">
         <h2 class="fs-3 text-center">Set Your Password</h2>
         <div class="text-center">
@@ -91,7 +89,6 @@ scripts: '/register/index.js'
           <button type="submit" class="as-submit btn btn-primary w-100 mt-3">CONFIRM</button>
         </form>
       </div>
-
       <div class="as-invitation-code d-none">
         <h2 class="fs-3 text-center">Enter Invitation Code</h2>
         <div class="text-center">
@@ -112,7 +109,6 @@ scripts: '/register/index.js'
           </div>
         </form>
       </div>
-
       <div class="as-set-username d-none">
         <h2 class="fs-3 text-center">Set your Username</h2>
         <div class="text-center">
@@ -130,11 +126,39 @@ scripts: '/register/index.js'
           <button type="submit" class="as-submit btn btn-primary w-100 mt-3">SAVE</button>
         </form>
       </div>
-
-      <div class="as-set-avatar d-none">
-        <h2 class="fs-3 text-center">Set your Avatar</h2>
+    </div>
+    <div class="as-set-avatar d-none mw-text mx-auto">
+      <div class="avatar-step-wrap">
+        {% for data in datas %}
+          <div class="as-step {% unless forloop.first %}d-none{% endunless %}" data-index="{{forloop.index}}">
+            <div>
+              <h2 class="fs-3 text-center mb-5">Select {{data.name}}</h2>
+              <div class="text-center mb-5">
+                <img class="as-avatar-select rounded-circle" data-source="https://place-hold.it/256x256?text=" src="https://place-hold.it/256x256?text=blank" alt="">
+              </div>        
+              <div class="row row-cols-3 row-cols-md-6 g-5 mb-5">
+                {% for number in (1...data.count) %}
+                  <div class="col">
+                    <div class="text-center avatar-option">
+                      <input class="form-check-input btn-check as-option avatar-check" type="radio" id="{{data.id}}-{{number}}" value="{{data.id}}-{{number}}" name="{{data.id}}">
+                      <label class="form-check-label btn p-2 rounded-circle avatar-label" for="{{data.id}}-{{number}}">
+                        <img class="rounded-circle" src="https://place-hold.it/64x64?text={{data.id}}-{{number}}" alt="">
+                      </label>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="as-fixed-pagination position-fixed bottom-0 start-0 border-top py-3 w-100 bg-light" data-index="{{forloop.index}}">
+              <div class="d-flex justify-content-center mx-n2">
+                <button class="as-prev btn btn-outline-primary mx-2" {% if forloop.first %}disabled{% endif %}>Previous</button>
+                <button class="as-next btn btn-primary mx-2">{% if forloop.last %}Save{% else %}Next{% endif %}</button>
+              </div>
+            </div>
+          </div>  
+        {% endfor %}
       </div>
-
-    </div> 
+    </div>
   </section>
+  
 </main>

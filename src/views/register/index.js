@@ -1,5 +1,8 @@
+require('./index.scss')
+
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
+const Avatar = require('scripts/avatar.js')
 
 
 const Register = class {
@@ -31,6 +34,7 @@ const Register = class {
   init () {
     this.showPage()
     this.submitEmail()
+    // this.renderSetAvatar()
   }
   showPage() {
     document.body.classList.remove('invisible')
@@ -223,6 +227,7 @@ const Register = class {
   renderSetAvatar() {
     this.$setUsername.classList.add('d-none')
     this.$setAvatar.classList.remove('d-none')
+    this.$setAvatar && new Avatar(this.$setAvatar)
   }
 }
 
