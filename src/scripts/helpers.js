@@ -133,7 +133,7 @@ function spliceParams ($source, $token) {
   let callback = getParams('callback')
   if ($source && callback) {
     if ($token) {
-      if ($source === 'store') {  
+      if ($source != 'store') {
         if (return_to) {
           var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
         } else {

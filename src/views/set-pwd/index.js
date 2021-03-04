@@ -69,13 +69,15 @@ const Register = class {
   }
   updatePage() {
     var that = this
-    let param = {
-      'multipass': that.$multipass
+    if (that.$multipass) {
+      let param = {
+        'multipass': that.$multipass
+      }
     }
     if (that.$invitationPath) {
       // 用户来自论坛则去邀请码页面
       if (that.$source && that.$source === 'forum') {
-        helpers.goToPage(that.$invitationPath, param)
+        helpers.goToPage(that.$invitationPath,)
       } else {
         // 如果需要设置用户信息，则跳next page页面
         if (that.$path) {
