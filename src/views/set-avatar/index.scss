@@ -1,0 +1,8 @@
+@import "../_layouts/default/theme.scss";
+
+.avatar-step-wrap {
+  .avatar-check:checked + .avatar-label {
+    box-sizing: border-box;
+    border: 2px solid $primary;
+  }
+}

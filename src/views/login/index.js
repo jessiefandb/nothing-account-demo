@@ -7,7 +7,12 @@ const Login = class {
     this.$loginTempWrap = document.querySelector('.as-login-template-wrap')
     this.$loginTemp = document.querySelector('.as-login-template')
 
-    this.$source = helpers.searchParams('source')
+    // 参数
+    this.$source = helpers.getParams('source')
+
+    this.$returnToParam = helpers.getParams('return_to')
+    this.$storeParam = helpers.getParams('store')
+
     this.init()
   }
   
@@ -18,8 +23,10 @@ const Login = class {
   ifLogin() {
     let token = helpers.getToken()
     if (!token) {
+      // 没有登录则渲染登录表单
       this.renderLogin()
     } else {
+      // 验证token
       this.verifyLogin()
     }
   }
@@ -33,18 +40,21 @@ const Login = class {
   }
   submitLogin() {
     var that = this
-    this.$loginForm = document.querySelector('.as-login-form')
+    this.$loginForm = this.$loginTempWrap.querySelector('.as-login-form')
+    // 更新表单参数（是否需要multipass)
     this.updateParams(this.$loginForm, false)
+
     var form = this.$loginForm && new Form(that.$loginForm, {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
           if (response.data.token) {
+            // 存储cookie
             helpers.setToken(response.data.token)
-            if (that.$source === 'store') {
+            if (that.$source && that.$source != 'store') {
               helpers.redirectTo(that.$source, response.data.token)
             } else {
-              helpers.redirectTo(that.$source, response.data.multipass)
+              response.data.multipass && helpers.redirectTo(that.$source, response.data.multipass)
             }
           }
         }
@@ -66,18 +76,19 @@ const Login = class {
     let multipass = $form.querySelector('.as-need-multipass-param')
 
     if (this.$source !== 'store') {
+      // 来源不是商城则multipass参数为0
       if(source) source.value = this.$source
       if ($needMultipass && multipass) {
         multipass.value = 0
       }
     } else if (this.$source === 'store') {
+      // 来源为商城则渲染相关参数
       if ($needMultipass && multipass) {
         multipass.value = 1
       }
-      let returnToParam = helpers.searchParams('return_to')
-      let storeParam = helpers.searchParams('store')
-      if (returnTo && returnToParam) returnTo.value = returnToParam
-      if (store && storeParam) store.value = storeParam
+  
+      if (returnTo && this.$returnToParam) returnTo.value = this.$returnToParam
+      if (store && this.$storeParam) store.value = this.$storeParam
     }
   }
   verifyLogin() {
@@ -88,11 +99,16 @@ const Login = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
+          
           if (that.$source) {
-            if (that.$source === 'store') {
+            if (that.$source != 'store') {
               helpers.redirectTo(that.$source, helpers.getToken())
             } else {
-              helpers.redirectTo(that.$source, response.data.multipass)
+              if(response.data.multipass) {
+                helpers.redirectTo(that.$source, response.data.multipass)
+              } else {
+                helpers.redirectTo(that.$source, )
+              }
             }
           } else {
             helpers.removeToken()
