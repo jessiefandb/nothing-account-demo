@@ -8,7 +8,7 @@ const Login = class {
     this.$loginTempWrap = document.querySelector('.as-login-template-wrap')
     this.$loginTemp = document.querySelector('.as-login-template')
 
-    this.$source = helpers.searchParams('source')
+    this.$source = helpers.getParams('source')
     this.init()
   }
   
@@ -74,8 +74,8 @@ const Login = class {
       if ($needMultipass && multipass) {
         multipass.value = 1
       }
-      let returnToParam = helpers.searchParams('return_to')
-      let storeParam = helpers.searchParams('store')
+      let returnToParam = helpers.getParams('return_to')
+      let storeParam = helpers.getParams('store')
       if (returnTo && returnToParam) returnTo.value = returnToParam
       if (store && storeParam) store.value = storeParam
     }

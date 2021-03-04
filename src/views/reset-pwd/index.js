@@ -3,11 +3,11 @@ const helpers = require('scripts/helpers.js')
 
 const ForgotPsw = class {
   constructor () {
-    this.$email = helpers.searchParams('email')
-    this.$token = helpers.searchParams('token')
+    this.$email = helpers.getParams('email')
+    this.$token = helpers.getParams('token')
 
-    this.$source = helpers.searchParams('source')
-    this.$callback = helpers.searchParams('callback')
+    this.$source = helpers.getParams('source')
+    this.$callback = helpers.getParams('callback')
 
     this.$resetForm = document.querySelector('.as-reset-pwd-form')
     this.$emailParam = this.$resetForm.querySelector('.as-email-param')
@@ -25,7 +25,7 @@ const ForgotPsw = class {
   submitResetPwd() {
     var that = this
     this.updateParams()
-    
+  
     let form = that.$resetForm && new Form(that.$resetForm, {
       done: function (response) {
         if (!response.data) return

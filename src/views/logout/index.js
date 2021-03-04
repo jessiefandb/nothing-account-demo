@@ -3,7 +3,7 @@ const helpers = require('scripts/helpers.js')
 
 const Logout = class {
   constructor () { 
-    this.$source = helpers.searchParams('source')
+    this.$source = helpers.getParams('source')
     this.init()
   }
   
@@ -14,7 +14,7 @@ const Logout = class {
     var that = this
     if (that.$source) {
       helpers.removeToken()
-      helpers.redirectTo(that.$source)
+      helpers.redirectTo(that.$source,)
     }
   }
 }

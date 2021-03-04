@@ -1,0 +1,42 @@
+---
+title: Set Password
+# page 是关键字，不能用
+permalink: "/set-password/"
+scripts: '/set-pwd/index.js'
+---
+
+<main>
+  <section class="container py-9">
+    <div class="container-form">  
+      <div class="as-set-pwd" data-next-page="set-username/" data-invitation-page="invitation-code/">
+        <h2 class="fs-3 text-center">Set Your Password</h2>
+        <div class="text-center">
+          <p class="mb-0">Your password must be 8-20 characters and be a combination of letters, numbers, and symbols (include at least two of the three).</p>
+        </div>
+        <form action="https://fstlncls.bbxlk.cc/auth/register" class="as-set-pwd-form mt-3" method="post" novalidate>
+          <div class="form-floating form-pristine">
+            <input type="password" name="password" class="form-control input-pristine" id="set-pwd"
+              data-pristine-required-message="Please provide a password"
+              data-pristine-pattern= "/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$/"
+              data-pristine-pattern-message="Please match the requested format"
+              placeholder="Password" required>
+            <label for="set-pwd">Password</label>
+            <!-- <div class="as-field-error text-danger small d-none">Please provide a valid email password</div> -->
+          </div>
+          <div class="form-floating mt-3 form-pristine">
+            <input type="password" class="form-control input-pristine" id="confirm-pwd" placeholder="Password" required
+              data-pristine-equals="#set-pwd" data-pristine-equals-message="onfirmed password does not match the new password, please enter again">
+            <label for="confirm-pwd">Confirm Password</label>
+            <!-- <div class="as-field-error text-danger small d-none">Confirmed password does not match the new password, please enter again</div> -->
+          </div>
+          <input type="hidden" class="as-email-param" name="email">
+          <div class="as-form-error text-danger d-none small"></div>
+          <div class="as-invalid-error d-none">Please ensure your password meets all requirements.</div>
+          <div class="as-user-invalid-error d-none">The email has already been taken.</div>
+          <button type="submit" class="as-submit btn btn-primary w-100 mt-3">CONFIRM</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  
+</main>

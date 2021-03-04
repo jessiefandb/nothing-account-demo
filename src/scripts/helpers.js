@@ -120,16 +120,17 @@ function removeToken () {
   Cookie.remove('login_token')
 }
 
-// go to callback page
+// 重定向至callback链接
 function redirectTo ($source, $token) {
   let url = spliceParams($source, $token)
   window.location.href = url
 }
 
-// splice url
+
+// 拼接url
 function spliceParams ($source, $token) {
-  let return_to = searchParams('return_to')
-  let callback = searchParams('callback')
+  let return_to = getParams('return_to')
+  let callback = getParams('callback')
   if ($source && callback) {
     if ($token) {
       if ($source === 'store') {  
@@ -147,11 +148,37 @@ function spliceParams ($source, $token) {
   }
   return redirectUrl
 }
-// get search params
-function searchParams (param) {
+// 查询参数
+function getParams (param) {
+  return searchParams().get(param)
+}
+
+// 获取当前链接的searchParams
+function searchParams () {
   let currentUrl = new URL(window.self.location.href)
-  let searchParams = new URLSearchParams(currentUrl.search)
-  return searchParams.get(param)
+  return new URLSearchParams(currentUrl.search)
+}
+
+// 跳转至下个页面（path, param）
+function goToPage(path, param) {
+  let search = searchParams()
+  // 遍历参数
+  for (key in param) {
+    search.set(key, param[key])
+  }
+  let origin = new URL(window.self.location.origin)
+  let url = origin + path + '?' + search
+  window.location.href = url
+}
+
+function renderParam(value, dom, arrayInput) {
+  if (!value) return
+  if (dom) {
+    dom.innerHTML = this.$email
+  }
+  arrayInput && Array.prototype.map.call(arrayInput, (param) => {
+    param.value = value
+  })
 }
 
 const Component = {
@@ -183,6 +210,8 @@ module.exports = {
   getToken: getToken,
   removeToken: removeToken,
   redirectTo: redirectTo,
-  searchParams: searchParams,
+  getParams: getParams,
+  goToPage: goToPage,
+  renderParam: renderParam,
   Component: Component
 }

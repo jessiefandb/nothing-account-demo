@@ -1,14 +1,48 @@
 ---
-title: Email Verify
+title: Test
 # page 是关键字，不能用
-permalink: "/email-verify/"
-scripts: '/email-verify/index.js'
+permalink: "/test/"
+scripts: '/test/index.js'
+stylesheets: '/test/index.css'
 ---
 
 <main>
   <section class="container py-9">
     <div class="container-form">
-      
+      <div class="as-initial-section">
+        <h2 class="fs-3 text-center">CREATE YOUR ACCOUNT</h2>
+        <form action="https://fstlncls.bbxlk.cc/auth/verification/email/send" method="post" class="as-email-form mt-3" novalidate>
+          <div class="form-floating as-form-input-wrap form-pristine">
+            <input type="email" name="email" class="as-user-email form-control input-pristine" id="email-register" placeholder="Email address" required
+              data-pristine-required-message="Please input a email address"
+              data-pristine-email-message="Please provide a valid email address">
+            <label for="email-register">Email address</label>
+            <!-- <div class="as-field-error as-error-tips text-danger d-none small">Please provide a valid email address</div> -->
+          </div>
+          <div class="form-check mt-3 form-pristine">
+            <input class="form-check-input" type="checkbox" name="is_agree" id="flexCheckDefault"
+              data-pristine-required-message="Please read and agree to the Terms of Use" required>
+            <label class="form-check-label" for="flexCheckDefault">
+              To continue, please read <a href="">Privacy Policy</a> and agree to the <a href="">Terms of Use</a>.
+            </label>
+            <!-- <div class="as-field-error as-error-tips text-danger d-none small">please agree to theTerms of Use</div> -->
+          </div>
+          <div class="as-form-error text-danger d-none small"></div>
+          <div class="as-invalid-error d-none">Please provide a valid email address</div>
+          <div class="as-frequent-error d-none">Too Many Attempts, please try later</div>
+          <button type="submit" class="as-submit btn btn-primary w-100 mt-3">CREATE ACCOUNT</button>
+        </form>
+        <form action="https://fstlncls.bbxlk.cc/auth/register" class="as-check-email-form" method="post" novalidate>
+          <input type="hidden" name="is_check" value="1">
+          <input type="hidden" name="email" class="as-email-param">
+          <div class="as-form-error text-danger d-none small"></div>
+          <div class="as-invalid-error d-none">Your email is invalid.</div>
+        </form>
+        <div class="mt-4 text-center">
+          Already have an account? <a class="btn-link" href="/login/">Log in</a>
+        </div>     
+      </div>
+
       <div class="as-confirm-section d-none">
         <h2 class="fs-3 text-center">Confirm your email</h2>
         <div class="text-center">
@@ -106,11 +140,9 @@ scripts: '/email-verify/index.js'
           <div class="as-step {% unless forloop.first %}d-none{% endunless %}" data-index="{{forloop.index}}">
             <div>
               <h2 class="fs-3 text-center mb-5">Select {{data.name}}</h2>
-              {% unless forloop.first %}
               <div class="text-center mb-5">
                 <img class="as-avatar-select rounded-circle" data-source="https://place-hold.it/256x256?text=" src="https://place-hold.it/256x256?text=blank" alt="">
-              </div>    
-              {% endunless %}
+              </div>        
               <div class="row row-cols-3 row-cols-md-6 g-5 mb-5">
                 {% for number in (1...data.count) %}
                   <div class="col">
@@ -134,5 +166,6 @@ scripts: '/email-verify/index.js'
         {% endfor %}
       </div>
     </div>
-  </section> 
+  </section>
+  
 </main>
