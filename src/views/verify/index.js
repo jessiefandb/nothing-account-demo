@@ -1,6 +1,6 @@
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
-
+const Params = require('scripts/renderParams.js')
 
 const Verify = class {
   constructor () {
@@ -18,10 +18,6 @@ const Verify = class {
     // 发送验证码表单
     this.$emailForm = this.$parent.querySelector('.as-email-form')
 
-    // 渲染email
-    this.$renderEmail = this.$parent.querySelector('.as-render-email')
-    this.$emailParam = this.$parent.querySelectorAll('.as-email-param')
-
     // send again and countdown
     this.$sendAgain = this.$parent.querySelector('.as-send-again')
     this.$countdownWrap = this.$parent.querySelector('.as-countdown-wrap')
@@ -33,24 +29,13 @@ const Verify = class {
     this.init()
   } 
   init () {
-    this.renderEmail()
-
+    new Params(this.$parent)
     this.submitVerification()
     this.sendVerificationCode()
 
     this.addChangeEmailListener()
     this.addSendAgainListener()
 
-  }
-  // 将url的email参数渲染至展示dom及表单
-  renderEmail() {
-    if (!this.$email) return
-    if (this.$renderEmail) {
-      this.$renderEmail.innerHTML = this.$email
-    }
-    this.$emailParam && Array.prototype.map.call(this.$emailParam, (param) => {
-      param.value = this.$email
-    })
   }
   // 绑定验证码提交事件
   submitVerification() {

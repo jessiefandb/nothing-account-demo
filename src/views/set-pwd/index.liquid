@@ -17,8 +17,10 @@ scripts: '/set-pwd/index.js'
           <div class="form-floating form-pristine">
             <input type="password" name="password" class="form-control input-pristine" id="set-pwd"
               data-pristine-required-message="Please provide a password"
+              {% comment %}
               data-pristine-pattern= "/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$/"
               data-pristine-pattern-message="Please match the requested format"
+              {% endcomment %}
               placeholder="Password" required>
             <label for="set-pwd">Password</label>
             <!-- <div class="as-field-error text-danger small d-none">Please provide a valid email password</div> -->

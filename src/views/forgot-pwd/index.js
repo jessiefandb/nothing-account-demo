@@ -1,10 +1,15 @@
 const Form = require('scripts/form.js')
+const helpers = require('scripts/helpers.js')
 const Links = require('scripts/renderLinks.js')
+const Params = require('scripts/renderParams.js')
 
 const ForgotPwd = class {
   constructor () {
     this.$forgotPwd = document.querySelector('.as-forgot-password')
     this.$successPage = document.querySelector('.as-success-page')
+
+    this.$forgotPwdform = document.querySelector('.as-forgot-pwd-form')
+
 
     // record email
     this.$userEmail = this.$forgotPwd.querySelector('.as-user-email')
@@ -14,11 +19,12 @@ const ForgotPwd = class {
   } 
   init () {
     new Links()
+    new Params(this.$forgotPwdform)
     this.submitForgotPwd()
   }
+
   submitForgotPwd() {
     var that = this
-    this.$forgotPwdform = document.querySelector('.as-forgot-pwd-form')
     var form = this.$forgotPwdform && new Form(this.$forgotPwdform, {
       done: function (response) {
         if (!response.data) return

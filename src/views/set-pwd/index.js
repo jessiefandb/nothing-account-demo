@@ -1,5 +1,6 @@
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
+const Params = require('scripts/renderParams.js')
 
 const Register = class {
   constructor () {
@@ -12,9 +13,6 @@ const Register = class {
     this.$path = this.$parent.dataset.nextPage
     // 邀请码路径
     this.$invitationPath = this.$parent.dataset.invitationPage
-    // 若链接中含有email参数
-    this.$email = helpers.getParams('email')
-    this.$emailParam = this.$parent.querySelectorAll('.as-email-param')
 
     this.$source = helpers.getParams('source')
 
@@ -25,19 +23,9 @@ const Register = class {
     this.init()
   } 
   init () {
+    new Params(this.$parent)
     this.renderEmail()
     this.submitSetPwd()
-  }
-  
-  // 将url的email参数渲染至表单
-  renderEmail() {
-    if (!this.$email) return
-    if (this.$renderEmail) {
-      this.$renderEmail.innerHTML = this.$email
-    }
-    this.$emailParam && Array.prototype.map.call(this.$emailParam, (param) => {
-      param.value = this.$email
-    })
   }
 
   submitSetPwd() {

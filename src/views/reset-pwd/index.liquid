@@ -7,7 +7,7 @@ scripts: '/reset-pwd/index.js'
 
 <main>
   <section class="container py-9">
-    <div class="">
+    <div class="as-reset-pwd" data-next-page="login/">
       <h2 class="fs-3 text-center">UPDATE PASSWORD</h2>
       <div class="container-form">
         <div class="text-center">
@@ -19,8 +19,10 @@ scripts: '/reset-pwd/index.js'
           <div class="form-floating form-pristine">
             <input type="password" name="password" class="as-pwd form-control input-pristine" id="reset-pwd" placeholder="Password" required
             data-pristine-required-message="Please provide a password"
+            {% comment %}
             data-pristine-pattern= "/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$/"
-            data-pristine-pattern-message="Please match the requested format" >
+            data-pristine-pattern-message="Please match the requested format"
+            {% endcomment %} >
             <label for="reset-pwd">Password</label>
           </div>
           <div class="form-floating mt-3 form-pristine">

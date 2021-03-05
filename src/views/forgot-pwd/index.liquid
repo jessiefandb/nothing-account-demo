@@ -21,6 +21,9 @@ scripts: '/forgot-pwd/index.js'
             <label for="email">Email address</label>
             <!-- <div class="as-field-error as-error-tips text-danger d-none small mt-2">Please enter a valid email address</div> -->
           </div>
+          <input type="hidden" name="source" class="as-source-param">
+          <input type="hidden" name="callback" class="as-callback-param">
+          <input type="hidden" name="return_to" class="as-return-to-param">
           <div class="as-form-error text-danger d-none small"></div>
           <div class="as-invalid-error d-none">The account does not exist</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-3">Reset</button>
