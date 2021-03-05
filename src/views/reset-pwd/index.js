@@ -28,7 +28,7 @@ const ForgotPsw = class {
         if (response.status_code == 200) {
           // 不自动登录,显示重置成功页面
           // 暂时重定向至登录页面
-          window.location.href = 'http://localhost:8081/login/' + '?callback=' + that.$callback + '&source' + that.$source
+          helpers.goToPage('login/')
         }
       },
       fail: function () {
