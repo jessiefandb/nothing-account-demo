@@ -25,12 +25,8 @@ const Register = class {
     this.init()
   } 
   init () {
-    this.showPage()
     this.renderEmail()
     this.submitSetPwd()
-  }
-  showPage() {
-    document.body.classList.remove('invisible')
   }
   
   // 将url的email参数渲染至表单
@@ -81,7 +77,7 @@ const Register = class {
       } else {
         // 如果需要设置用户信息，则跳next page页面
         if (that.$path) {
-          helpers.goToPage(that.$path, param)
+          helpers.goToPage(that.$path)
         } else {
           // 不需要设置用户信息，则返回callback页面
           if (that.$source && that.$source != 'store') {

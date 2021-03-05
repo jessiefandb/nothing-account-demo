@@ -144,7 +144,7 @@ function spliceParams ($source, $token) {
       }
     } else {
       var redirectUrl = callback
-    }   
+    }
   }
   return redirectUrl
 }
@@ -161,6 +161,11 @@ function searchParams () {
 
 // 跳转至下个页面（path, param）
 function goToPage(path, param) {
+  let url = getUrl(path, param)
+  window.location.href = url
+}
+
+function getUrl(path, param) {
   let search = searchParams()
   // 遍历参数
   for (key in param) {
@@ -168,7 +173,7 @@ function goToPage(path, param) {
   }
   let origin = new URL(window.self.location.origin)
   let url = origin + path + '?' + search
-  window.location.href = url
+  return url
 }
 
 function renderParam(value, dom, arrayInput) {
@@ -212,6 +217,7 @@ module.exports = {
   redirectTo: redirectTo,
   getParams: getParams,
   goToPage: goToPage,
+  getUrl: getUrl,
   renderParam: renderParam,
   Component: Component
 }

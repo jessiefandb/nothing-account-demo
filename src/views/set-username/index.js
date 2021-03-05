@@ -15,13 +15,8 @@ const Test = class {
     this.init()
   } 
   init () {
-    this.showPage()
     this.submitSetUsername()
   }
-  showPage() {
-    document.body.classList.remove('invisible')
-  }
-
   submitSetUsername() {
     var that = this
     // 设置用户名需要认证

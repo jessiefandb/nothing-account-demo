@@ -33,7 +33,6 @@ const Verify = class {
     this.init()
   } 
   init () {
-    this.showPage()
     this.renderEmail()
 
     this.submitVerification()
@@ -42,9 +41,6 @@ const Verify = class {
     this.addChangeEmailListener()
     this.addSendAgainListener()
 
-  }
-  showPage() {
-    document.body.classList.remove('invisible')
   }
   // 将url的email参数渲染至展示dom及表单
   renderEmail() {

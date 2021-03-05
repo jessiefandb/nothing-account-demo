@@ -31,7 +31,13 @@ Form.prototype = {
         
         that.freeze()
 
-        var param = serialize(that.$form)
+        // 如果有param参数则自定义param
+        if (typeof that.options.params === 'object') {
+          var param = that.options.params
+        } else {
+          var param = serialize(that.$form)
+        } 
+
         var ajaxOptions = {
           method: that.$form.method.toUpperCase(),
           url: that.$form.action,

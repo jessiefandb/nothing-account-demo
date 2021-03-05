@@ -16,14 +16,9 @@ const Register = class {
     this.init()
   } 
   init () {
-    this.showPage()
     this.addSkipListener()
     this.submitInvitationCode()
   }
-  showPage() {
-    document.body.classList.remove('invisible')
-  }
-
   addSkipListener() {
     var that = this
     this.$skipBtn && this.$skipBtn.addEventListener('click', () => {
