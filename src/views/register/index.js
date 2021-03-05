@@ -1,6 +1,7 @@
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 const Links = require('scripts/renderLinks.js')
+const Params = require('scripts/renderParams.js')
 
 const Register = class {
   constructor () {
@@ -10,14 +11,8 @@ const Register = class {
 
     // 跳转的页面路径
     this.$path = this.$parent.dataset.nextPage
-    // 若链接中含有email参数
-    this.$email = helpers.getParams('email')
-    // 需要渲染的email输入框
-    this.$emailParam = document.querySelectorAll('.as-email-param')
-
     // 邮箱表单
     this.$emailForm = this.$parent.querySelector('.as-email-form')
-
     // email输入
     this.$userEmail = this.$parent.querySelector('.as-user-email')
 
@@ -25,21 +20,10 @@ const Register = class {
   } 
   init () {
     new Links()
-    this.renderEmail()
-    this.updateEmail()
+    new Params(this.$parent)
     this.checkEmail()
   }
-  // 若url中带有email参数则渲染email
-  renderEmail() {
-    this.$email && Array.prototype.map.call(this.$emailParam, (param) => {
-      param.value = this.$email
-    })
-  }
-  updateEmail() {
-    this.$email && Array.prototype.map.call(this.$emailParam, (param) => {
-      param.value = this.$email
-    })
-  }
+
   checkEmail() {
     var that = this
     let form = this.$emailForm && new Form(this.$emailForm, {

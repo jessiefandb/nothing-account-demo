@@ -1,0 +1,53 @@
+const helpers = require('scripts/helpers.js')
+
+const Params = class{
+  constructor ($parent) {
+    this.$parent = $parent
+
+    // url中参数
+    this.$email = helpers.getParams('email')
+    this.$token = helpers.getParams('token')
+    this.$multipass = helpers.getParams('multipass')
+    this.$source = helpers.getParams('source')
+    this.$callback = helpers.getParams('callback')
+    this.$returnTo = helpers.getParams('return_to')
+
+    // 需要存储数据的dom节点
+    this.$renderEmail = this.$parent.querySelectorAll('.as-render-email')
+
+    // 跳转的页面路径
+    this.$emailParam = this.$parent.querySelectorAll('.as-email-param')
+    this.$tokenParam = this.$parent.querySelectorAll('.as-token-param')
+
+    this.$sourceParam = this.$parent.querySelectorAll('.as-source-param')
+    this.$callbackParam = this.$parent.querySelectorAll('.as-callback-param')
+    this.$returnToParam = this.$parent.querySelectorAll('.as-return-to-param')
+
+    this.init()
+  }
+  init () {
+    this.renderElements()
+    this.renderParams() 
+  }
+  renderElements() {
+    this.$email && this.$renderEmail && Array.prototype.map.call(this.$renderEmail, (ele) => {
+      ele.innerHTML = this.$email
+    })
+  }
+  renderParams() {
+    this.$email && this.$emailParam && Array.prototype.map.call(this.$emailParam, (param) => {
+      param.value = this.$email
+    })
+    this.$source && this.$sourceParam && Array.prototype.map.call(this.$sourceParam, (param) => {
+      param.value = this.$source
+    })
+    this.$callback && this.$callbackParam && Array.prototype.map.call(this.$callbackParam, (param) => {
+      param.value = this.$callback
+    })
+    this.$returnTo && this.$returnToParam && Array.prototype.map.call(this.$returnToParam, (param) => {
+      param.value = this.$returnTo
+    })
+  }
+}
+
+module.exports = Params
