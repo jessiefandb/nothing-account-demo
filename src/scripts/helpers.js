@@ -145,6 +145,9 @@ function spliceParams ($source, $token) {
     } else {
       var redirectUrl = callback
     }
+  } else {
+    // 没有callback连接则回论坛首页
+    var redirectUrl = "https://fstlnforum.bbxlk.cc"
   }
   return redirectUrl
 }

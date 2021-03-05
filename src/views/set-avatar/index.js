@@ -103,13 +103,12 @@ const Set_avatar = class {
   }
   submitAvatar() {
     var that = this
-
     let form = this.$setAvatarForm && new Form(this.$setAvatarForm, {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          // that.updatePage()
-          console.log(response.data)
+          that.updatePage()
+          // console.log(response.data)
         }
       },
       fail: function(response) {
