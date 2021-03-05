@@ -1,6 +1,7 @@
 const Hogan = require('hogan.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
+const Links = require('scripts/renderLinks.js')
 
 const Login = class {
   constructor () {
@@ -36,7 +37,8 @@ const Login = class {
       let html = Hogan.compile(this.$loginTemp.innerHTML)
       this.$loginTempWrap.innerHTML = html && html.render()
     }
-    this.submitLogin()
+    new Links()
+    this.submitLogin()  
   }
   submitLogin() {
     var that = this
@@ -107,7 +109,7 @@ const Login = class {
               if(response.data.multipass) {
                 helpers.redirectTo(that.$source, response.data.multipass)
               } else {
-                helpers.redirectTo(that.$source, )
+                helpers.redirectTo(that.$source)
               }
             }
           } else {

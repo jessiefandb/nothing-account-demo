@@ -2,6 +2,7 @@
 title: Login
 # page 是关键字，不能用
 permalink: "/login/"
+invisible: true
 scripts: '/login/index.js'
 ---
 
@@ -43,8 +44,8 @@ scripts: '/login/index.js'
         
       </form>
       <div class="d-flex mt-5 justify-content-center">
-        <a class="btn-link text-center w-100 border-end border-1" href="/register/">Create Account</a>
-        <a class="btn-link text-center w-100" href="/forgot-password/">Forgot password</a>
+        <a class="btn-link text-center w-100 border-end border-1 as-update-link" data-link="register/" href="/register/">Create Account</a>
+        <a class="btn-link text-center w-100 as-update-link" data-link="forgot-password" href="/forgot-password/">Forgot password</a>
       </div>
     </div>
   </section>

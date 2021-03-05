@@ -1,4 +1,5 @@
 const Form = require('scripts/form.js')
+const Links = require('scripts/renderLinks.js')
 
 const ForgotPwd = class {
   constructor () {
@@ -12,11 +13,8 @@ const ForgotPwd = class {
     this.init()
   } 
   init () {
-    this.showPage()
+    new Links()
     this.submitForgotPwd()
-  }
-  showPage () {
-    document.body.classList.remove('invisible')
   }
   submitForgotPwd() {
     var that = this

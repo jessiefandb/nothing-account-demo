@@ -16,11 +16,7 @@ const ForgotPsw = class {
     this.init()
   } 
   init () {
-    this.showPage()
     this.submitResetPwd()
-  }
-  showPage() {
-    document.body.classList.remove('invisible')
   }
   submitResetPwd() {
     var that = this

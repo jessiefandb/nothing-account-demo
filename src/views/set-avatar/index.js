@@ -28,15 +28,10 @@ const Set_avatar = class {
     this.init()
   } 
   init () {
-    this.showPage()
-
     this.updateAvatar()
     this.changePagination()
     this.listenChangeChoice()
     this.listenSaveAvatar()
-  }
-  showPage() {
-    document.body.classList.remove('invisible')
   }
   changePagination() {
     var that = this
@@ -108,11 +103,13 @@ const Set_avatar = class {
   }
   submitAvatar() {
     var that = this
+
     let form = this.$setAvatarForm && new Form(this.$setAvatarForm, {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          that.updatePage()
+          // that.updatePage()
+          console.log(response.data)
         }
       },
       fail: function(response) {

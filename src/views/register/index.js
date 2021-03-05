@@ -1,5 +1,6 @@
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
+const Links = require('scripts/renderLinks.js')
 
 const Register = class {
   constructor () {
@@ -23,13 +24,10 @@ const Register = class {
     this.init()
   } 
   init () {
-    this.showPage()
+    new Links()
     this.renderEmail()
     this.updateEmail()
     this.checkEmail()
-  }
-  showPage() {
-    document.body.classList.remove('invisible')
   }
   // 若url中带有email参数则渲染email
   renderEmail() {
