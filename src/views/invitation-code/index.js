@@ -27,7 +27,7 @@ const Register = class {
   }
   updatePage() {
     var that = this
-    if (this.$path) {
+    if (this.$path && typeof this.$path !== 'undefined') {
       helpers.goToPage(this.$path)
     } else {
       // 不需要设置用户信息，则返回callback页面

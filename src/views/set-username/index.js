@@ -29,13 +29,17 @@ const Test = class {
       },
       fail: function (response) {
         if (!form) return
-        this.showFormError(that.$setUsernameForm.querySelector('.as-invalid-error'))
+        if (response.status_code == 422) {
+          this.showFormError(that.$setUsernameForm.querySelector('.as-already-error'))
+        } else {
+          this.showFormError(that.$setUsernameForm.querySelector('.as-invalid-error'))
+        }
       }
     })
   }
   updatePage() {
     var that = this
-    if (this.$path) {
+    if (this.$path && typeof this.$path !== 'undefined') {
       helpers.goToPage(this.$path)
     } else {
       // 不需要设置用户信息，则返回callback页面

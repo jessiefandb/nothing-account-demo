@@ -18,19 +18,19 @@ const Register = class {
 
     // 初始化multipass
     this.$multipass = null
+    // 初始化参数
+    this.$param = null
   
 
     this.init()
   } 
   init () {
     new Params(this.$parent)
-    this.renderEmail()
     this.submitSetPwd()
   }
 
   submitSetPwd() {
     var that = this
-    console.log(that.$invitationPath)
     let form = this.$setPwdForm && new Form(this.$setPwdForm, {
       done: function (response) {
         if (!response.data) return
@@ -47,46 +47,30 @@ const Register = class {
           this.showFormError(that.$setPwdForm.querySelector('.as-user-invalid-error'))
         } else {
           this.showFormError(that.$setPwdForm.querySelector('.as-invalid-error'))
-        }   
+        }
       }
     })
   }
   updatePage() {
     var that = this
     if (that.$multipass) {
-      let param = {
+      this.$param = {
         'multipass': that.$multipass
       }
     }
-    if (that.$invitationPath) {
-      // 用户来自论坛则去邀请码页面
-      if (that.$source && that.$source === 'forum') {
-        helpers.goToPage(that.$invitationPath,)
-      } else {
-        // 如果需要设置用户信息，则跳next page页面
-        if (that.$path) {
-          helpers.goToPage(that.$path)
-        } else {
-          // 不需要设置用户信息，则返回callback页面
-          if (that.$source && that.$source != 'store') {
-            helpers.redirectTo(that.$source, helpers.getToken())
-          } else {
-            that.$multipass && helpers.redirectTo('store', that.$multipass)
-          }
-        }  
-      }
+
+    if (that.$source && that.$source === 'forum' && that.$invitationPath && typeof that.$invitationPath !== 'undefined') { 
+      // 来源于论坛，且有邀请码页面，则去邀请码
+      helpers.goToPage(that.$invitationPath, this.$param) 
+    } else if (that.$path && typeof that.$path !== 'undefined') {
+      // 没有邀请码或者不来自论坛，但有下一页
+      helpers.goToPage(that.$path)
+    } else if (that.$source && that.$source !== 'store') {
+      // 没有下一页，来自于论坛
+      helpers.redirectTo(that.$source, helpers.getToken())
     } else {
-      // 没有邀请码页面
-      if (that.$path) {
-        helpers.goToPage(that.$path, param)
-      } else {
-        // 不需要设置用户信息，则返回callback页面
-        if (that.$source && that.$source != 'store') {
-          helpers.redirectTo(that.$source, helpers.getToken())
-        } else {
-          that.$multipass && helpers.redirectTo('store', that.$multipass)
-        }
-      }
+      // 来自于商城
+      that.$multipass && helpers.redirectTo('store', that.$multipass)
     }
   }
 }
