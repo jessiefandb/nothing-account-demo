@@ -9,7 +9,7 @@ scripts: '/login/index.js'
 <main>
   <section class="as-login-template-wrap">
   </section>
-  <form action="https://fstlncls.bbxlk.cc/auth/me" method="get" class="as-verify-form d-none" data-need-authorization="true" novalidate>
+  <form action="https://fstlncls.bbxlk.cc/auth/me" method="get" class="as-verify-form d-none" data-need-authorization="true" novalidate autocomplete="off">
     <input type="hidden" name="need_multipass" class="as-need-multipass-param">
     <input type="hidden" name="return_to" class="as-return-to-param">
     <input type="hidden" name="store" class="as-store-param">
@@ -19,28 +19,28 @@ scripts: '/login/index.js'
 <script type="text/mustache" class="as-login-template">
   <section class="container py-9">
     <div class="container-form">
-      <h2 class="fs-3 text-center">LOG IN TO YOUR ACCOUNT</h2>
-      <form action="https://fstlncls.bbxlk.cc/auth/login" method="post" class="as-login-form mt-3" novalidate>
-        <div class="form-floating mb-3 as-form-input-wrap form-pristine">
+      <h2 class="fs-3 text-center mb-0">LOG IN TO YOUR ACCOUNT</h2>
+      <form action="https://fstlncls.bbxlk.cc/auth/login" method="post" class="as-login-form mt-3" novalidate autocomplete="off">
+        <div class="form-floating as-form-input-wrap form-pristine">
           <input type="text" name="email" class="as-form-input form-control input-pristine" id="floatingInput" placeholder="Email address" required
           data-pristine-required-message="Please input a email address">
           <label for="floatingInput">Email address</label>
         </div>
         <div class="form-floating form-pristine">
-          <input type="password" name="password" class="form-control input-pristine" id="floatingPassword" placeholder="Password" required
+          <input type="password" name="password" class="form-control input-pristine border-top-0" id="floatingPassword" placeholder="Password" required
           data-pristine-required-message="Please input a password">
           <label for="floatingPassword">Password</label>
         </div>
         <input type="hidden" name="source" class="as-source-param">
         <input type="hidden" name="return_to" class="as-return-to-param">
         <input type="hidden" name="store" class="as-store-param">
-        <div class="as-form-error text-danger d-none small"></div>
+        <div class="as-form-error text-danger d-none small text-center mt-2"></div>
         <div class="as-invalid-error d-none">Your email or password was entered incorrectly</div>
         <div class="as-other-error d-none">Something went wrong, please try again</div>
-        <div class="mt-4">
+        <div class="mt-3">
           <p class="mb-0">By logging in, you agree to <a href="">Privacy Policy</a> and <a href="">Terms of Use</a>.</p>
         </div>
-        <button type="submit" class="as-submit btn btn-primary w-100 mt-2">Login</button>
+        <button type="submit" class="as-submit btn btn-primary w-100 mt-5 btn-lg">Login</button>
         
       </form>
       <div class="d-flex mt-5 justify-content-center">
