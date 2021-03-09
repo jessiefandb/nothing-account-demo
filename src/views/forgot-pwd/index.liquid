@@ -10,11 +10,11 @@ scripts: '/forgot-pwd/index.js'
     <div class="container-form">
 
       <div class="as-forgot-password">
-        <h2 class="fs-3 text-center">RESET PASSWORD</h2>
-        <div class="text-center">
-          <p>Enter your email to receive instructions on how to reset your password.</p>
+        <h2 class="fs-3 text-center mb-0">RESET PASSWORD</h2>
+        <div class="text-center mt-3">
+          <p class="mb-0">Enter your email to receive instructions on how to reset your password.</p>
         </div>
-        <form action="https://fstlncls.bbxlk.cc/auth/pwd/forget" method="post" class="as-forgot-pwd-form" novalidate>
+        <form action="https://fstlncls.bbxlk.cc/auth/pwd/forget" method="post" class="as-forgot-pwd-form mt-3" novalidate autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="text" name="email" class="as-user-email form-control input-pristine" id="email" placeholder="Email address" required
             data-pristine-required-message="Please input a email address">
@@ -34,12 +34,12 @@ scripts: '/forgot-pwd/index.js'
       </div>
 
       <div class="as-success-page d-none">
-        <h2 class="fs-3 text-center">RESET PASSWORD</h2> 
-        <div class="text-center">
+        <h2 class="fs-3 text-center mb-0">RESET PASSWORD</h2> 
+        <div class="text-center mt-3">
           <p>You should receive a link in a few moments. Please open that link to reset your password.</p>
-          <p class="as-render-email"></p>
+          <p class="as-render-email mb-0"></p>
         </div>
-        <a href="/login/" data-link="login/" class="btn btn-primary w-100 mt-3 as-update-link">BACK TO LOG IN</a>
+        <a href="/login/" data-link="login/" class="btn btn-primary w-100 mt-5 as-update-link">BACK TO LOG IN</a>
         
       </div>
     </div>
