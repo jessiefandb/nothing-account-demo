@@ -89,7 +89,7 @@ Form.prototype = {
         errorTextParent: 'form-pristine',
         errorTextTag: 'div',
         // class of the error text element
-        errorTextClass: 'text-danger small' 
+        errorTextClass: 'invalid-feedback'
       }
       var valid = new Pristine(form, defaultConfig).validate()
       return valid

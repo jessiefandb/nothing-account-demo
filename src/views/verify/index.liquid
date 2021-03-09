@@ -9,12 +9,12 @@ scripts: '/verify/index.js'
   <section class="container py-9">
     <div class="container-form">  
       <div class="as-verify-section" data-next-page="set-password/" data-prev-page="register/">
-        <h2 class="fs-3 text-center">Confirm your email</h2>
-        <div class="text-center">
+        <h2 class="fs-3 text-center mb-0">Confirm your email</h2>
+        <div class="text-center mt-3">
           <p class="mb-0">We have sent a verification code to your Email: <span class="as-render-email text-decoration-underline"></span>  <a class="as-change btn-link" type="button">Change</a></p>
           <p class="mb-0">Please activate your account within 24 hours</p>
         </div>
-        <form action="https://fstlncls.bbxlk.cc/auth/verification/email/verify" method="post" class="as-verification-form mt-3" novalidate>
+        <form action="https://fstlncls.bbxlk.cc/auth/verification/email/verify" method="post" class="as-verification-form mt-3" novalidate autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="text" name="verification_code" class="form-control input-pristine" id="verification-code" placeholder="Verification code"
               data-pristine-required-message="Please provide a valid verification code" required>

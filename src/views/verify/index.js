@@ -48,7 +48,7 @@ const Verify = class {
         }
       },
       fail: function (response) {
-        if (this.$form) return 
+        if (!that.$form) return
         this.showFormError(that.$verifyForm.querySelector('.as-invalid-error'))
       }
     })
