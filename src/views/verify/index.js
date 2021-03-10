@@ -15,8 +15,6 @@ const Verify = class {
     this.$email = helpers.getParams('email')
     // 验证码表单
     this.$verifyForm = this.$parent.querySelector('.as-verification-form')
-    // 发送验证码表单
-    this.$emailForm = this.$parent.querySelector('.as-email-form')
 
     // send again and countdown
     this.$sendAgain = this.$parent.querySelector('.as-send-again')
@@ -29,10 +27,11 @@ const Verify = class {
     this.init()
   } 
   init () {
+    // 渲染url中的email参数
     new Params(this.$parent)
+    this.initCountdown()
     this.submitVerification()
     this.sendVerificationCode()
-
     this.addChangeEmailListener()
     this.addSendAgainListener()
 
@@ -53,26 +52,7 @@ const Verify = class {
       }
     })
   }
-  // 发送邮箱验证码
-  sendVerificationCode() {
-    if (!this.$email) return
-    var that = this
-    let form = this.$emailForm && new Form(this.$emailForm, {
-      done: function (response) {
-        if (!response.data) return
-        if (response.status_code == 200) {
-          // 验证码发送成功后开始倒计时
-          that.initCountdown()
-        }
-      },
-      fail: function(response) {
-        // 展示报错信息
-        that.$form.showFormError(that.$verifyForm.querySelector('.as-frequent-error'))
-      }
-    })
-    // 提交表单
-    this.$emailForm.dispatchEvent(new Event('submit'))
-  }
+
   addChangeEmailListener() {
     var that = this
     let change = this.$parent.querySelector('.as-change')

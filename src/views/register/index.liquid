@@ -11,7 +11,7 @@ scripts: '/register/index.js'
       <div class="as-register-section" data-next-page="verify/">
         <h2 class="fs-3 text-center mb-0">CREATE YOUR ACCOUNT</h2>
 
-        <form action="https://fstlncls.bbxlk.cc/auth/register" method="post" class="as-email-form mt-3" novalidate autocomplete="off">
+        <form action="https://fstlncls.bbxlk.cc/auth/verification/email/send" method="post" class="as-email-form mt-3" novalidate autocomplete="off">
           <div class="form-floating as-form-input-wrap form-pristine">
             <input type="email" name="email" class="as-user-email form-control input-pristine as-email-param" id="email-register" placeholder="Email address" required
               data-pristine-required-message="Please input a email address"
@@ -25,11 +25,16 @@ scripts: '/register/index.js'
               To continue, please read <a href="">Privacy Policy</a> and agree to the <a href="">Terms of Use</a>.
             </label>
           </div>
-          <input type="hidden" name="is_check" value="1">
           <div class="as-form-error text-danger d-none small"></div>
           <!-- <div class="as-invalid-error d-none">Please provide a valid email address</div> -->
           <div class="as-exist-error d-none">The email has already been taken.</div>
+          <div class="as-frequent-error d-none">Too Many Attempts， please try later</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-3">CREATE ACCOUNT</button>
+        </form>
+
+        <form action="https://fstlncls.bbxlk.cc/auth/register" class="as-send-email-form" method="post" novalidate>
+          <input type="hidden" name="is_check" value="1">
+          <input type="hidden" name="email" class="as-email-param as-send-email-param">
         </form>
 
         <div class="mt-3 text-center">

@@ -35,7 +35,7 @@ Form.prototype = {
           var param = that.options.params
         } else {
           var param = serialize(that.$form)
-        } 
+        }
 
         var ajaxOptions = {
           method: that.$form.method.toUpperCase(),
