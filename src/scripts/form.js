@@ -28,8 +28,7 @@ Form.prototype = {
         if (!that.validate(that.$form)) return false
         // 运行自定义的校验函数
         if ((typeof that.options.validate === 'function') && !that.options.validate.call(that)) return false
-        
-        that.freeze()
+
 
         // 如果有param参数则自定义param
         if (typeof that.options.params === 'object') {
@@ -58,19 +57,18 @@ Form.prototype = {
         ajaxOptions.needAuthorization = that.$form.dataset.needAuthorization === 'true' ? true : false
 
         // 运行异步函数
-        // if (typeof that.options.async === 'function') {
-        //   that.options.async.call(that).then(() => {
-        //     that.freeze()
-        //     ajax(ajaxOptions)
-        //   }).catch(() => {
-        //     if ((typeof that.options.catch === 'function') && !that.options.catch.call(that)) return false
-        //   })
-        // } else {
-        //   that.freeze() 
-        //   ajax(ajaxOptions)
-        // }
+        if (typeof that.options.async === 'function') {
+          that.options.async.call(that).then(() => {
+            that.freeze()
+            ajax(ajaxOptions)
+          }).catch(() => {
+            if ((typeof that.options.catch === 'function') && !that.options.catch.call(that)) return false
+          })
+        } else {
+          that.freeze() 
+          ajax(ajaxOptions)
+        }
         
-        ajax(ajaxOptions)
         return false
       }
       this.$form.addEventListener('input', function () {

@@ -2,11 +2,12 @@ require('./index.scss')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 
-const Set_avatar = class {
+const Avatar = class {
   constructor () {
     this.$setAvatar = document.querySelector('.as-set-avatar')
     this.$parent = this.$setAvatar
 
+    this.$choiceForm = this.$parent.querySelector('.as-choice-form')
     this.$wrap = this.$parent.querySelector('.avatar-step-wrap')
     this.$steps = this.$parent.querySelectorAll('.as-step')
     this.$pagination = this.$parent.querySelectorAll('.as-fixed-pagination')
@@ -15,13 +16,8 @@ const Set_avatar = class {
 
     this.$saveAvatar = this.$parent.querySelector('.as-save-avatar')
 
-    // 跳转的页面路径
-    this.$path = this.$parent.dataset.nextPage
-    this.$multipass = helpers.getParams('multipass')
-    this.$source = helpers.getParams('source')
-
     this.$setAvatarForm = this.$parent.querySelector('.as-set-avatar-form')
-    this.$avatarParam = this.$setAvatarForm.querySelector('.as-avatar-param')
+    this.$avatarParam = this.$setAvatarForm && this.$setAvatarForm.querySelector('.as-avatar-param')
 
     this.$checked = []
     this.$avatar = ''
@@ -71,10 +67,8 @@ const Set_avatar = class {
   }
   listenChangeChoice() {
     var that = this
-    Array.prototype.map.call(that.$options, (option) => {
-      option.addEventListener('change', () => { 
-        that.updateAvatar()
-      })  
+    that.$choiceForm.addEventListener('change', () => {
+      that.updateAvatar()
     })
   }
   updateAvatar() {
@@ -92,7 +86,9 @@ const Set_avatar = class {
     Array.prototype.map.call(that.$avatarImg, function(avatar) {
       avatar.src = source
     })
-    that.$avatarParam.value = source
+    if (that.$avatarParam) {
+      that.$avatarParam.value = source
+    }
   }
   listenSaveAvatar() {
     var that = this
@@ -107,8 +103,7 @@ const Set_avatar = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          that.updatePage()
-          // console.log(response.data)
+          new Page(that.$parent)
         }
       },
       fail: function(response) {
@@ -133,5 +128,32 @@ const Set_avatar = class {
     }
   }
 }
+new Avatar()
 
-new Set_avatar()
+const Page = class {
+  constructor ($parent) {
+    this.$parent = $parent
+    // 跳转的页面路径
+    this.$path = this.$parent.dataset.nextPage
+    this.$multipass = helpers.getParams('multipass')
+    this.$source = helpers.getParams('source')
+    this.init()
+  } 
+  init () {
+    this.updatePage()
+  }
+  updatePage() {
+    var that = this
+    if (this.$path && typeof this.$path !== 'undefined') {
+      helpers.goToPage(this.$path)
+    } else {
+      // 不需要设置用户信息，则返回callback页面
+      if (that.$source && that.$source != 'store') {
+        helpers.redirectTo(that.$source, helpers.getToken())
+      } else {
+        that.$multipass && helpers.redirectTo('store', that.$multipass)
+      }
+    }
+  }
+}
+

@@ -93,6 +93,7 @@ const Login = class {
       if (store && this.$storeParam) store.value = this.$storeParam
     }
   }
+  
   verifyLogin() {
     var that = this
     this.$verifyForm = document.querySelector('.as-verify-form')
@@ -103,7 +104,7 @@ const Login = class {
         if (response.status_code == 200) {
           
           if (that.$source) {
-            if (that.$source != 'store') {
+            if (that.$source !== 'store') {
               helpers.redirectTo(that.$source, helpers.getToken())
             } else {
               if(response.data.multipass) {
