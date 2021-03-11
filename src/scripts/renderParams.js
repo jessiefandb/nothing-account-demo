@@ -5,7 +5,10 @@ const Params = class{
     this.$parent = $parent
 
     // url中参数
-    this.$email = helpers.getParams('email')
+    if (helpers.getParams('email')) {
+      this.$email = window.atob(helpers.getParams('email'))
+    }
+
     this.$token = helpers.getParams('token')
     this.$multipass = helpers.getParams('multipass')
     this.$source = helpers.getParams('source')
