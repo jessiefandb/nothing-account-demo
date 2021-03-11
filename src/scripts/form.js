@@ -63,7 +63,7 @@ Form.prototype = {
             that.freeze()
             ajax(ajaxOptions)
           }).catch((response) => {
-            if ((typeof that.options.catch === 'function') && !that.options.catch(response).call(that)) return false
+            if ((typeof that.options.catch === 'function') && !that.options.catch.call(that, response)) return false
           })
         } else {
           that.freeze() 
@@ -157,11 +157,18 @@ Form.prototype = {
       //   field.$node.classList.remove('is-invalid')
       // }
     },
+    
   showFormError:
-    function ($errorTips) {
-      let message = $errorTips[Object.keys($errorTips)[0]] 
-      if (this.$error && message) this.$error.innerText = message
+    function (errorDom) {
+      if (this.$error && errorDom) this.$error.innerText = errorDom.innerText
+      if (this.$error) this.$error.classList.remove('d-none')
     }
+  // showFormError:
+  //   function ($errorTips) {
+  //     let message = $errorTips[Object.keys($errorTips)[0]] 
+  //     if (this.$error && message) this.$error.innerText = message
+  //     this.$error.classList.remove('d-none')
+  //   }
 }
 
 module.exports = Form

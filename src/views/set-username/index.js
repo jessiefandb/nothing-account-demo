@@ -62,13 +62,13 @@ const Test = class {
       },
       done: function (response) {
         if (!response.data) return
-        if (response.status_code == 200) {
+        if (response.status_code === 200) {
           that.updatePage()
         }
       },
       fail: function (response) {
         if (!form) return
-        if (response.status_code == 422) {
+        if (response.status_code === 422) {
           this.showFormError(that.$setUsernameForm.querySelector('.as-already-error'))
         } else {
           this.showFormError(that.$setUsernameForm.querySelector('.as-invalid-error'))
