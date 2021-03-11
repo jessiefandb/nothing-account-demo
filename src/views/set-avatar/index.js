@@ -112,7 +112,7 @@ const Avatar = class {
       }
     })
     // 提交表单
-    that.$setAvatarForm.dispatchEvent(new Event('submit'))
+    that.$setAvatarForm.dispatchEvent(new Event('submit', { cancelable: true }))
   }
   updatePage() {
     var that = this

@@ -24,6 +24,7 @@ Form.prototype = {
 
         event.preventDefault()
         event.stopPropagation()
+        
 
         if (!that.validate(that.$form)) return false
         // 运行自定义的校验函数

@@ -15,6 +15,8 @@ const Verify = class {
     this.$email = helpers.getParams('email')
     // 验证码表单
     this.$verifyForm = this.$parent.querySelector('.as-verification-form')
+    // 发送验证码表单
+    this.$emailForm = this.$parent.querySelector('.as-email-form')
 
     // send again and countdown
     this.$sendAgain = this.$parent.querySelector('.as-send-again')
@@ -29,9 +31,8 @@ const Verify = class {
   init () {
     // 渲染url中的email参数
     new Params(this.$parent)
-    this.initCountdown()
     this.submitVerification()
-    this.sendVerificationCode()
+    this.initCountdown()
     this.addChangeEmailListener()
     this.addSendAgainListener()
 
@@ -69,11 +70,33 @@ const Verify = class {
       that.sendVerificationCode()
     })
   }
+
+  // 发送邮箱验证码
+  sendVerificationCode() {
+    if (!this.$form) return
+    var that = this
+    let form = this.$emailForm && new Form(this.$emailForm, {
+      done: function (response) {
+        if (!response.data) return
+        if (response.status_code == 200) {
+          that.initCountdown()
+        }
+      },
+      fail: function(response) {
+        // 展示报错信息
+        that.$form.showFormError(that.$emailForm.querySelector('.as-frequent-error'))
+      }
+    })
+    // 提交表单
+    that.$emailForm.dispatchEvent(new Event('submit', { cancelable: true }))
+  }
+
   initCountdown() {
     this.$sendAgain.classList.add('d-none')
     this.$countdownWrap.classList.remove('d-none')
     // 发送验证码的间隔时间
     let timer = parseInt(this.$countdownNumber.dataset.interval)
+    this.$countdownNumber.innerHTML = timer
     let countdown = setInterval(() => {
       timer = timer - 1
       this.$countdownNumber.innerHTML = timer

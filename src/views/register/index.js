@@ -18,9 +18,9 @@ const Register = class {
     this.$userEmail = this.$emailForm.querySelector('.as-user-email')
 
     // 发送验证码表单
-    this.$sendEmailForm = this.$parent.querySelector('.as-send-email-form')
+    this.$checkEmailForm = this.$parent.querySelector('.as-check-email-form')
     // 发送email参数
-    this.$sendEmailParam = this.$sendEmailForm.querySelectorAll('.as-send-email-param')
+    this.$checkEmailParam = this.$checkEmailForm.querySelectorAll('.as-check-email-param')
 
     this.init()
   } 
@@ -38,7 +38,7 @@ const Register = class {
   listenEmail() {
     var that = this
     this.$userEmail.addEventListener('change', () => {
-      that.$sendEmailParam.value = that.$userEmail.value
+      that.$checkEmailParam.value = that.$userEmail.value
     })
   }
 
@@ -77,7 +77,7 @@ const Register = class {
 
   checkEmail(resolve, reject) {
     var that = this
-    let form = this.$sendEmailForm && new Form(this.$sendEmailForm, {
+    let form = this.$checkEmailForm && new Form(this.$checkEmailForm, {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
@@ -88,7 +88,8 @@ const Register = class {
         reject()
       }
     })
-    that.$sendEmailForm.dispatchEvent(new Event('submit'))
+    // 火狐兼容性，需要cancelable属性
+    that.$checkEmailForm.dispatchEvent(new Event('submit', { cancelable: true }))
   }
 
 }

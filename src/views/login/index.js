@@ -125,7 +125,7 @@ const Login = class {
         that.renderLogin()
       }
     })
-    that.$verifyForm.dispatchEvent(new Event('submit'))
+    that.$verifyForm.dispatchEvent(new Event('submit', { cancelable: true }))
   }
 }
 
