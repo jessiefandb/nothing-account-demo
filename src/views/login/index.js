@@ -53,11 +53,15 @@ const Login = class {
           if (response.data.token) {
             // 存储cookie
             helpers.setToken(response.data.token)
-            if (that.$source && that.$source != 'store') {
-              helpers.redirectTo(that.$source, response.data.token)
+
+            let $multipass = response.data.multipass
+          
+            if (that.$source && that.$source === 'store') {
+              $multipass && helpers.redirectTo('store', $multipass)
             } else {
-              response.data.multipass && helpers.redirectTo(that.$source, response.data.multipass)
+              helpers.redirectTo(that.$source, helpers.getToken())
             }
+            
           }
         }
       },
@@ -102,21 +106,14 @@ const Login = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
+          let $multipass = response.data.multipass
           
-          if (that.$source) {
-            if (that.$source !== 'store') {
-              helpers.redirectTo(that.$source, helpers.getToken())
-            } else {
-              if(response.data.multipass) {
-                helpers.redirectTo(that.$source, response.data.multipass)
-              } else {
-                helpers.redirectTo(that.$source)
-              }
-            }
+          if (that.$source && that.$source === 'store') {
+            $multipass && helpers.redirectTo('store', $multipass)
           } else {
-            helpers.removeToken()
-            that.renderLogin()
+            helpers.redirectTo(that.$source, helpers.getToken())
           }
+
         }
       },
       fail: function () {

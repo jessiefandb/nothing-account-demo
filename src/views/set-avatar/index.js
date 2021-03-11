@@ -148,11 +148,12 @@ const Page = class {
       helpers.goToPage(this.$path)
     } else {
       // 不需要设置用户信息，则返回callback页面
-      if (that.$source && that.$source != 'store') {
-        helpers.redirectTo(that.$source, helpers.getToken())
-      } else {
+      if (that.$source && that.$source === 'store') {
         that.$multipass && helpers.redirectTo('store', that.$multipass)
+      } else {
+        helpers.redirectTo(that.$source, helpers.getToken())
       }
+      
     }
   }
 }

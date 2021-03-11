@@ -20,7 +20,7 @@ const Register = class {
     // 发送验证码表单
     this.$checkEmailForm = this.$parent.querySelector('.as-check-email-form')
     // 发送email参数
-    this.$checkEmailParam = this.$checkEmailForm.querySelectorAll('.as-check-email-param')
+    this.$checkEmailParam = this.$checkEmailForm.querySelector('.as-check-email-param')
 
     this.init()
   } 
@@ -53,9 +53,11 @@ const Register = class {
         })
       },
       // email验证失败,显示报错信息
-      catch: () => {
-        if (!form) return
-        this.showFormError(that.$emailForm.querySelector('.as-exist-error'))
+      catch: function (response) {
+        console.log(response)
+        let $errors = response.errors
+        $errors && that.showFormError($errors)
+
       },
       done: function (response) {
         if (!response.data) return
@@ -85,7 +87,7 @@ const Register = class {
         }
       },
       fail: function (response) {
-        reject()
+        reject(response)
       }
     })
     // 火狐兼容性，需要cancelable属性

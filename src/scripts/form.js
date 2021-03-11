@@ -62,8 +62,8 @@ Form.prototype = {
           that.options.async.call(that).then(() => {
             that.freeze()
             ajax(ajaxOptions)
-          }).catch(() => {
-            if ((typeof that.options.catch === 'function') && !that.options.catch.call(that)) return false
+          }).catch((response) => {
+            if ((typeof that.options.catch === 'function') && !that.options.catch(response).call(that)) return false
           })
         } else {
           that.freeze() 
@@ -158,9 +158,9 @@ Form.prototype = {
       // }
     },
   showFormError:
-    function (errorDom) {
-      if (this.$error && errorDom) this.$error.innerText = errorDom.innerText
-      if (this.$error) this.$error.classList.remove('d-none')
+    function ($errorTips) {
+      let message = $errorTips[Object.keys($errorTips)[0]] 
+      if (this.$error && message) this.$error.innerText = message
     }
 }
 
