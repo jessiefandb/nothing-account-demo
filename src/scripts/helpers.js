@@ -131,6 +131,7 @@ function redirectTo ($source, $token) {
 function spliceParams ($source, $token) {
   let return_to = getParams('return_to')
   let callback = getParams('callback')
+
   if ($source && callback) {
     if ($token) {
       if ($source != 'store') {
@@ -140,14 +141,17 @@ function spliceParams ($source, $token) {
           var redirectUrl = callback + "?token=" + $token
         }    
       } else { 
-        var redirectUrl = callback + "/" + $token 
+        var redirectUrl = callback + "/" + $token
       }
     } else {
       var redirectUrl = callback
     }
   } else {
-    // 没有callback连接则回论坛首页
-    var redirectUrl = "https://fstlnforum.bbxlk.cc"
+    if ($token) {
+      var redirectUrl = "https://fstlnforum.bbxlk.cc" + "?token" + $token
+    } else {
+      var redirectUrl = "https://fstlnforum.bbxlk.cc"
+    }
   }
   return redirectUrl
 }
