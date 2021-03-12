@@ -101,7 +101,7 @@ const Login = class {
         this.renderLogin()
       }
     })
-    this.$verifyForm.dispatchEvent(new Event('submit'))
+    this.$verifyForm.dispatchEvent(new Event('submit', { cancelable: true }))
   }
 }
 

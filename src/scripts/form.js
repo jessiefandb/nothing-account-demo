@@ -24,19 +24,19 @@ Form.prototype = {
 
         event.preventDefault()
         event.stopPropagation()
+        
 
         if (!that.validate(that.$form)) return false
         // 运行自定义的校验函数
         if ((typeof that.options.validate === 'function') && !that.options.validate.call(that)) return false
-        
-        that.freeze()
+
 
         // 如果有param参数则自定义param
         if (typeof that.options.params === 'object') {
           var param = that.options.params
         } else {
           var param = serialize(that.$form)
-        } 
+        }
 
         var ajaxOptions = {
           method: that.$form.method.toUpperCase(),
@@ -58,19 +58,18 @@ Form.prototype = {
         ajaxOptions.needAuthorization = that.$form.dataset.needAuthorization === 'true' ? true : false
 
         // 运行异步函数
-        // if (typeof that.options.async === 'function') {
-        //   that.options.async.call(that).then(() => {
-        //     that.freeze()
-        //     ajax(ajaxOptions)
-        //   }).catch(() => {
-        //     if ((typeof that.options.catch === 'function') && !that.options.catch.call(that)) return false
-        //   })
-        // } else {
-        //   that.freeze() 
-        //   ajax(ajaxOptions)
-        // }
+        if (typeof that.options.async === 'function') {
+          that.options.async.call(that).then(() => {
+            that.freeze()
+            ajax(ajaxOptions)
+          }).catch((response) => {
+            if ((typeof that.options.catch === 'function') && !that.options.catch.call(that, response)) return false
+          })
+        } else {
+          that.freeze() 
+          ajax(ajaxOptions)
+        }
         
-        ajax(ajaxOptions)
         return false
       }
       this.$form.addEventListener('input', function () {
@@ -158,11 +157,18 @@ Form.prototype = {
       //   field.$node.classList.remove('is-invalid')
       // }
     },
+    
   showFormError:
     function (errorDom) {
       if (this.$error && errorDom) this.$error.innerText = errorDom.innerText
       if (this.$error) this.$error.classList.remove('d-none')
     }
+  // showFormError:
+  //   function ($errorTips) {
+  //     let message = $errorTips[Object.keys($errorTips)[0]] 
+  //     if (this.$error && message) this.$error.innerText = message
+  //     this.$error.classList.remove('d-none')
+  //   }
 }
 
 module.exports = Form

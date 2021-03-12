@@ -12,10 +12,8 @@ const Logout = class {
   }
   logout() {
     var that = this
-    if (that.$source) {
-      helpers.removeToken()
-      helpers.redirectTo(that.$source,)
-    }
+    helpers.removeToken()
+    helpers.redirectTo(that.$source)
   }
 }
 

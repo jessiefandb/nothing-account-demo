@@ -12,7 +12,7 @@ const Verify = class {
     this.$path = this.$parent.dataset.nextPage
     this.$prevPath = this.$parent.dataset.prevPage
     // 若链接中含有email参数
-    this.$email = helpers.getParams('email')
+    this.$email = window.atob(helpers.getParams('email'))
     // 验证码表单
     this.$verifyForm = this.$parent.querySelector('.as-verification-form')
     // 发送验证码表单
@@ -29,10 +29,10 @@ const Verify = class {
     this.init()
   } 
   init () {
+    // 渲染url中的email参数
     new Params(this.$parent)
     this.submitVerification()
-    this.sendVerificationCode()
-
+    this.initCountdown()
     this.addChangeEmailListener()
     this.addSendAgainListener()
 
@@ -53,26 +53,7 @@ const Verify = class {
       }
     })
   }
-  // 发送邮箱验证码
-  sendVerificationCode() {
-    if (!this.$email) return
-    var that = this
-    let form = this.$emailForm && new Form(this.$emailForm, {
-      done: function (response) {
-        if (!response.data) return
-        if (response.status_code == 200) {
-          // 验证码发送成功后开始倒计时
-          that.initCountdown()
-        }
-      },
-      fail: function(response) {
-        // 展示报错信息
-        that.$form.showFormError(that.$verifyForm.querySelector('.as-frequent-error'))
-      }
-    })
-    // 提交表单
-    this.$emailForm.dispatchEvent(new Event('submit'))
-  }
+
   addChangeEmailListener() {
     var that = this
     let change = this.$parent.querySelector('.as-change')
@@ -89,11 +70,33 @@ const Verify = class {
       that.sendVerificationCode()
     })
   }
+
+  // 发送邮箱验证码
+  sendVerificationCode() {
+    if (!this.$form) return
+    var that = this
+    let form = this.$emailForm && new Form(this.$emailForm, {
+      done: function (response) {
+        if (!response.data) return
+        if (response.status_code == 200) {
+          that.initCountdown()
+        }
+      },
+      fail: function(response) {
+        // 展示报错信息
+        that.$form.showFormError(that.$emailForm.querySelector('.as-frequent-error'))
+      }
+    })
+    // 提交表单
+    that.$emailForm.dispatchEvent(new Event('submit', { cancelable: true }))
+  }
+
   initCountdown() {
     this.$sendAgain.classList.add('d-none')
     this.$countdownWrap.classList.remove('d-none')
     // 发送验证码的间隔时间
     let timer = parseInt(this.$countdownNumber.dataset.interval)
+    this.$countdownNumber.innerHTML = timer
     let countdown = setInterval(() => {
       timer = timer - 1
       this.$countdownNumber.innerHTML = timer

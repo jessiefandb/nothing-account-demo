@@ -179,3 +179,14 @@ $text-wrap-max-width: 45rem !default;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+
+// checkbox报错样式
+.was-validated .form-check-input:invalid,
+.form-check-input.is-invalid {
+  border-color: $body-color;
+}
+.was-validated .form-check-input:invalid ~ .form-check-label,
+.form-check-input.is-invalid ~ .form-check-label {
+  color: $body-color;
+}
