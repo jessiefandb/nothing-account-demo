@@ -28,7 +28,7 @@ const ForgotPsw = class {
           // 暂时重定向至登录页面
           if (that.$path && typeof that.$path !== 'undefined') {
             helpers.goToPage(that.$path)
-          } 
+          }
         }
       },
       fail: function () {

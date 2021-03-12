@@ -314,7 +314,7 @@
           
           // custom invalid input
           if(errorClassElement) {
-            var errorClassElementChild = errorClassElement.querySelector('.' +self.config.classToInput)
+            var errorClassElementChild = errorClassElement.querySelector('.' + self.config.classToInput)
           } 
           if (errorClassElementChild) {
             return field.errorElements = [errorClassElementChild, errorTextElement];

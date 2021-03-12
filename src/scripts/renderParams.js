@@ -5,7 +5,10 @@ const Params = class{
     this.$parent = $parent
 
     // url中参数
-    this.$email = helpers.getParams('email')
+    if (helpers.getParams('email')) {
+      this.$email = window.atob(helpers.getParams('email'))
+    }
+
     this.$token = helpers.getParams('token')
     this.$multipass = helpers.getParams('multipass')
     this.$source = helpers.getParams('source')
@@ -31,12 +34,15 @@ const Params = class{
   }
   renderElements() {
     this.$email && this.$renderEmail && Array.prototype.map.call(this.$renderEmail, (ele) => {
-      ele.innerHTML = this.$email
+      ele.textContent = this.$email
     })
   }
   renderParams() {
     this.$email && this.$emailParam && Array.prototype.map.call(this.$emailParam, (param) => {
       param.value = this.$email
+    })
+    this.$token && this.$tokenParam && Array.prototype.map.call(this.$tokenParam, (param) => {
+      param.value = this.$token
     })
     this.$source && this.$sourceParam && Array.prototype.map.call(this.$sourceParam, (param) => {
       param.value = this.$source
