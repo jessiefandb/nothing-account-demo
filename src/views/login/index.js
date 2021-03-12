@@ -59,9 +59,8 @@ const Login = class {
             if (that.$source && that.$source === 'store') {
               $multipass && helpers.redirectTo('store', $multipass)
             } else {
-              helpers.redirectTo(that.$source, helpers.getToken())
+              helpers.redirectTo(that.$source, response.data.token)
             }
-            
           }
         }
       },
