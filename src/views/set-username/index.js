@@ -17,6 +17,8 @@ const Test = class {
 
     // 是否需要更新用户名
     this.$update = false
+    // 本人旧用户名
+    this.$name = ''
 
     this.init()
   } 
@@ -32,7 +34,8 @@ const Test = class {
         if (!response.data) return
         if (response.status_code == 200) {
           if(response.data.username) {
-            that.$usernameParam.value = response.data.username
+            that.$name = response.data.username
+            that.$usernameParam.value = that.$name
           }
         }
       },
@@ -45,7 +48,11 @@ const Test = class {
   addListenChange() {
     var that = this
     this.$usernameParam.addEventListener('change', () => {
-      that.$update = true
+      if (that.$usernameParam.value === that.$name) {
+        that.$update = false
+      } else {
+        that.$update = true
+      } 
     })
   }
   submitSetUsername() {

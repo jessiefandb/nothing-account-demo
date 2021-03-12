@@ -23,16 +23,14 @@ scripts: '/set-pwd/index.js'
               {% endcomment %}
               placeholder="Password" required>
             <label for="set-pwd">Password</label>
-            <!-- <div class="as-field-error text-danger small d-none">Please provide a valid email password</div> -->
           </div>
           <div class="form-floating mt-3 form-pristine">
             <input type="password" class="form-control input-pristine" id="confirm-pwd" placeholder="Password" required
-              data-pristine-equals="#set-pwd" data-pristine-equals-message="Confirmed password does not match the new password, please enter again">
+              data-pristine-equals="#set-pwd" data-pristine-required-message="Please provide a password" data-pristine-equals-message="Confirmed password does not match the new password, please enter again">
             <label for="confirm-pwd">Confirm Password</label>
-            <!-- <div class="as-field-error text-danger small d-none">Confirmed password does not match the new password, please enter again</div> -->
           </div>
           <input type="hidden" class="as-email-param" name="email">
-          <div class="as-form-error text-danger d-none small"></div>
+          <div class="as-form-error text-danger d-none small mt-2"></div>
           <div class="as-invalid-error d-none">Please ensure your password meets all requirements.</div>
           <div class="as-user-invalid-error d-none">The email has already been taken.</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-3">CONFIRM</button>
