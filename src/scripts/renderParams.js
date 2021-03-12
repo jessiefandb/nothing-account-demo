@@ -8,7 +8,6 @@ const Params = class{
     if (helpers.getParams('email')) {
       this.$email = window.atob(helpers.getParams('email'))
     }
-
     this.$token = helpers.getParams('token')
     this.$multipass = helpers.getParams('multipass')
     this.$source = helpers.getParams('source')
