@@ -1,38 +1,34 @@
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
+const Params = require('scripts/renderParams.js')
 
 const ForgotPsw = class {
   constructor () {
-    this.$email = helpers.searchParams('email')
-    this.$token = helpers.searchParams('token')
+    this.$resetPwd = document.querySelector('.as-reset-pwd')
+    this.$parent = this.$resetPwd
 
-    this.$source = helpers.searchParams('source')
-    this.$callback = helpers.searchParams('callback')
-
-    this.$resetForm = document.querySelector('.as-reset-pwd-form')
-    this.$emailParam = this.$resetForm.querySelector('.as-email-param')
-    this.$tokenParam = this.$resetForm.querySelector('.as-token-param')
+    // 跳转的页面路径
+    this.$path = this.$parent.dataset.nextPage
+    this.$resetForm = this.$parent.querySelector('.as-reset-pwd-form')
 
     this.init()
   } 
   init () {
-    this.showPage()
     this.submitResetPwd()
-  }
-  showPage() {
-    document.body.classList.remove('invisible')
   }
   submitResetPwd() {
     var that = this
-    this.updateParams()
-    
+    new Params(this.$resetForm)
+
     let form = that.$resetForm && new Form(that.$resetForm, {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
           // 不自动登录,显示重置成功页面
           // 暂时重定向至登录页面
-          window.location.href = 'http://localhost:8081/login/' + '?callback=' + that.$callback + '&source' + that.$source
+          if (that.$path && typeof that.$path !== 'undefined') {
+            helpers.goToPage(that.$path)
+          }
         }
       },
       fail: function () {
@@ -40,11 +36,6 @@ const ForgotPsw = class {
         this.showFormError(that.$resetForm.querySelector('.as-invalid-error'))
       }
     })
-  }
-  updateParams() {
-    var that = this        
-    this.$emailParam.value = that.$email
-    this.$tokenParam.value = that.$token
   }
 }
 

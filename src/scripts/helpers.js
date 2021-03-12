@@ -107,7 +107,7 @@ function param (a) {
 
 // 存储JWT
 function setToken ($token) {
-  Cookie.set('login_token', $token, { expires: 30 })
+  Cookie.set('login_token', $token, { expires: 29 })
 }
 
 // 获取JWT
@@ -120,34 +120,77 @@ function removeToken () {
   Cookie.remove('login_token')
 }
 
-// go to callback page
+// 重定向至callback链接
 function redirectTo ($source, $token) {
   let url = spliceParams($source, $token)
   window.location.href = url
 }
 
-// splice url
+
+// 拼接url
 function spliceParams ($source, $token) {
-  let return_to = searchParams('return_to')
-  let callback = searchParams('callback')
+  let return_to = getParams('return_to')
+  let callback = getParams('callback')
+
   if ($source && callback) {
-    if ($source === 'store') {
-      if (return_to) {
-        var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
-      } else {
-        var redirectUrl = callback + "?token=" + $token
+    if ($token) {
+      if ($source != 'store') {
+        if (return_to) {
+          var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
+        } else {
+          var redirectUrl = callback + "?token=" + $token
+        }    
+      } else { 
+        var redirectUrl = callback + "/" + $token
       }
-    } else { 
-      var redirectUrl = callback + "/" + $token 
+    } else {
+      var redirectUrl = callback
+    }
+  } else {
+    if ($token) {
+      var redirectUrl = "https://fstlnforum.bbxlk.cc/sso/login" + "?token=" + $token
+    } else {
+      var redirectUrl = "https://fstlnforum.bbxlk.cc"
     }
   }
   return redirectUrl
 }
-// get search params
-function searchParams (param) {
+// 查询参数
+function getParams (param) {
+  return searchParams().get(param)
+}
+
+// 获取当前链接的searchParams
+function searchParams () {
   let currentUrl = new URL(window.self.location.href)
-  let searchParams = new URLSearchParams(currentUrl.search)
-  return searchParams.get(param)
+  return new URLSearchParams(currentUrl.search)
+}
+
+// 跳转至下个页面（path, param）
+function goToPage(path, param) {
+  let url = getUrl(path, param)
+  window.location.href = url
+}
+
+function getUrl(path, param) {
+  let search = searchParams()
+  // 遍历参数
+  for (key in param) {
+    search.set(key, window.btoa(param[key]))
+  }
+  let origin = new URL(window.self.location.origin)
+  let url = origin + path + '?' + search
+  return url
+}
+
+function renderParam(value, dom, arrayInput) {
+  if (!value) return
+  if (dom) {
+    dom.innerHTML = this.$email
+  }
+  arrayInput && Array.prototype.map.call(arrayInput, (param) => {
+    param.value = value
+  })
 }
 
 const Component = {
@@ -179,6 +222,9 @@ module.exports = {
   getToken: getToken,
   removeToken: removeToken,
   redirectTo: redirectTo,
-  searchParams: searchParams,
+  getParams: getParams,
+  goToPage: goToPage,
+  getUrl: getUrl,
+  renderParam: renderParam,
   Component: Component
 }

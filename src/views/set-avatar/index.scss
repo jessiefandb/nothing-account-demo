@@ -1,0 +1,13 @@
+@import "../_layouts/default/theme.scss";
+
+
+.avatar-step-wrap {
+  .avatar-img {
+    max-width: px2rem(256px);
+    margin: auto;
+  }
+  .avatar-check:checked + .avatar-label {
+    box-sizing: border-box;
+    border: 2px solid $primary;
+  }
+}

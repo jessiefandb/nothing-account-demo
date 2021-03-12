@@ -1,0 +1,65 @@
+---
+title: Avatar
+# page 是关键字，不能用
+permalink: "/set-avatar/"
+scripts: '/set-avatar/index.js'
+stylesheets: '/set-avatar/index.css'
+---
+
+<main>
+  <section class="container py-9">
+    <div class="as-set-avatar mw-text mx-auto">
+      <form class="as-choice-form">
+        <div class="avatar-step-wrap" data-source="https://place-hold.it/256x256?text=">
+          {% for data in datas %}
+            <div class="as-step {% unless forloop.first %}d-none{% endunless %}" data-index="{{forloop.index}}">
+              <div>
+                <h2 class="fs-3 text-center mb-5">Select {{data.name}}</h2>
+                <div class="text-center mb-5">
+                  <div class="ratio ratio-1x1 avatar-img">
+                    <img class="as-avatar-select rounded-circle" src="https://place-hold.it/256x256?text=blank" alt="">
+                  </div> 
+                </div>
+                <div class="row row-cols-3 row-cols-md-6 g-5 mb-5">
+                  {% for number in (1...data.count) %}
+                    <div class="col">
+                      <div class="text-center avatar-option w-100">
+                        <input class="form-check-input btn-check as-option avatar-check" {% if forloop.first %}checked{% endif %} type="radio" id="{{data.id}}-{{number}}" value="{{data.id}}-{{number}}" name="{{data.id}}">
+                        <label class="form-check-label btn p-2 rounded-circle avatar-label w-100" for="{{data.id}}-{{number}}">
+                          <div class="ratio ratio-1x1">
+                            <img class="rounded-circle" src="https://place-hold.it/64x64?text={{data.id}}-{{number}}" alt="">
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="as-fixed-pagination position-fixed bottom-0 start-0 border-top py-3 w-100 bg-light" data-index="{{forloop.index}}">
+                <div class="d-flex justify-content-center mx-n2">
+                  {% unless forloop.first %}
+                    <a class="as-prev btn btn-outline-primary mx-2">PREVIOUS</a>
+                  {% endunless %}
+                  {% if forloop.last %}
+                    <a class="btn btn-primary mx-2 as-save-avatar">SAVE</a>
+                  {% else %}
+                    <a class="as-next btn btn-primary mx-2">NEXT</a>
+                  {% endif %}
+                </div>
+              </div>
+            </div>  
+          {% endfor %}
+        </div>
+      </form>
+      <div class="position-fixed text-center w-100 start-0" style="bottom: 10%;">
+        <form action="https://fstlncls.bbxlk.cc/auth/update" class="as-set-avatar-form text-center" method="post" novalidate data-need-authorization="true">
+          <input type="hidden" name="profile[avatar]" class="as-avatar-param">
+          <div class="as-form-error text-danger d-none small"></div>
+          <div class="as-invalid-error d-none">Something went wrong. Please login again.</div>
+        </form>
+      </div>
+      
+    
+    </div>
+  </section>
+</main>

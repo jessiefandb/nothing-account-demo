@@ -1,229 +1,101 @@
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
-
+const Links = require('scripts/renderLinks.js')
+const Params = require('scripts/renderParams.js')
 
 const Register = class {
   constructor () {
-    // step sections
-    this.$initialSection = document.querySelector('.as-initial-section')
-    this.$confirmSection = document.querySelector('.as-confirm-section')
-    this.$setPwd = document.querySelector('.as-set-pwd')
-    this.$invitationCode = document.querySelector('.as-invitation-code')
-    this.$setUsername = document.querySelector('.as-set-username')
-    this.$setAvatar = document.querySelector('.as-set-avatar')
-    
-    this.$getCodeForm = document.querySelector('.as-get-verification-code-form')
 
-    this.$source = helpers.searchParams('source')
+    this.$registerSection = document.querySelector('.as-register-section')
+    this.$parent = this.$registerSection
 
-    // record email
-    this.$userEmail = this.$initialSection.querySelector('.as-user-email')
-    this.$renderEmail = this.$confirmSection.querySelector('.as-render-email')
-    this.$emailParam = document.querySelectorAll('.as-email-param')
+    // 跳转的页面路径
+    this.$path = this.$parent.dataset.nextPage
 
-    // send again and countdown
-    this.$sendAgain = this.$confirmSection.querySelector('.as-send-again')
-    this.$countdownWrap = this.$confirmSection.querySelector('.as-countdown-wrap')
-    this.$countdownNumber = this.$countdownWrap.querySelector('.as-countdown-number')
+    // 邮箱输入表单
+    this.$emailForm = this.$parent.querySelector('.as-email-form')
+    // email输入
+    this.$userEmail = this.$emailForm.querySelector('.as-user-email')
+
+    // 发送验证码表单
+    this.$checkEmailForm = this.$parent.querySelector('.as-check-email-form')
+    // 发送email参数
+    this.$checkEmailParam = this.$checkEmailForm.querySelector('.as-check-email-param')
 
     this.init()
   } 
   init () {
-    this.showPage()
-    this.submitEmail()
-  }
-  showPage() {
-    document.body.classList.remove('invisible')
-  }
-  // submit email for verification code
-  submitEmail() {
-    var that = this
-    let form = this.$getCodeForm && new Form(this.$getCodeForm, {
-      done: function (response) {
-        if (!response.data) return
-        if (response.status_code == 200) {
-          // show verification page
-          if (that.$confirmSection.classList.contains('d-none')) {
-            that.renderConfirm()
-          } else {
-            that.initCountdown()
-          }    
-        }
-      },
-      fail: function (response) {
-        if (!form) return
-        if (that.$confirmSection.classList.contains('d-none')) {
-          if (response.status_code == 429) {
-            this.showFormError(that.$getCodeForm.querySelector('.as-frequent-error'))
-          } else {
-            this.showFormError(that.$getCodeForm.querySelector('.as-invalid-error'))
-          }
-        } 
-      }
-    })
-  }
-  // render verification
-  renderConfirm () {
-    this.$initialSection.classList.add('d-none')
-    this.$confirmSection.classList.remove('d-none')
-    this.renderEmail()
+    // 页面链接加上url参数
+    new Links()
+    // url中如果有email参数则渲染至输入框
+    new Params(this.$parent)
 
-    this.addChangeEmailListener()
-    this.addSendAgainListener()
+    this.listenEmail()
+    this.sendVerificationCode()
+  }
 
-    this.submitVerification()
-  }
-  renderEmail() {
-    let email = this.$userEmail.value
-    if (this.$renderEmail) {
-      this.$renderEmail.innerHTML = email
-    }
-    Array.prototype.map.call(this.$emailParam, (param) => {
-      param.value = email
+  // 输入时，更新所有参数
+  listenEmail() {
+    var that = this
+    this.$userEmail.addEventListener('change', () => {
+      that.$checkEmailParam.value = that.$userEmail.value
     })
   }
-  addChangeEmailListener() {
+
+  // 发送邮箱验证码
+  sendVerificationCode() {
     var that = this
-    let change = this.$confirmSection.querySelector('.as-change')
-    change.addEventListener('click', () => {
-      that.updateEmail()
-    })
-  }
-  updateEmail() {
-    this.$confirmSection.classList.add('d-none')
-    this.$initialSection.classList.remove('d-none')
-  }
-  addSendAgainListener() {
-    var that = this
-    this.$sendAgain.addEventListener('click', () => {
-      that.reSubmitEmail()
-      that.initCountdown()
-    })
-  }
-  reSubmitEmail() {
-    var that = this
-    // 提交表单
-    that.$getCodeForm.dispatchEvent(new Event('submit'))
-  }
-  initCountdown() {
-    this.$sendAgain.classList.add('d-none')
-    this.$countdownWrap.classList.remove('d-none')
-    // interval time
-    let timer = 20
-    this.$countdownNumber.innerHTML = timer
-    let countdown = setInterval(() => {
-      timer = timer - 1
-      this.$countdownNumber.innerHTML = timer
-      if (timer < 1) {
-        clearInterval(countdown)
-        this.$countdownWrap.classList.add('d-none')
-        this.$sendAgain.classList.remove('d-none')
-      }
-    },1000)
-  }
-  submitVerification() {
-    var that = this
-    this.$verificationForm = this.$confirmSection.querySelector('.as-verification-form')
-    let form = this.$verificationForm && new Form(this.$verificationForm, {
-      done: function (response) {
-        if (!response.data) return
-        if (response.status_code == 200) {
-          that.renderSetPwd()
-        }
+    let form = this.$emailForm && new Form(this.$emailForm, {
+      // 先进行email验证，成功后才发送邮箱验证码
+      async: function() {
+        return new Promise((resolve, reject) => {
+          that.checkEmail(resolve, reject)
+        })
       },
-      fail: function (response) {
-        if (!form) return
-        if (response.status_code == 429) {
-          this.showFormError(that.$verificationForm.querySelector('.as-frequent-error'))
-        } else {
-          this.showFormError(that.$verificationForm.querySelector('.as-invalid-error'))
-        }
-      }
-    })
-  }
-  renderSetPwd () {
-    this.$confirmSection.classList.add('d-none')
-    this.$setPwd.classList.remove('d-none')
-    this.submitSetPwd()
-  }
-  submitSetPwd() {
-    var that = this
-    this.$setPwdForm = document.querySelector('.as-set-pwd-form') 
-    let form = this.$setPwdForm && new Form(this.$setPwdForm, {
+      // email验证失败,显示报错信息
+      catch: function (response) { 
+      
+        this.showFormError(that.$emailForm.querySelector('.as-exist-error'))
+        // let $errors = response.errors
+        // $errors && this.showFormError($errors)
+      },
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          // 注册成功，设置已登录cookie
-          helpers.setToken(response.data.token)
-          if (that.$source === 'forum') {
-            that.renderInvitationCode()
-          } else {
-            that.renderSetUsername()
+          let currentEmail = that.$userEmail.value
+          let params = {
+            'email': currentEmail
           }
+          // 校验成功，邮箱可用, 跳转至邮箱验证页面
+          helpers.goToPage(that.$path, params)
         }
       },
       fail: function(response) {
-        if (!form) return
-        this.showFormError(that.$setPwdForm.querySelector('.as-invalid-error'))
+        // let $errors = response.errors
+        // $errors && this.showFormError($errors)
+        // 展示报错信息
+        this.showFormError(that.$emailForm.querySelector('.as-frequent-error'))
       }
     })
   }
 
-  renderInvitationCode() {
-    this.$setPwd.classList.add('d-none')
-    this.$invitationCode.classList.remove('d-none')
-    this.addSkipListener()
-    this.submitInvitationCode()
-  }
-  submitInvitationCode() {
+  checkEmail(resolve, reject) {
     var that = this
-    this.$invitationCodeForm = document.querySelector('.as-invitation-code-form')
-    let form = this.$invitationCodeForm && new Form(this.$invitationCodeForm, {
+    let form = this.$checkEmailForm && new Form(this.$checkEmailForm, {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          that.renderSetUsername()
+          resolve()
         }
       },
       fail: function (response) {
-        if (!form) return
-        this.showFormError(that.$invitationCodeForm.querySelector('.as-invalid-error'))
+        reject(response)
       }
     })
+    // 火狐兼容性，需要cancelable属性
+    that.$checkEmailForm.dispatchEvent(new Event('submit', { cancelable: true }))
   }
-  addSkipListener() {
-    var that = this
-    this.$skipBtn = this.$invitationCode.querySelector('.as-skip-button')
-    this.$skipBtn && this.$skipBtn.addEventListener('click', () => {
-      that.renderSetUsername()
-    })
-  }
-  renderSetUsername() {
-    this.$invitationCode.classList.add('d-none')
-    this.$setPwd.classList.add('d-none')
-    this.$setUsername.classList.remove('d-none')
-    this.submitSetUsername()
-  }
-  submitSetUsername() {
-    var that = this
-    this.$setUsernameForm = document.querySelector('.as-set-username-form')
-    let form = this.$setUsernameForm && new Form(this.$setUsernameForm, {
-      done: function (response) {
-        if (!response.data) return
-        if (response.status_code == 200) {
-          that.renderSetAvatar()
-        }
-      },
-      fail: function (response) {
-        if (!form) return
-        this.showFormError(that.$setUsernameForm.querySelector('.as-invalid-error'))
-      }
-    })
-  }
-  renderSetAvatar() {
-    this.$setUsername.classList.add('d-none')
-    this.$setAvatar.classList.remove('d-none')
-  }
+
 }
 
 new Register()

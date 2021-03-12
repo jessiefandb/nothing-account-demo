@@ -4,6 +4,8 @@
 
 $text-wrap-max-width: 45rem !default;
 
+$form-max-width: px2rem(406px);
+
 .bg-surface {
   background-color: rgba(86, 61, 124, .15);
 }
@@ -86,10 +88,6 @@ $text-wrap-max-width: 45rem !default;
   max-width: $text-wrap-max-width;
 }
 
-.container-form {
-  max-width: map-get($container-max-widths,xs);
-  @include make-container();
-}
 
 .img-wrapper {
   display: block;
@@ -178,4 +176,55 @@ $text-wrap-max-width: 45rem !default;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+// customize
+.container-form {
+  max-width: $form-max-width;
+  @include make-container();
+  @extend .bg-body;
+  @extend .py-8;
+}
+
+// font-family
+body, .font-body {
+  font-family: space grotesk !important;
+}
+h1, h2, .btn, .h1, .h2, .font-heading {
+  font-family: space mono;
+}
+.h1, h1 {
+  letter-spacing: -1px;
+}
+main {
+  @include responsive-attributes(padding-top, (xs: map-get($spacers, 0), sm: map-get($spacers, 9)));
+}
+
+// floating labels
+.form-floating {
+  // focus隐藏label
+  > .form-control:focus,
+  > .form-control:not(:placeholder-shown),
+  > .form-select {
+    ~ label {
+      display: none;
+    }
+  }
+  .form-control {
+    border-left: none;
+    border-right: none;
+  }
+  > label {
+    opacity: 0.7;
+  }
+}
+
+// checkbox报错样式
+.was-validated .form-check-input:invalid,
+.form-check-input.is-invalid {
+  border-color: $body-color;
+}
+.was-validated .form-check-input:invalid ~ .form-check-label,
+.form-check-input.is-invalid ~ .form-check-label {
+  color: $body-color;
 }
