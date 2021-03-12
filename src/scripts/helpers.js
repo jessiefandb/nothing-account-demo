@@ -174,8 +174,11 @@ function goToPage(path, param) {
 function getUrl(path, param) {
   let search = searchParams()
   // 遍历参数
+  // for (key in param) {
+  //   search.set(key, window.btoa(param[key]))
+  // }
   for (key in param) {
-    search.set(key, window.btoa(param[key]))
+    search.set(key, param[key])
   }
   let origin = new URL(window.self.location.origin)
   let url = origin + path + '?' + search
