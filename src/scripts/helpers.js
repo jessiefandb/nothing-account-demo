@@ -107,7 +107,7 @@ function param (a) {
 
 // 存储JWT
 function setToken ($token) {
-  Cookie.set('login_token', $token, { expires: 30 })
+  Cookie.set('login_token', $token, { expires: 29 })
 }
 
 // 获取JWT
@@ -148,7 +148,7 @@ function spliceParams ($source, $token) {
     }
   } else {
     if ($token) {
-      var redirectUrl = "https://fstlnforum.bbxlk.cc" + "?token" + $token
+      var redirectUrl = "https://fstlnforum.bbxlk.cc/sso/login" + "?token=" + $token
     } else {
       var redirectUrl = "https://fstlnforum.bbxlk.cc"
     }
