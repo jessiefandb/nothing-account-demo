@@ -86,11 +86,6 @@ $text-wrap-max-width: 45rem !default;
   max-width: $text-wrap-max-width;
 }
 
-.container-form {
-  max-width: map-get($container-max-widths,xs);
-  @include make-container();
-}
-
 .img-wrapper {
   display: block;
   &>img,
@@ -189,4 +184,13 @@ $text-wrap-max-width: 45rem !default;
 .was-validated .form-check-input:invalid ~ .form-check-label,
 .form-check-input.is-invalid ~ .form-check-label {
   color: $body-color;
+}
+// label 样式
+.form-floating > label {
+  opacity: .65;
+}
+// 重新定义表单安全区域
+.container-form {
+  max-width: 343px;
+  margin: auto;
 }

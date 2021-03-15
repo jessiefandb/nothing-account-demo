@@ -16,7 +16,7 @@ scripts: '/set-pwd/index.js'
         <form action="https://fstlncls.bbxlk.cc/auth/register" class="as-set-pwd-form mt-3" method="post" novalidate autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="password" name="password" class="form-control input-pristine" id="set-pwd"
-              data-pristine-required-message="Please provide a password"
+              data-pristine-required-message="Please enter your password."
               {% comment %}
                 data-pristine-pattern= "/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$/"
                 data-pristine-pattern-message="Please match the requested format"
@@ -26,7 +26,7 @@ scripts: '/set-pwd/index.js'
           </div>
           <div class="form-floating mt-3 form-pristine">
             <input type="password" class="form-control input-pristine" id="confirm-pwd" placeholder="Password" required
-              data-pristine-equals="#set-pwd" data-pristine-required-message="Please provide a password" data-pristine-equals-message="Confirmed password does not match the new password, please enter again">
+              data-pristine-equals="#set-pwd" data-pristine-required-message="Please confirm your password." data-pristine-equals-message="Confirmed password does not match the new password, please enter again">
             <label for="confirm-pwd">Confirm Password</label>
           </div>
           <input type="hidden" class="as-email-param" name="email">
