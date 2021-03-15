@@ -5,11 +5,8 @@ const Params = class{
     this.$parent = $parent
 
     // url中参数
-    // if (helpers.getParams('email')) {
-    //   this.$email = window.atob(helpers.getParams('email'))
-    // }
     if (helpers.getParams('email')) {
-      this.$email = helpers.getParams('email')
+      this.$email = window.atob(helpers.getParams('email'))
     }
 
     this.$token = helpers.getParams('token')
@@ -17,6 +14,8 @@ const Params = class{
     this.$source = helpers.getParams('source')
     this.$callback = helpers.getParams('callback')
     this.$returnTo = helpers.getParams('return_to')
+
+    this.$uid = helpers.getParams('uid')
 
     // 需要存储数据的dom节点
     this.$renderEmail = this.$parent.querySelectorAll('.as-render-email')
@@ -28,6 +27,8 @@ const Params = class{
     this.$sourceParam = this.$parent.querySelectorAll('.as-source-param')
     this.$callbackParam = this.$parent.querySelectorAll('.as-callback-param')
     this.$returnToParam = this.$parent.querySelectorAll('.as-return-to-param')
+
+    this.$uidParam = this.$parent.querySelectorAll('.as-uid-param')
 
     this.init()
   }
@@ -55,6 +56,9 @@ const Params = class{
     })
     this.$returnTo && this.$returnToParam && Array.prototype.map.call(this.$returnToParam, (param) => {
       param.value = this.$returnTo
+    })
+    this.$uid && this.$uid && Array.prototype.map.call(this.$uidParam, (param) => {
+      param.value = this.$uid
     })
   }
 }

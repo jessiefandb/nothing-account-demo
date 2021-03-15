@@ -12,8 +12,7 @@ const Verify = class {
     this.$path = this.$parent.dataset.nextPage
     this.$prevPath = this.$parent.dataset.prevPage
     // 若链接中含有email参数
-    // this.$email = window.atob(helpers.getParams('email'))
-    this.$email = helpers.getParams('email')
+    this.$email = window.atob(helpers.getParams('email'))
     // 验证码表单
     this.$verifyForm = this.$parent.querySelector('.as-verification-form')
     // 发送验证码表单
