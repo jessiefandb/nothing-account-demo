@@ -1,16 +1,36 @@
-<header>
-  <nav class="navbar navbar-expand-lg navbar-light">
-    <div class="container-topic">
-      <div class="row">
-        <div class="col-12 col-lg-6">
-          <div class="d-flex justify-content-between">
-            <a class="navbar-brand" href="#">Brand</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="modal" data-bs-target="#nav-modal" aria-controls="navbarNav" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
-            </button>
-          </div>
-        </div>
-      </div>
+<header class="site-top-nav">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Brand</a>
+      <ul class="navbar-nav d-none d-lg-flex">
+        <li class="nav-item">
+          <a class="nav-link" href="#" aria-current="page">Link A</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" aria-current="page" href="#">Link B</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" aria-current="page" href="#">Link C</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" aria-current="page" href="#">Link C</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav d-none d-lg-flex">
+        <li class="nav-item">
+          <a href="" class="nav-link">
+            {{{ inline 'icons/user.svg' }}}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="" class="nav-link">
+            {{{ inline 'icons/shopping-bag.svg' }}}
+          </a>
+        </li>
+      </ul>
+      <button class="navbar-toggler position-relative" style="z-index: 0;" type="button" data-lazyload-toggle="modal" data-bs-target="#site-menu-modal" aria-controls="site-menu-modal" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon position-relative" style="z-index: -1; pointer-events: none;"></span>
+      </button>
     </div>
   </nav>
 </header>

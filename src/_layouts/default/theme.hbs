@@ -35,52 +35,9 @@
     {{> 'sections/headers/header' }}
     {{{ content }}}
     <aside>
-      <div class="modal" id="nav-modal" tabindex="-1" aria-labelledby="nav-modal-label" aria-hidden="true">
-        <div class="modal-dialog modal-fullscreen">
-          <div class="modal-content bg-dark text-white">
-            <div class="modal-header">
-              <h5 class="modal-title" id="nav-modal-label">Nothing</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <div class="d-flex h-100 justify-content-center align-items-center">
-                <nav class="text-center">
-                  <ul class="nav flex-column">
-                    <li class="nav-item">
-                      <a class="nav-link" href="#">About</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="#">Careers</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="#">Newsroom</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="#">Contact</a>
-                    </li>
-                  </ul>
-                  <ul class="nav flex-column small mt-8">
-                    <li class="nav-item">
-                      <a class="nav-link" href="#">Subscribe to our newsletter</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="#">Privacy policy</a>
-                    </li>
-                    <li class="nav-item d-flex justify-content-center">
-                      <a class="nav-link" href="#">
-                        <%=require('html-loader!assets/fonts/svgs/icons/instagram.svg')%>
-                      </a>
-                      <a class="nav-link" href="#">
-                        <%=require('html-loader!assets/fonts/svgs/icons/twitter.svg')%>
-                      </a>
-                    </li>
-                  </ul>
-                </nav>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <script id="site-menu-modal-template" type="text/template">
+        {{> 'sections/modal/site-menu' }}
+      </script>
     </aside>
   </body>
 
