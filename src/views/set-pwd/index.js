@@ -1,3 +1,4 @@
+require('@layouts/default/theme.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 const Params = require('scripts/renderParams.js')
@@ -43,11 +44,7 @@ const Register = class {
       },
       fail: function(response) {
         if (!form) return
-        if (response.status_code == 422) {
-          this.showFormError(that.$setPwdForm.querySelector('.as-user-invalid-error'))
-        } else {
-          this.showFormError(that.$setPwdForm.querySelector('.as-invalid-error'))
-        }
+        this.showFormError(that.$setPwdForm.querySelector('.as-invalid-error'))
       }
     })
   }
