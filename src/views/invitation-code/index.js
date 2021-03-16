@@ -2,9 +2,10 @@ require('@layouts/default/theme.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 
-const Register = class {
+const Update = require('scripts/updatePage.js')
+
+const Invitation = class {
   constructor () {
-    
     this.$invitationCode = document.querySelector('.as-invitation-code')
     this.$parent = this.$invitationCode
 
@@ -23,19 +24,8 @@ const Register = class {
   addSkipListener() {
     var that = this
     this.$skipBtn && this.$skipBtn.addEventListener('click', () => {
-      this.updatePage()    
+      new Update(that.$parent)
     })
-  }
-  updatePage() {
-    var that = this
-    if (this.$path && typeof this.$path !== 'undefined') {
-      helpers.goToPage(this.$path)
-    } else {
-      // 不需要设置用户信息，则返回callback页面
-      if (that.$source && that.$source != 'store') {
-        helpers.redirectTo(that.$source, helpers.getToken())
-      }
-    }
   }
   submitInvitationCode() {
     var that = this
@@ -43,7 +33,7 @@ const Register = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          that.updatePage()
+          new Update(that.$parent)
         }
       },
       fail: function (response) {
@@ -54,4 +44,31 @@ const Register = class {
   }
 }
 
-new Register()
+
+// 页面流相关功能
+const Page = class {
+  constructor () {
+    this.init()
+  }
+  init () {
+    this.ifLogin()
+  }
+  ifLogin() {
+    var that = this
+    let token = helpers.getToken()
+    if (!token) {
+      // 从其他系统登出，未登录态则跳转至登录页面
+      // 添加redirect_to参数（登录后需优先返回的参数）
+      let currentUrl = window.self.location.origin + window.self.location.pathname
+      let params = {
+        'redirect_to': currentUrl
+      }
+      helpers.goToPage('login/', params)
+    } else {
+      // 已登录的话则初始化页面
+      document.body.classList.remove('invisible')
+      new Invitation()
+    }
+  }
+}
+new Page()

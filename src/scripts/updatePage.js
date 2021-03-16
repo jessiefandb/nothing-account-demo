@@ -8,7 +8,7 @@ const Update = class{
     this.$multipass = helpers.getParams('multipass')
     this.$source = helpers.getParams('source')
     // 是否是修改用户名
-    this.$changeUsername = helpers.getParams('change')
+    this.$changeUser = helpers.getParams('change')
 
     this.init()
   }
@@ -17,13 +17,9 @@ const Update = class{
   }
   updatePage() {
     var that = this
-    if(that.$changeUsername) {
+    if(that.$changeUser) {
       // 如果是修改用户名,则跳转回callback链接
-      if (that.$source && that.$source === 'store') {
-        that.$multipass && helpers.redirectTo('store', that.$multipass)
-      } else {
-        helpers.redirectTo(that.$source, helpers.getToken())
-      }
+      helpers.redirectTo(that.$source) 
     } else {
       if (this.$path && typeof this.$path !== 'undefined') {
         helpers.goToPage(this.$path)

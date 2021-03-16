@@ -147,7 +147,7 @@ const Page = class {
     }
   }
 }
-let page = new Page()
+new Page()
 
 
 
