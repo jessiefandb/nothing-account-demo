@@ -201,16 +201,6 @@ function getUrl(path, param) {
   return url
 }
 
-function renderParam(value, dom, arrayInput) {
-  if (!value) return
-  if (dom) {
-    dom.innerHTML = this.$email
-  }
-  arrayInput && Array.prototype.map.call(arrayInput, (param) => {
-    param.value = value
-  })
-}
-
 const Component = {
   setup:
     function (options) {
@@ -243,6 +233,5 @@ module.exports = {
   getParams: getParams,
   goToPage: goToPage,
   getUrl: getUrl,
-  renderParam: renderParam,
   Component: Component
 }
