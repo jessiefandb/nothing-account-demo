@@ -136,7 +136,7 @@ function spliceParams ($source, $token) {
     if ($source && callback) {
       var redirectUrl = redirect_to + '?source=' + $source + "&callback=" + callback + "&change=" + change
       if (return_to) {
-        var redirectUrl = redirect_to + '?source=' + $source + "&callback=" + callback + "&change" + change + "&return_to" + return_to
+        var redirectUrl = redirect_to + '?source=' + $source + "&callback=" + callback + "&change=" + change + "&return_to" + return_to
       }
     }
     else {
