@@ -1,6 +1,5 @@
 import { Toast, Modal } from 'bootstrap/dist/js/bootstrap.esm'
 var hogan = require('hogan.js')
-
 var $message = document.getElementById('message-toast')
 
 if ($message) {

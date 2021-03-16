@@ -1,3 +1,4 @@
+require('@layouts/default/theme.js')
 const Hogan = require('hogan.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
@@ -55,7 +56,6 @@ const Login = class {
             helpers.setToken(response.data.token)
 
             let $multipass = response.data.multipass
-          
             if (that.$source && that.$source === 'store') {
               $multipass && helpers.redirectTo('store', $multipass)
             } else {

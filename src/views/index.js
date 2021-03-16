@@ -1,3 +1,4 @@
+require('@layouts/default/theme.js')
 require('./index.scss')
 const Hogan = require('hogan.js')
 const Form = require('scripts/form.js')
