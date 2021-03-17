@@ -14,6 +14,7 @@ const Params = class{
     this.$source = helpers.getParams('source')
     this.$callback = helpers.getParams('callback')
     this.$returnTo = helpers.getParams('return_to')
+    this.$store = helpers.getParams('store')
 
     this.$uid = helpers.getParams('uid')
 
@@ -27,6 +28,8 @@ const Params = class{
     this.$sourceParam = this.$parent.querySelectorAll('.as-source-param')
     this.$callbackParam = this.$parent.querySelectorAll('.as-callback-param')
     this.$returnToParam = this.$parent.querySelectorAll('.as-return-to-param')
+
+    this.$storeParam = this.$parent.querySelectorAll('.as-store-param')
 
     this.$uidParam = this.$parent.querySelectorAll('.as-uid-param')
 
@@ -56,6 +59,9 @@ const Params = class{
     })
     this.$returnTo && this.$returnToParam && Array.prototype.map.call(this.$returnToParam, (param) => {
       param.value = this.$returnTo
+    })
+    this.$store && this.$storeParam && Array.prototype.map.call(this.$storeParam, (param) => {
+      param.value = this.$store
     })
     this.$uid && this.$uid && Array.prototype.map.call(this.$uidParam, (param) => {
       param.value = this.$uid
