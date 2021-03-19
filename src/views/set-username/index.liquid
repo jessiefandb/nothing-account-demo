@@ -12,14 +12,14 @@ scripts: '/set-username/index.js'
       <div class="as-set-username" data-next-page="set-avatar/">
         <h2 class="fs-3 text-center mb-0">Set your Username</h2>
         <div class="text-center mt-3">
-          <p class="mb-0">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna</p>
+          <p class="mb-0">Your username can only be a combination of letters, numbers , _ and - </p>
         </div>
         
         <form action="https://fstlncls.bbxlk.cc/auth/update" class="as-set-username-form mt-3" method="post" novalidate data-need-authorization="true" autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="text" name="username" class="as-form-required form-control input-pristine as-username-param" id="username" placeholder="Name" minlength="3" maxlength="30" required
               data-pristine-pattern= "/^[a-z0-9_-]+$/i"
-              data-pristine-pattern-message="Please match the requested format, only a combination of letters, numbers, and symbols ('_' or '-')"
+              data-pristine-pattern-message="Please match the requested format, can only a combination of letters, numbers, _ and -"
               data-pristine-required-message="Please enter your username.">
             <label for="username">Name</label>
           </div>
