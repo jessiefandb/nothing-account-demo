@@ -228,3 +228,10 @@ main {
 .form-check-input.is-invalid ~ .form-check-label {
   color: $body-color;
 }
+
+// 页头
+.social-nav {
+  .nav-link {
+    opacity: 0.5;
+  }
+}
