@@ -33,7 +33,7 @@ const ForgotPsw = class {
         }
       },
       fail: function () {
-        if (!form) return  
+        if (!form) return
         this.showFormError(that.$resetForm.querySelector('.as-invalid-error'))
       }
     })

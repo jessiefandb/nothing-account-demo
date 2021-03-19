@@ -9,7 +9,7 @@ const Register = class {
     this.$setPwd = document.querySelector('.as-set-pwd')
     this.$parent = this.$setPwd
 
-    this.$setPwdForm = this.$parent.querySelector('.as-set-pwd-form') 
+    this.$setPwdForm = this.$parent.querySelector('.as-set-pwd-form')
     // 跳转的页面路径
     this.$path = this.$parent.dataset.nextPage
     // 邀请码路径
@@ -50,17 +50,14 @@ const Register = class {
   }
   updatePage() {
     var that = this
-    if (that.$multipass) {
-      this.$param = {
-        'multipass': that.$multipass
-      }
-    }
+
+    that.$multipass && helpers.setMultipass(that.$multipass)
 
     if (that.$source && that.$source === 'forum' && that.$invitationPath && typeof that.$invitationPath !== 'undefined') { 
       // 来源于论坛，且有邀请码页面，则去邀请码
       helpers.goToPage(that.$invitationPath, this.$param) 
     } else if (that.$path && typeof that.$path !== 'undefined') {
-      // 没有邀请码或者不来自论坛，但有下一页
+      // 没有邀请码页面或者不来自论坛，但有下一页
       helpers.goToPage(that.$path)
     } else if (that.$source && that.$source !== 'store') {
       // 没有下一页，来自于论坛

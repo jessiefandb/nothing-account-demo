@@ -120,6 +120,21 @@ function removeToken () {
   Cookie.remove('login_token')
 }
 
+// 存储Multipass
+function setMultipass ($token) {
+  Cookie.set('mtp', $token)
+}
+
+// 获取Multipass
+function getMultipass () {
+  return Cookie.get('mtp')
+}
+
+// 删除Multipass
+function removeMultipass () {
+  Cookie.remove('mtp')
+}
+
 // 重定向至callback链接
 function redirectTo ($source, $token) {
   let url = spliceParams($source, $token)
@@ -145,14 +160,14 @@ function spliceParams ($source, $token) {
   } else {
     if ($source && callback) {
       if ($token) {
-        if ($source != 'store') {
+        if ($source !== 'store') {
           if (return_to) {
             var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
           } else {
             var redirectUrl = callback + "?token=" + $token
           }    
         } else { 
-          var redirectUrl = callback + "/" + $token 
+          var redirectUrl = callback + "/multipass/" + $token
         }
       } else {
         var redirectUrl = callback
@@ -229,6 +244,9 @@ module.exports = {
   setToken: setToken,
   getToken: getToken,
   removeToken: removeToken,
+  setMultipass: setMultipass,
+  getMultipass: getMultipass,
+  removeMultipass: removeMultipass,
   redirectTo: redirectTo,
   getParams: getParams,
   goToPage: goToPage,

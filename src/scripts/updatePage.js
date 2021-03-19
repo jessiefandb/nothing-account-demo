@@ -5,7 +5,6 @@ const Update = class{
     this.$parent = $parent
     // 跳转的页面路径
     this.$path = this.$parent.dataset.nextPage
-    this.$multipass = helpers.getParams('multipass')
     this.$source = helpers.getParams('source')
     // 是否是修改用户名
     this.$changeUser = helpers.getParams('change')
@@ -26,7 +25,7 @@ const Update = class{
       } else {
         // 不需要设置用户信息，则返回callback页面
         if (that.$source && that.$source === 'store') {
-          that.$multipass && helpers.redirectTo('store', that.$multipass)
+          helpers.redirectTo(that.$source, helpers.getMultipass())
         } else {
           helpers.redirectTo(that.$source, helpers.getToken())
         }
