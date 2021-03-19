@@ -12,14 +12,14 @@ scripts: '/register/index.js'
         <h2 class="fs-3 text-center mb-0">Creat Account</h2>
         <form action="https://fstlncls.bbxlk.cc/auth/verification/email/send" method="post" class="as-email-form mt-3" novalidate autocomplete="off">
           <div class="form-floating as-form-input-wrap form-pristine">
-            <input type="email" name="email" class="as-user-email form-control input-pristine as-email-param" id="email-register" placeholder="Email address" required
-              data-pristine-required-message="Please input a email address"
+            <input type="email" name="email" class="as-user-email form-control input-pristine as-email-param" maxlength="255" id="email-register" placeholder="Email address" required
+              data-pristine-required-message="Please enter your email address."
               data-pristine-email-message="Please provide a valid email address">
             <label for="email-register">Email address</label> 
           </div>
           <div class="form-check mt-3 form-pristine">
             <input class="form-check-input input-pristine" type="checkbox" name="is_agree" id="flexCheckDefault"
-              data-pristine-required-message="Please read and agree to the Terms of Use" required>
+              data-pristine-required-message="Please read and agree to our policy." required>
             <label class="form-check-label" for="flexCheckDefault">
               I agree to User Agreement. Please see Our Privacy policy here.
             </label>
@@ -27,6 +27,7 @@ scripts: '/register/index.js'
           <div class="as-form-error text-danger d-none small mt-2"></div>
           <div class="as-exist-error d-none">The email has already been taken.</div>
           <div class="as-frequent-error d-none">Too Many Attempts， please try later</div>
+          <div class="as-invalid-error d-none">Somthing went wrong, please try later.</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-5 btn-lg">Creat Account</button>
         </form>
 

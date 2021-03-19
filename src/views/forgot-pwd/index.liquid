@@ -17,7 +17,7 @@ scripts: '/forgot-pwd/index.js'
         <form action="https://fstlncls.bbxlk.cc/auth/pwd/forget" method="post" class="as-forgot-pwd-form mt-3" novalidate autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="text" name="email" class="as-user-email form-control input-pristine" id="email" placeholder="Email address" required
-            data-pristine-required-message="Please input a email address">
+            data-pristine-required-message="Please enter your email address.">
             <label for="email">Email address</label>
             <!-- <div class="as-field-error as-error-tips text-danger d-none small mt-2">Please enter a valid email address</div> -->
           </div>
@@ -26,6 +26,7 @@ scripts: '/forgot-pwd/index.js'
           <input type="hidden" name="return_to" class="as-return-to-param">
           <div class="as-form-error text-danger d-none small text-center mt-2"></div>
           <div class="as-invalid-error d-none">The account does not exist</div>
+          <div class="as-invalid-error d-none">Somthing went wrong, please try again.</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-5 btn-lg">Reset</button>
         </form>
         <div class="mt-3 text-center">

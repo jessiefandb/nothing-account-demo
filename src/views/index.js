@@ -1,3 +1,4 @@
+require('@layouts/default/theme.js')
 require('./index.scss')
 const Hogan = require('hogan.js')
 const Form = require('scripts/form.js')
@@ -98,6 +99,7 @@ const Login = class {
         console.log('failed')
         // 清除cookie，渲染登录页面
         helpers.removeToken()
+        helpers.removeMultipass()
         this.renderLogin()
       }
     })

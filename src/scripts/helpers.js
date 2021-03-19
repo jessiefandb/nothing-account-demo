@@ -120,39 +120,68 @@ function removeToken () {
   Cookie.remove('login_token')
 }
 
+// 存储Multipass
+function setMultipass ($token) {
+  Cookie.set('mtp', $token)
+}
+
+// 获取Multipass
+function getMultipass () {
+  return Cookie.get('mtp')
+}
+
+// 删除Multipass
+function removeMultipass () {
+  Cookie.remove('mtp')
+}
+
 // 重定向至callback链接
 function redirectTo ($source, $token) {
   let url = spliceParams($source, $token)
   window.location.href = url
 }
 
-
 // 拼接url
 function spliceParams ($source, $token) {
+  let redirect_to = getParams('redirect_to')
+  let change = getParams('change')
   let return_to = getParams('return_to')
   let callback = getParams('callback')
-
-  if ($source && callback) {
-    if ($token) {
-      if ($source != 'store') {
-        if (return_to) {
-          var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
-        } else {
-          var redirectUrl = callback + "?token=" + $token
-        }    
-      } else { 
-        var redirectUrl = callback + "/" + $token
+  if (redirect_to && change) {
+    if ($source && callback) {
+      var redirectUrl = redirect_to + '?source=' + $source + "&callback=" + callback + "&change=" + change
+      if (return_to) {
+        var redirectUrl = redirect_to + '?source=' + $source + "&callback=" + callback + "&change=" + change + "&return_to" + return_to
       }
-    } else {
-      var redirectUrl = callback
+    }
+    else {
+      var redirectUrl = redirect_to
     }
   } else {
-    if ($token) {
-      var redirectUrl = "https://fstlnforum.bbxlk.cc/sso/login" + "?token=" + $token
+    if ($source && callback) {
+      if ($token) {
+        if ($source !== 'store') {
+          if (return_to) {
+            var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
+          } else {
+            var redirectUrl = callback + "?token=" + $token
+          }    
+        } else { 
+          var redirectUrl = callback + "/multipass/" + $token
+        }
+      } else {
+        var redirectUrl = callback
+      }
     } else {
-      var redirectUrl = "https://fstlnforum.bbxlk.cc"
+      if ($token) {
+        var redirectUrl = "https://fstlnforum.bbxlk.cc/sso/login" + "?token=" + $token
+      } else {
+        var redirectUrl = "https://fstlnforum.bbxlk.cc"
+      }
     }
   }
+
+  
   return redirectUrl
 }
 // 查询参数
@@ -176,21 +205,15 @@ function getUrl(path, param) {
   let search = searchParams()
   // 遍历参数
   for (key in param) {
-    search.set(key, window.btoa(param[key]))
+    if (key === 'email') {
+      search.set(key, window.btoa(param[key]))
+    } else {
+      search.set(key, param[key])
+    } 
   }
   let origin = new URL(window.self.location.origin)
   let url = origin + path + '?' + search
   return url
-}
-
-function renderParam(value, dom, arrayInput) {
-  if (!value) return
-  if (dom) {
-    dom.innerHTML = this.$email
-  }
-  arrayInput && Array.prototype.map.call(arrayInput, (param) => {
-    param.value = value
-  })
 }
 
 const Component = {
@@ -221,10 +244,12 @@ module.exports = {
   setToken: setToken,
   getToken: getToken,
   removeToken: removeToken,
+  setMultipass: setMultipass,
+  getMultipass: getMultipass,
+  removeMultipass: removeMultipass,
   redirectTo: redirectTo,
   getParams: getParams,
   goToPage: goToPage,
   getUrl: getUrl,
-  renderParam: renderParam,
   Component: Component
 }

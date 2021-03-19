@@ -1,3 +1,4 @@
+require('@layouts/default/theme.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 const Params = require('scripts/renderParams.js')
@@ -32,7 +33,7 @@ const ForgotPsw = class {
         }
       },
       fail: function () {
-        if (!form) return  
+        if (!form) return
         this.showFormError(that.$resetForm.querySelector('.as-invalid-error'))
       }
     })

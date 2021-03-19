@@ -1,7 +1,11 @@
+require('@layouts/default/theme.js')
 require('./index.scss')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 
+const Update = require('scripts/updatePage.js')
+
+// 头像相关功能
 const Avatar = class {
   constructor () {
     this.$setAvatar = document.querySelector('.as-set-avatar')
@@ -103,7 +107,8 @@ const Avatar = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
-          new Page(that.$parent)
+          // 调用更新页面方法 
+          new Update(that.$parent)
         }
       },
       fail: function(response) {
@@ -114,47 +119,35 @@ const Avatar = class {
     // 提交表单
     that.$setAvatarForm.dispatchEvent(new Event('submit', { cancelable: true }))
   }
-  updatePage() {
-    var that = this
-    if (this.$path && typeof this.$path !== 'undefined') {
-      helpers.goToPage(this.$path)
-    } else {
-      // 不需要设置用户信息，则返回callback页面
-      if (that.$source && that.$source != 'store') {
-        helpers.redirectTo(that.$source, helpers.getToken())
-      } else {
-        that.$multipass && helpers.redirectTo('store', that.$multipass)
-      }
-    }
-  }
 }
-new Avatar()
 
+// 页面流相关功能
 const Page = class {
-  constructor ($parent) {
-    this.$parent = $parent
-    // 跳转的页面路径
-    this.$path = this.$parent.dataset.nextPage
-    this.$multipass = helpers.getParams('multipass')
-    this.$source = helpers.getParams('source')
+  constructor () {
     this.init()
-  } 
-  init () {
-    this.updatePage()
   }
-  updatePage() {
+  init () {
+    this.ifLogin()
+  }
+  ifLogin() {
     var that = this
-    if (this.$path && typeof this.$path !== 'undefined') {
-      helpers.goToPage(this.$path)
-    } else {
-      // 不需要设置用户信息，则返回callback页面
-      if (that.$source && that.$source === 'store') {
-        that.$multipass && helpers.redirectTo('store', that.$multipass)
-      } else {
-        helpers.redirectTo(that.$source, helpers.getToken())
+    let token = helpers.getToken()
+    if (!token) {
+      // 从其他系统登出，未登录态则跳转至登录页面
+      // 添加redirect_to参数（登录后需优先返回的参数）
+      let currentUrl = window.self.location.origin + window.self.location.pathname
+      let params = {
+        'redirect_to': currentUrl
       }
-      
+      helpers.goToPage('login/', params)
+    } else {
+      // 已登录的话则初始化页面
+      document.body.classList.remove('invisible')
+      new Avatar()
     }
   }
 }
+new Page()
+
+
 

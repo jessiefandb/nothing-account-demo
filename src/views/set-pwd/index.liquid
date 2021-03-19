@@ -11,29 +11,31 @@ scripts: '/set-pwd/index.js'
       <div class="as-set-pwd" data-next-page="set-username/" data-invitation-page="invitation-code/">
         <h2 class="fs-3 text-center mb-0">Set Your Password</h2>
         <div class="text-center mt-3">
-          <p class="mb-0">Your password must be 8-20 characters and be a combination of letters, numbers, and symbols (include at least two of the three).</p>
+          <p class="mb-0">Minimum 8 characters, at least one uppercase letter, one lowercase letter and one number</p>
         </div>
         <form action="https://fstlncls.bbxlk.cc/auth/register" class="as-set-pwd-form mt-3" method="post" novalidate autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="password" name="password" class="form-control input-pristine" id="set-pwd"
-              data-pristine-required-message="Please provide a password"
-              {% comment %}
+              data-pristine-required-message="Please enter your password."
                 data-pristine-pattern= "/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$/"
-                data-pristine-pattern-message="Please match the requested format"
-              {% endcomment %}
+                data-pristine-pattern-message="Please match the requested format."
               placeholder="Password" required>
             <label for="set-pwd">Password</label>
           </div>
+
           <div class="form-floating form-pristine">
             <input type="password" class="form-control input-pristine border-top-0" id="confirm-pwd" placeholder="Password" required
               data-pristine-equals="#set-pwd" data-pristine-required-message="Please provide a password" data-pristine-equals-message="Confirmed password does not match the new password, please enter again">
             <label for="confirm-pwd">Confirm Password</label>
           </div>
           <input type="hidden" class="as-email-param" name="email">
+          <input type="hidden" class="as-source-param" name="source">
+          <input type="hidden" class="as-return-to-param" name="return_to">
+          <input type="hidden" class="as-store-param" name="store">
           <div class="as-form-error text-danger d-none small mt-2 text-center"></div>
           <div class="as-invalid-error d-none">Please ensure your password meets all requirements.</div>
-          <div class="as-user-invalid-error d-none">The email has already been taken.</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-5 btn-lg">Confirm</button>
+
         </form>
       </div>
     </div>
