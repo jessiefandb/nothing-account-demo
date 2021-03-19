@@ -11,26 +11,25 @@ scripts: '/verify/index.js'
       <div class="as-verify-section" data-next-page="set-password/" data-prev-page="register/">
         <h2 class="fs-3 text-center mb-0">Confirm your email</h2>
         <div class="text-center mt-3">
-          <p class="mb-0">We have sent a verification code to your Email: <span class="as-render-email text-decoration-underline"></span>  <a class="as-change btn-link">Change</a></p>
+          <p class="mb-0">We have sent a verification code to your Email: <span class="as-render-email text-decoration-underline"></span>  <a href="#" class="as-change btn-link">Change</a></p>
           <p class="mb-0">Please activate your account within 24 hours</p>
         </div>
         <form action="https://fstlncls.bbxlk.cc/auth/verification/email/verify" method="post" class="as-verification-form mt-3" novalidate autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="text" name="verification_code" class="form-control input-pristine" id="verification-code" placeholder="Verification code"
-              data-pristine-required-message="Please provide a valid verification code" required>
+              data-pristine-required-message="Please enter your verification code." required>
             <label for="verification-code">Verification code</label>
             <!-- <div class="as-field-error as-error-tips text-danger d-none small">Please provide a valid verification code</div> -->
           </div>
           <input type="hidden" class="as-email-param" name="email">
           <div class="text-end mt-3">
-            <a class="as-send-again btn-link" type="button">Send again</a>
+            <a href="#" class="as-send-again btn-link" type="button">Send again</a>
             <p class="as-countdown-wrap d-none mb-0" type="button">Send again <span class="as-countdown-number" data-interval="60">60</span>s later</p>
           </div>
           
           <button type="submit" class="as-submit btn btn-primary w-100 mt-3 btn-lg">Confirm</button>
           <div class="as-form-error text-danger d-none small mt-2 text-center"></div>
           <div class="as-invalid-error d-none">VerifyCode error, please input again</div>
-          <div class="as-frequent-error d-none">Too Many Attempts， please try later</div>
         </form>
         <form action="https://fstlncls.bbxlk.cc/auth/verification/email/send" class="as-email-form" method="post" novalidate>
           <input type="hidden" name="email" class="as-email-param">

@@ -1,3 +1,4 @@
+require('@layouts/default/theme.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 const Links = require('scripts/renderLinks.js')
@@ -28,13 +29,17 @@ const ForgotPwd = class {
     var form = this.$forgotPwdform && new Form(this.$forgotPwdform, {
       done: function (response) {
         if (!response.data) return
-        if (response.status_code == 200) {
+        if (response.status_code === 200) {
           that.renderSuccessPage()
         }
       },
       fail: function (response) {
-        if (!form) return  
-        this.showFormError(that.$forgotPwdform.querySelector('.as-invalid-error'))       
+        if (!form) return
+        if (response.status_code === 404) {
+          this.showFormError(that.$forgotPwdform.querySelector('.as-not-exist-error'))   
+        } else {
+          this.showFormError(that.$forgotPwdform.querySelector('.as-invalid-error'))  
+        }     
       }
     })
   }

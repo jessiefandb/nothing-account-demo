@@ -1,3 +1,4 @@
+require('@layouts/default/theme.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 
@@ -13,6 +14,7 @@ const Logout = class {
   logout() {
     var that = this
     helpers.removeToken()
+    helpers.removeMultipass()
     helpers.redirectTo(that.$source)
   }
 }

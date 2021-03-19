@@ -2,6 +2,7 @@
 title: Avatar
 # page 是关键字，不能用
 permalink: "/set-avatar/"
+invisible: true
 scripts: '/set-avatar/index.js'
 stylesheets: '/set-avatar/index.css'
 ---
@@ -38,12 +39,12 @@ stylesheets: '/set-avatar/index.css'
               <div class="as-fixed-pagination position-fixed bottom-0 start-0 border-top py-3 w-100 bg-light" data-index="{{forloop.index}}">
                 <div class="d-flex justify-content-center mx-n2">
                   {% unless forloop.first %}
-                    <a class="as-prev btn btn-outline-primary mx-2">Previous</a>
+                    <a class="as-prev btn btn-outline-primary mx-2 btn-lg">Previous</a>
                   {% endunless %}
                   {% if forloop.last %}
-                    <a class="btn btn-primary mx-2 as-save-avatar">Save</a>
+                    <a class="btn btn-primary mx-2 as-save-avatar btn-lg">Save</a>
                   {% else %}
-                    <a class="as-next btn btn-primary mx-2">Next</a>
+                    <a class="as-next btn btn-primary mx-2 btn-lg">Next</a>
                   {% endif %}
                 </div>
               </div>
@@ -55,7 +56,7 @@ stylesheets: '/set-avatar/index.css'
         <form action="https://fstlncls.bbxlk.cc/auth/update" class="as-set-avatar-form text-center" method="post" novalidate data-need-authorization="true">
           <input type="hidden" name="profile[avatar]" class="as-avatar-param">
           <div class="as-form-error text-danger d-none small"></div>
-          <div class="as-invalid-error d-none">Something went wrong. Please login again.</div>
+          <div class="as-invalid-error d-none">Something went wrong, please try again.</div>
         </form>
       </div>
       

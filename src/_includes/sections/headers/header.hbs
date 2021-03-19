@@ -1,18 +1,23 @@
-<header class="bg-dark">
+<header class="site-top-nav bg-dark">
   <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container-topic">
-      <div class="row">
-        <div class="col-12 col-lg-6">
-          <div class="d-flex justify-content-between">
-            <a class="navbar-brand text-light" href="#">
-              Brand
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="modal" data-bs-target="#nav-modal" aria-controls="navbarNav" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
-            </button>
-          </div>
-        </div>
-      </div>
+    <div class="container">
+      <a class="navbar-brand text-light" href="#">Brand</a>
+
+      <ul class="navbar-nav d-none d-lg-flex social-nav">
+        <li class="nav-item">
+          <a href="" class="nav-link">
+            {{{ inline 'icons/instagram.svg' }}}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="" class="nav-link">
+            {{{ inline 'icons/twitter.svg' }}}
+          </a>
+        </li>
+      </ul>
+      <button class="navbar-toggler position-relative" style="z-index: 0;" type="button" data-lazyload-toggle="modal" data-bs-target="#site-menu-modal" aria-controls="site-menu-modal" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon position-relative" style="z-index: -1; pointer-events: none;"></span>
+      </button>
     </div>
   </nav>
 </header>

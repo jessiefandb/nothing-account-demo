@@ -1,3 +1,4 @@
+require('@layouts/default/theme.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 const Links = require('scripts/renderLinks.js')
@@ -5,7 +6,7 @@ const Params = require('scripts/renderParams.js')
 
 const Register = class {
   constructor () {
-
+    
     this.$registerSection = document.querySelector('.as-register-section')
     this.$parent = this.$registerSection
 
@@ -54,10 +55,7 @@ const Register = class {
       },
       // email验证失败,显示报错信息
       catch: function (response) { 
-      
         this.showFormError(that.$emailForm.querySelector('.as-exist-error'))
-        // let $errors = response.errors
-        // $errors && this.showFormError($errors)
       },
       done: function (response) {
         if (!response.data) return
@@ -71,10 +69,11 @@ const Register = class {
         }
       },
       fail: function(response) {
-        // let $errors = response.errors
-        // $errors && this.showFormError($errors)
-        // 展示报错信息
-        this.showFormError(that.$emailForm.querySelector('.as-frequent-error'))
+        if (response.status_code === 429) {
+          this.showFormError(that.$emailForm.querySelector('.as-frequent-error'))
+        } else {
+          this.showFormError(that.$emailForm.querySelector('.as-invalid-error'))
+        }
       }
     })
   }

@@ -2,6 +2,7 @@
 title: Set Username
 # page 是关键字，不能用
 permalink: "/set-username/"
+invisible: true
 scripts: '/set-username/index.js'
 ---
 
@@ -19,11 +20,11 @@ scripts: '/set-username/index.js'
             <input type="text" name="username" class="as-form-required form-control input-pristine as-username-param" id="username" placeholder="Name" minlength="3" maxlength="30" required
               data-pristine-pattern= "/^[a-z0-9_-]+$/i"
               data-pristine-pattern-message="Please match the requested format, only a combination of letters, numbers, and symbols ('_' or '-')"
-              data-pristine-required-message="Please provide a valid username">
+              data-pristine-required-message="Please enter your username.">
             <label for="username">Name</label>
           </div>
           <div class="as-form-error text-danger d-none small mt-2 text-center"></div>
-          <div class="as-invalid-error d-none">Please try again.</div>
+          <div class="as-invalid-error d-none">Something went wrong, please try again.</div>
           <div class="as-already-error d-none">The username has already been taken.</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-5 btn-lg">Save</button>
         </form>
