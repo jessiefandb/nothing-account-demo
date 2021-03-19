@@ -120,17 +120,17 @@ function removeToken () {
   Cookie.remove('login_token')
 }
 
-// 存储JWT
+// 存储Multipass
 function setMultipass ($token) {
-  Cookie.set('mtp', $token, { expires: 29 })
+  Cookie.set('mtp', $token)
 }
 
-// 获取JWT
+// 获取Multipass
 function getMultipass () {
   return Cookie.get('mtp')
 }
 
-// 删除JWT
+// 删除Multipass
 function removeMultipass () {
   Cookie.remove('mtp')
 }

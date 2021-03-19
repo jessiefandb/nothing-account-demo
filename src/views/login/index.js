@@ -51,16 +51,13 @@ const Login = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
+          
           let $token = response.data.token
           let $multipass = response.data.multipass
           $token && helpers.setToken(response.data.token)
           $multipass && helpers.setMultipass($multipass)
 
-          if (that.$source && that.$source === 'store') {
-            $multipass && helpers.redirectTo(that.$source, helpers.getMultipass())
-          } else {
-            $token && helpers.redirectTo(that.$source, helpers.getToken())
-          }
+          that.updatePage()
 
         }
       },
@@ -110,11 +107,7 @@ const Login = class {
           let $multipass = response.data.multipass
           $multipass && helpers.setMultipass($multipass)
 
-          if (that.$source && that.$source === 'store') {
-            helpers.redirectTo(that.$source, helpers.getMultipass())
-          } else {
-            helpers.redirectTo(that.$source, helpers.getToken())
-          }
+          that.updatePage()
 
         }
       },
@@ -126,6 +119,15 @@ const Login = class {
       }
     })
     that.$verifyForm.dispatchEvent(new Event('submit', { cancelable: true }))
+  }
+
+  updatePage() {
+    var that = this
+    if (that.$source && that.$source === 'store') {
+      helpers.redirectTo(that.$source, helpers.getMultipass())
+    } else {
+      helpers.redirectTo(that.$source, helpers.getToken())
+    }
   }
 }
 
