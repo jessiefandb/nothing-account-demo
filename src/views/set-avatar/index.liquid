@@ -39,12 +39,12 @@ stylesheets: '/set-avatar/index.css'
               <div class="as-fixed-pagination position-fixed bottom-0 start-0 border-top py-3 w-100 bg-light" data-index="{{forloop.index}}">
                 <div class="d-flex justify-content-center mx-n2">
                   {% unless forloop.first %}
-                    <a class="as-prev btn btn-outline-primary mx-2 btn-lg">Previous</a>
+                    <a class="as-prev btn btn-outline-primary mx-2 py-2">Previous</a>
                   {% endunless %}
                   {% if forloop.last %}
-                    <a class="btn btn-primary mx-2 as-save-avatar btn-lg">Save</a>
+                    <a class="btn btn-primary mx-2 as-save-avatar py-2">Save</a>
                   {% else %}
-                    <a class="as-next btn btn-primary mx-2 btn-lg">Next</a>
+                    <a class="as-next btn btn-primary mx-2 py-2">Next</a>
                   {% endif %}
                 </div>
               </div>

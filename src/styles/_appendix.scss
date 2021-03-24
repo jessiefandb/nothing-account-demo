@@ -190,7 +190,7 @@ $form-max-width: px2rem(406px);
 body, .font-body {
   font-family: space grotesk !important;
 }
-h1, h2, .btn, .h1, .h2, .font-heading {
+h1, h2, .h1, .h2, .font-heading {
   font-family: space mono;
 }
 .h1, h1 {
@@ -216,6 +216,7 @@ main {
   }
   > label {
     opacity: 0.7;
+    line-height: 1.5;
   }
 }
 
