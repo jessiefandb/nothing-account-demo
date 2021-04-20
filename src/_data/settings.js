@@ -1,5 +1,5 @@
 let config = {
-  whoknows: 'whono'
+  host: 'https://gmuser.bbxlk.cc/'
 }
 
 module.exports = config

@@ -13,7 +13,7 @@ scripts: '/set-pwd/index.js'
         <div class="text-center mt-3">
           <p class="mb-0">Minimum 8 characters, at least one uppercase letter, one lowercase letter and one number</p>
         </div>
-        <form action="https://fstlncls.bbxlk.cc/auth/register" class="as-set-pwd-form mt-3" method="post" novalidate autocomplete="off">
+        <form action="{{ settings.api_host }}/auth/register" class="as-set-pwd-form mt-3" method="post" novalidate autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="password" name="password" class="form-control input-pristine" id="set-pwd"
               data-pristine-required-message="Please enter your password."

@@ -50,6 +50,7 @@ const Personal = class {
         arr[key] = data[key]
       }
     })
+    console.log(arr)
     this.renderForm(arr)
     this.renderBirth()
   }
@@ -67,24 +68,28 @@ const Personal = class {
             case 'email':
             case 'hidden':
               Object.keys(arr).forEach(function(key) {
-                if (key === that.$form.elements[i].name) {
+                if (key === that.$form.elements[i].dataset.name) {
                   that.$form.elements[i].value = arr[key]
                 }
               })
               break
             case 'radio':
-              if (this.$form.elements[i].value === arr.gender) {
-                this.$form.elements[i].checked
+              if (arr.gender) {
+                if (that.$form.elements[i].value === arr.gender) {
+                  that.$form.elements[i].checked = true
+                }
               }
               break
           }
           break
         case 'SELECT':
-          if (this.$form.elements[i].name === 'region') {
-            this.$form.elements[i].value = arr.region
-          } else {
-            this.$form.elements[i].value = 'gl'
-          }
+          if (arr.country) {
+            if (that.$form.elements[i].dataset.name === 'country') {
+              that.$form.elements[i].value = arr.country
+            } else {
+              that.$form.elements[i].value = 'gl'
+            }
+          }  
           break
       } 
     }
@@ -94,7 +99,7 @@ const Personal = class {
     if (!this.$birthday) return
     let birthStr = this.$birthday.value
     if(!birthStr) return
-    let birthArr = this.$birthStr.split('-')
+    let birthArr = birthStr.split('-')
     this.$form.querySelector('.as-year').value = birthArr[0]
     this.$form.querySelector('.as-month').value = birthArr[1]
     this.$form.querySelector('.as-day').value = birthArr[2]

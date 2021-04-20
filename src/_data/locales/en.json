@@ -1,0 +1,10 @@
+{
+  "customer": {
+    "change_information": {
+      "birthday": "Birthday"
+    },
+    "login": {
+      "login": "Login"
+    }
+  }
+}

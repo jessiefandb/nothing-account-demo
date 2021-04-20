@@ -1,6 +1,6 @@
 ---
-title: Login
 # page 是关键字，不能用
+title: Login
 permalink: "/login/"
 invisible: true
 scripts: '/login/index.js'
@@ -9,7 +9,7 @@ scripts: '/login/index.js'
 <main>
   <section class="as-login-template-wrap">
   </section>
-  <form action="https://fstlncls.bbxlk.cc/auth/me" method="get" class="as-verify-form d-none" data-need-authorization="true" novalidate>
+  <form action="{{ settings.api_host }}/auth/me" method="get" class="as-verify-form d-none" data-need-authorization="true" novalidate>
     <input type="hidden" name="need_multipass" class="as-need-multipass-param">
     <input type="hidden" name="return_to" class="as-return-to-param">
     <input type="hidden" name="store" class="as-store-param">
@@ -19,8 +19,8 @@ scripts: '/login/index.js'
 <script type="text/mustache" class="as-login-template">
   <section class="container py-9">
     <div class="container-form">
-      <h2 class="fs-3 text-center mb-0">LOG IN TO YOUR ACCOUNT</h2>
-      <form action="https://fstlncls.bbxlk.cc/auth/login" method="post" class="as-login-form mt-3" novalidate autocomplete="off">
+      <h2 class="fs-3 text-center mb-0">{{ 'customer.login.login' | t }}</h2>
+      <form action="{{ settings.api_host }}/auth/login" method="post" class="as-login-form mt-3" novalidate autocomplete="off">
         <div class="form-floating mb-3 as-form-input-wrap form-pristine">
           <input type="text" name="email" class="as-form-input form-control input-pristine" id="floatingInput" placeholder="Email address" required
           data-pristine-required-message="Please enter your email address.">

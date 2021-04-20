@@ -52,6 +52,10 @@ module.exports = function(config) {
     return url.startsWith('/') ? '/assets/media' + url : '/assets/media/' + url
   })
 
+  config.addFilter('t', function (path) {
+    return path
+  })
+
   // You can return your Config object (optional).
   return {
     templateFormats: ['html', 'liquid', 'md', 'hbs'],
