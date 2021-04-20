@@ -29,7 +29,10 @@ Form.prototype = {
         if (!that.validate(that.$form)) return false
         // 运行自定义的校验函数
         if ((typeof that.options.validate === 'function') && !that.options.validate.call(that)) return false
-
+        // 自定义处理数据
+        if (typeof that.options.handleData === 'function') {
+          that.options.handleData.call(that)
+        }
 
         // 如果有param参数则自定义param
         if (typeof that.options.params === 'object') {
