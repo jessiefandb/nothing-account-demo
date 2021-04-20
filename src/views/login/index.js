@@ -101,6 +101,7 @@ const Login = class {
     this.updateParams(this.$verifyForm, true)
     var form = this.$verifyForm && new Form(this.$verifyForm, {
       done: function (response) {
+        console.log(response.data)
         if (!response.data) return
         if (response.status_code == 200) {
 

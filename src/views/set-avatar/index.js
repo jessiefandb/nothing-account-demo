@@ -29,9 +29,18 @@ const Avatar = class {
   } 
   init () {
     this.updateAvatar()
+    this.renderParams()
     this.changePagination()
     this.listenChangeChoice()
     this.listenSaveAvatar()
+  }
+  renderParams() {
+    var that = this
+    this.ifNeedMultipass = this.$setAvatarForm.querySelector('.as-need-multipass-param')
+    this.$changeUser = helpers.getParams('change')
+    if (this.$changeUser) {
+      this.ifNeedMultipass.value = '1'
+    }
   }
   changePagination() {
     var that = this
@@ -107,6 +116,11 @@ const Avatar = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
+          let $token = response.data.token
+          let $multipass = response.data.multipass
+          console.log($multipass)
+          $token && helpers.setToken(response.data.token)
+          $multipass && helpers.setMultipass($multipass)
           // 调用更新页面方法 
           new Update(that.$parent)
         }

@@ -55,6 +55,7 @@ stylesheets: '/set-avatar/index.css'
       <div class="position-fixed text-center w-100 start-0" style="bottom: 10%;">
         <form action="{{ settings.api_host }}/auth/update" class="as-set-avatar-form text-center" method="post" novalidate data-need-authorization="true">
           <input type="hidden" name="profile[avatar]" class="as-avatar-param">
+          <input type="hidden" name="need_multipass" class="as-need-multipass-param" value="0">
           <div class="as-form-error text-danger d-none small"></div>
           <div class="as-invalid-error d-none">Something went wrong, please try again.</div>
         </form>

@@ -17,6 +17,7 @@ const Personal = class {
   } 
   init () {
     this.getPersonalInfo()
+    this.renderParams()
     this.handleBirth()
     this.submitInfo()
   }
@@ -36,6 +37,14 @@ const Personal = class {
       }
     })
     this.$getPersonalInfoForm.dispatchEvent(new Event('submit', { cancelable: true }))
+  }
+  renderParams() {
+    var that = this
+    this.ifNeedMultipass = this.$submitPersonalInfoForm.querySelector('.as-need-multipass-param')
+    this.$changeUser = helpers.getParams('change')
+    if (this.$changeUser) {
+      this.ifNeedMultipass.value = '1'
+    }
   }
   renderInfo(data) {
     var that = this
@@ -122,6 +131,11 @@ const Personal = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code === 200) {
+          let $token = response.data.token
+          let $multipass = response.data.multipass
+          console.log($multipass)
+          $token && helpers.setToken(response.data.token)
+          $multipass && helpers.setMultipass($multipass)
           new Update(that.$parent)
         }
       },
@@ -165,4 +179,4 @@ const Page = class {
     helpers.goToPage('login/', params)
   }
 }
-var page = new Page()
+const page = new Page()

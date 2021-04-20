@@ -23,6 +23,9 @@ scripts: '/set-username/index.js'
               data-pristine-required-message="Please enter your username.">
             <label for="username">Name</label>
           </div>
+          <input type="hidden" name="need_multipass" class="as-need-multipass-param" value="0">
+          <input type="hidden" name="return_to" class="as-return-to-param">
+          <input type="hidden" name="store" class="as-store-param">
           <div class="as-form-error text-danger d-none small mt-2"></div>
           <div class="as-invalid-error d-none">Something went wrong, please try again.</div>
           <div class="as-already-error d-none">The username has already been taken.</div>
