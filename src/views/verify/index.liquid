@@ -14,7 +14,7 @@ scripts: '/verify/index.js'
           <p class="mb-0">We have sent a verification code to your Email: <span class="as-render-email text-decoration-underline"></span>  <a href="#" class="as-change btn-link">Change</a></p>
           <p class="mb-0">Please activate your account within 24 hours</p>
         </div>
-        <form action="https://fstlncls.bbxlk.cc/auth/verification/email/verify" method="post" class="as-verification-form mt-3" novalidate autocomplete="off">
+        <form action="{{ settings.api_host }}/auth/verification/email/verify" method="post" class="as-verification-form mt-3" novalidate autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="text" name="verification_code" class="form-control input-pristine" id="verification-code" placeholder="Verification code"
               data-pristine-required-message="Please enter your verification code." required>
@@ -31,7 +31,7 @@ scripts: '/verify/index.js'
           <div class="as-form-error text-danger d-none small mt-2"></div>
           <div class="as-invalid-error d-none">VerifyCode error, please try again</div>
         </form>
-        <form action="https://fstlncls.bbxlk.cc/auth/verification/email/send" class="as-email-form" method="post" novalidate>
+        <form action="{{ settings.api_host }}/auth/verification/email/send" class="as-email-form" method="post" novalidate>
           <input type="hidden" name="email" class="as-email-param">
         </form>
       </div>

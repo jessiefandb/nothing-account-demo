@@ -2,6 +2,8 @@ require('@layouts/default/theme.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 
+const Params = require('scripts/renderParams.js')
+
 const Update = require('scripts/updatePage.js')
 
 const Username = class {
@@ -22,6 +24,7 @@ const Username = class {
   } 
   init () {
     this.getUsername()
+    this.renderParams()
     this.addListenChange()
     this.submitSetUsername()
   }
@@ -35,6 +38,7 @@ const Username = class {
             that.$name = response.data.username
             that.$usernameParam.value = that.$name
           }
+
         }
       },
       fail: function (response) {
@@ -43,7 +47,15 @@ const Username = class {
     })
     that.$getUsernameForm.dispatchEvent(new Event('submit', { cancelable: true }))
   }
-
+  renderParams() {
+    var that = this
+    this.ifNeedMultipass = this.$setUsernameForm.querySelector('.as-need-multipass-param')
+    this.$changeUser = helpers.getParams('change')
+    if (this.$changeUser) {
+      this.ifNeedMultipass.value = '1'
+      new Params(this.$setUsernameForm)
+    }
+  }
   addListenChange() {
     var that = this
     this.$usernameParam.addEventListener('change', () => {
@@ -69,6 +81,11 @@ const Username = class {
       done: function (response) {
         if (!response.data) return
         if (response.status_code === 200) {
+          let $token = response.data.token
+          let $multipass = response.data.multipass
+          $token && helpers.setToken(response.data.token)
+          $multipass && helpers.setMultipass($multipass)
+
           new Update(that.$parent)
         }
       },

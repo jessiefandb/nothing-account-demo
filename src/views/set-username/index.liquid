@@ -15,7 +15,7 @@ scripts: '/set-username/index.js'
           <p class="mb-0">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna</p>
         </div>
         
-        <form action="https://fstlncls.bbxlk.cc/auth/update" class="as-set-username-form mt-3" method="post" novalidate data-need-authorization="true" autocomplete="off">
+        <form action="{{ settings.api_host }}/auth/update" class="as-set-username-form mt-3" method="post" novalidate data-need-authorization="true" autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="text" name="username" class="as-form-required form-control input-pristine as-username-param" id="username" placeholder="Name" minlength="3" maxlength="30" required
               data-pristine-pattern= "/^[a-z0-9_-]+$/i"
@@ -23,12 +23,15 @@ scripts: '/set-username/index.js'
               data-pristine-required-message="Please enter your username.">
             <label for="username">Name</label>
           </div>
+          <input type="hidden" name="need_multipass" class="as-need-multipass-param" value="0">
+          <input type="hidden" name="return_to" class="as-return-to-param">
+          <input type="hidden" name="store" class="as-store-param">
           <div class="as-form-error text-danger d-none small mt-2"></div>
           <div class="as-invalid-error d-none">Something went wrong, please try again.</div>
           <div class="as-already-error d-none">The username has already been taken.</div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-3">SAVE</button>
         </form>
-        <form action="https://fstlncls.bbxlk.cc/auth/me" class="as-get-username-form" method="get" novalidate data-need-authorization="true" autocomplete="off">
+        <form action="{{ settings.api_host }}/auth/me" class="as-get-username-form" method="get" novalidate data-need-authorization="true" autocomplete="off">
         </form>
       </div>
     </div>

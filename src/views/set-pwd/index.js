@@ -3,7 +3,7 @@ const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 const Params = require('scripts/renderParams.js')
 
-const Register = class {
+const Setpsw = class {
   constructor () {
     
     this.$setPwd = document.querySelector('.as-set-pwd')
@@ -69,4 +69,4 @@ const Register = class {
   }
 }
 
-new Register()
+new Setpsw()

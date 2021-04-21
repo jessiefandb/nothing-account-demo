@@ -14,7 +14,7 @@ scripts: '/forgot-pwd/index.js'
         <div class="text-center mt-3">
           <p class="mb-0">Enter your email to receive instructions on how to reset your password.</p>
         </div>
-        <form action="https://fstlncls.bbxlk.cc/auth/pwd/forget" method="post" class="as-forgot-pwd-form mt-3" novalidate autocomplete="off">
+        <form action="{{ settings.api_host }}/auth/pwd/forget" method="post" class="as-forgot-pwd-form mt-3" novalidate autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="text" name="email" class="as-user-email form-control input-pristine" id="email" placeholder="Email address" required
             data-pristine-required-message="Please enter your email address.">

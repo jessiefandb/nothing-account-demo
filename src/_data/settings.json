@@ -1,5 +1,6 @@
 {
   "lang": "en-US",
+  "api_host": "https://gmuser.bbxlk.cc/api",
   "theme": {
     "color": "#ffffff",
     "googlefont": "https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&amp;display=swap"
