@@ -10,7 +10,7 @@ scripts: '/update-personal-information/index.js'
   <section class="as-update-info container py-9">
     <div class="container-form">
       <div class="as-set-username" data-next-page="set-avatar/">
-        <h2 class="fs-3 text-center mb-0">{{ 'customer.change_information.birthday' | t }}</h2> 
+        <h2 class="fs-3 text-center mb-0">Personal information</h2> 
         <form action="{{ settings.api_host }}/auth/update" class="as-submit-personal-info-form mt-3" method="post" novalidate data-need-authorization="true" autocomplete="off">
           <div class="form-floating form-pristine mb-3">
             <input type="text" name="first_name" data-name="first_name" class="as-first-name form-control input-pristine" id="first-name" placeholder="First name" maxlength="32">
