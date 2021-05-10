@@ -3,6 +3,7 @@ const Hogan = require('hogan.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 const Links = require('scripts/renderLinks.js')
+const Visible = require('scripts/visibleControl.js')
 
 const Login = class {
   constructor () {
@@ -39,6 +40,7 @@ const Login = class {
       this.$loginTempWrap.innerHTML = html && html.render()
     }
     new Links()
+    new Visible()
     this.submitLogin()
   }
   submitLogin() {

@@ -9,26 +9,28 @@ scripts: '/set-username/index.js'
 <main>
   <section class="container py-9">
     <div class="container-form">
-      <div class="as-set-username" data-next-page="set-avatar/">
-        <h2 class="fs-3 text-center mb-0">Set your Username</h2>
+      <div class="as-set-username">
+        <h2 class="fs-3 text-center mb-0">Enter Username</h2>
         <div class="text-center mt-3">
           <p class="mb-0">Your username can only be a combination of letters, numbers , _ and - </p>
         </div>
         
-        <form action="https://fstlncls.bbxlk.cc/auth/update" class="as-set-username-form mt-3" method="post" novalidate data-need-authorization="true" autocomplete="off">
+        <form action="{{ settings.api_host }}/auth/update" class="as-set-username-form mt-3" method="post" novalidate data-need-authorization="true" autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="text" name="username" class="as-form-required form-control input-pristine as-username-param" id="username" placeholder="Name" minlength="3" maxlength="30" required
-              data-pristine-pattern= "/^[a-z0-9_-]+$/i"
-              data-pristine-pattern-message="Please match the requested format, can only a combination of letters, numbers, _ and -"
-              data-pristine-required-message="Please enter your username.">
+            data-pristine-pattern= "/^[a-z0-9_-]+$/i"
+            data-pristine-pattern-message="{{ locales.en.customer.error.format_error }}"
+            data-pristine-minlength-message="{{ locales.en.customer.error.format_error }}"
+            data-pristine-maxlength-message="{{ locales.en.customer.error.format_error }}"
+            data-pristine-required-message="{{ locales.en.customer.error.empty_error | replace: "label", locales.en.customer.username.name | downcase | capitalize }}">
             <label for="username">Name</label>
           </div>
           <div class="as-form-error text-danger d-none small mt-2 text-center"></div>
-          <div class="as-invalid-error d-none">Something went wrong, please try again.</div>
-          <div class="as-already-error d-none">The username has already been taken.</div>
-          <button type="submit" class="as-submit btn btn-primary w-100 mt-5 py-2">Save</button>
+          <div class="as-invalid-error d-none">{{ locales.en.customer.error.other_error }}</div>
+          <div class="as-already-error d-none">{{ locales.en.customer.error.username_taken_error }}</div>
+          <button type="submit" class="as-submit btn btn-primary w-100 mt-5 py-2">Confirm</button>
         </form>
-        <form action="https://fstlncls.bbxlk.cc/auth/me" class="as-get-username-form" method="get" novalidate data-need-authorization="true" autocomplete="off">
+        <form action="{{ settings.api_host }}/auth/me" class="as-get-username-form" method="get" novalidate data-need-authorization="true" autocomplete="off">
         </form>
       </div>
     </div>

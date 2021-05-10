@@ -212,7 +212,11 @@ function getUrl(path, param) {
     } 
   }
   let origin = new URL(window.self.location.origin)
-  let url = origin + path + '?' + search
+  if (path.includes('https://')) {
+    var url = path + '?' + search
+  } else {
+    var url = origin + path + '?' + search
+  }
   return url
 }
 

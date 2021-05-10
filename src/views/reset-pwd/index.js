@@ -2,6 +2,7 @@ require('@layouts/default/theme.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 const Params = require('scripts/renderParams.js')
+const Visible = require('scripts/visibleControl.js')
 
 const ForgotPsw = class {
   constructor () {
@@ -15,6 +16,7 @@ const ForgotPsw = class {
     this.init()
   } 
   init () {
+    new Visible()
     this.submitResetPwd()
   }
   submitResetPwd() {
