@@ -77,7 +77,7 @@
       "name":"Name",
       "save":"Save",
       "subtext":"Your username can only be a combination of letters, numbers , _ and -",
-      "username":"Set your Username"
+      "username":"Enter Username"
     },
     "verify":{
       "activate_information":"Please activate your account within 24 hours",
