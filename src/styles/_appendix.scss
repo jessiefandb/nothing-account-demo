@@ -230,6 +230,10 @@ main {
   color: $body-color;
 }
 
+.form-control.is-invalid,.was-validated .form-control:invalid {
+  background-image: none;
+}
+
 // 页头
 .social-nav {
   .nav-link {
@@ -238,4 +242,27 @@ main {
 }
 .word-break {
   word-break: break-word;
+}
+.visible-control {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  cursor: pointer;
+  .icon-eye {
+    display: block;
+  }
+  .icon-eye-off {
+    display: none;
+  }
+  &.content-invisible {
+    .icon-eye {
+      display: none;
+    }
+    .icon-eye-off {
+      display: block;
+    }
+  }
 }

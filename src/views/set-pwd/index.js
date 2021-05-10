@@ -2,6 +2,7 @@ require('@layouts/default/theme.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 const Params = require('scripts/renderParams.js')
+const Visible = require('scripts/visibleControl.js')
 
 const Register = class {
   constructor () {
@@ -26,6 +27,7 @@ const Register = class {
     this.init()
   } 
   init () {
+    new Visible()
     new Params(this.$parent)
     this.submitSetPwd()
   }
