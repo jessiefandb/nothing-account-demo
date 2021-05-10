@@ -10,9 +10,9 @@ scripts: '/set-username/index.js'
   <section class="container py-9">
     <div class="container-form">
       <div class="as-set-username">
-        <h2 class="fs-3 text-center mb-0">{{ t.customer.username.username }}</h2>
+        <h2 class="fs-3 text-center mb-0">{{ locales.en.customer.username.username }}</h2>
         <div class="text-center mt-3">
-          <p class="mb-0">{{ t.customer.username.subtext }}</p>
+          <p class="mb-0">{{ locales.en.customer.username.subtext }}</p>
         </div>
         
         <form action="{{ settings.api_host }}/auth/update" class="as-set-username-form mt-3" method="post" novalidate data-need-authorization="true" autocomplete="off">
@@ -23,7 +23,7 @@ scripts: '/set-username/index.js'
             data-pristine-minlength-message="{{ locales.en.customer.error.format_error }}"
             data-pristine-maxlength-message="{{ locales.en.customer.error.format_error }}"
             data-pristine-required-message="{{ locales.en.customer.error.empty_error | replace: "label", locales.en.customer.username.name | downcase | capitalize }}">
-            <label for="username">{{ t.customer.username.name }}</label>
+            <label for="username">{{ locales.en.customer.username.name }}</label>
           </div>
           <div class="as-form-error text-danger d-none small mt-2 text-center"></div>
           <div class="as-invalid-error d-none">{{ locales.en.customer.error.other_error }}</div>
