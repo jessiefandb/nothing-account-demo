@@ -9,6 +9,8 @@ const Social = class {
 
     this.$returnToParam = helpers.getParams('return_to')
     this.$storeParam = helpers.getParams('store')
+
+    this.$isFirstParam = helpers.getParams('is_first')
     this.init()
   }
   
@@ -77,10 +79,18 @@ const Social = class {
   }
   updatePage() {
     var that = this
-    if (that.$source && that.$source === 'store') {
-      helpers.redirectTo(that.$source, helpers.getMultipass())
+    if (this.$isFirstParam && this.$isFirstParam == 1) {
+      // 第一次进行第三方认证的话，去到邀请码页面
+      let params = {
+        'change': true
+      }
+      helpers.goToPage('invitation-code/', params)
     } else {
-      helpers.redirectTo(that.$source, helpers.getToken())
+      if (that.$source && that.$source === 'store') {
+        helpers.redirectTo(that.$source, helpers.getMultipass())
+      } else {
+        helpers.redirectTo(that.$source, helpers.getToken())
+      }
     }
   }
 
