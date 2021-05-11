@@ -46,7 +46,11 @@ const Register = class {
       },
       fail: function(response) {
         if (!form) return
-        this.showFormError(that.$setPwdForm.querySelector('.as-invalid-error'))
+        if (response.status_code === 422 || response.status_code === 403) {
+          this.showFormError(that.$setPwdForm.querySelector('.as-other-error'))
+        } else {
+          this.showFormError(that.$setPwdForm.querySelector('.as-format-error'))
+        }
       }
     })
   }

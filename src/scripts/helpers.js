@@ -148,9 +148,9 @@ function spliceParams ($source, $token) {
   let return_to = getParams('return_to')
   let callback = getParams('callback')
   if (redirect_to && change) {
-    if ($source && callback) {
+    if ($source && callback && isAllowed(callback)) {
       var redirectUrl = redirect_to + '?source=' + $source + "&callback=" + callback + "&change=" + change
-      if (return_to) {
+      if (return_to && isAllowed(return_to)) {
         var redirectUrl = redirect_to + '?source=' + $source + "&callback=" + callback + "&change=" + change + "&return_to" + return_to
       }
     }
@@ -158,14 +158,14 @@ function spliceParams ($source, $token) {
       var redirectUrl = redirect_to
     }
   } else {
-    if ($source && callback) {
+    if ($source && callback && isAllowed(callback)) {
       if ($token) {
         if ($source !== 'store') {
-          if (return_to) {
+          if (return_to && isAllowed(return_to)) {
             var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
           } else {
             var redirectUrl = callback + "?token=" + $token
-          }    
+          }
         } else { 
           var redirectUrl = callback + "/multipass/" + $token
         }
@@ -187,6 +187,16 @@ function spliceParams ($source, $token) {
 // 查询参数
 function getParams (param) {
   return searchParams().get(param)
+}
+
+// 判断是否是白名单域名
+function isAllowed (url) {
+  let link = new URL(url)
+  if (link.host.includes('nothing') || link.host.includes('fstlnforum')) {
+    return true
+  } else {
+    return false
+  }
 }
 
 // 获取当前链接的searchParams
