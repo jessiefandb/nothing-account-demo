@@ -25,14 +25,39 @@ scripts: '/register/index.js'
               I agree to User Agreement. Please see Our Privacy policy here.
             </label>
           </div>
-          <div class="d-grid gap-2 mt-3">
-            <a class="btn btn-outline-dark py-2 as-update-link" data-link="{{ settings.api_host }}/auth/redirect/google" href="{{ settings.api_host }}/api/auth/redirect/google">Login with Google</a>
-            <a class="btn btn-outline-dark py-2 as-update-link" data-link="{{ settings.api_host }}/api/auth/redirect/facebook" href="{{ settings.api_host }}/api/auth/redirect/facebook">Login with Facebook</a>
-          </div>
           <div class="as-form-error text-danger d-none small mt-2"></div>
           <div class="as-exist-error d-none">{{ locales.en.customer.error.email_taken_error }}</div>
           <div class="as-frequent-error d-none">{{ locales.en.customer.error.too_many_requests }}</div>
           <div class="as-invalid-error d-none">{{ locales.en.customer.error.other_error }}</div>
+          <div class="d-grid gap-2 mt-3">
+            <a class="btn btn-outline-dark py-2 as-update-link d-flex px-3 px-sm-5 px-md-9 justify-content-between" data-link="{{ settings.api_host }}/auth/redirect/google" href="{{ settings.api_host }}/api/auth/redirect/google">
+              <span class="ps-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+                  <g id="google_SSO" transform="translate(14600.279 -9515.721)">
+                    <circle id="Ellipse_906" data-name="Ellipse 906" cx="10" cy="10" r="10" transform="translate(-14600.279 9515.721)" fill="#161317"/>
+                    <g id="search" transform="translate(-14596.679 9519.321)">
+                      <path id="Path_288" data-name="Path 288" d="M2.837,142.546l-.446,1.663-1.628.034a6.411,6.411,0,0,1-.047-5.976h0l1.45.266.635,1.441a3.819,3.819,0,0,0,.036,2.571Z" transform="translate(0 -134.812)" fill="#efefef"/>
+                      <path id="Path_289" data-name="Path 289" d="M267.775,208.176a6.4,6.4,0,0,1-2.281,6.186h0l-1.826-.093-.258-1.613a3.814,3.814,0,0,0,1.641-1.948h-3.422v-2.532h6.147Z" transform="translate(-255.088 -202.972)" fill="#efefef"/>
+                      <path id="Path_290" data-name="Path 290" d="M40.152,313.064h0a6.4,6.4,0,0,1-9.643-1.958l2.074-1.7a3.806,3.806,0,0,0,5.485,1.949Z" transform="translate(-29.746 -301.674)" fill="#efefef"/>
+                      <path id="Path_291" data-name="Path 291" d="M38.393,1.473l-2.073,1.7a3.806,3.806,0,0,0-5.611,1.993L28.624,3.456h0a6.4,6.4,0,0,1,9.769-1.983Z" transform="translate(-27.908)" fill="#efefef"/>
+                    </g>
+                  </g>
+                </svg>   
+              </span>
+              <span class="pe-3">Login with Google</span>
+            </a>
+            <a class="btn btn-outline-dark py-2 as-update-link d-flex px-3 px-sm-5 px-md-9 justify-content-between" data-link="{{ settings.api_host }}/api/auth/redirect/facebook" href="{{ settings.api_host }}/api/auth/redirect/facebook">
+              <span class="ps-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+                <g id="facebook_SSO" transform="translate(0.423 0.423)">
+                  <circle id="Ellipse_905" data-name="Ellipse 905" cx="10" cy="10" r="10" transform="translate(-0.423 -0.423)" fill="#161317"/>
+                  <path id="Path_287" data-name="Path 287" d="M42.913,27.517H41.337v5.776H38.948V27.517H37.812v-2.03h1.136V24.173a2.24,2.24,0,0,1,2.41-2.41l1.769.007v1.97H41.844a.486.486,0,0,0-.507.553v1.195h1.785Z" transform="translate(-30.98 -18.204)" fill="#efefef"/>
+                </g>
+                </svg>
+              </span>
+              <span class="pe-3">Login with Facebook</span> 
+            </a>
+          </div>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-5 py-2">Sign Up</button>
         </form>
 

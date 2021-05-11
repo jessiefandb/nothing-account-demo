@@ -85,7 +85,12 @@ const Verify = class {
       },
       fail: function(response) {
         // 展示报错信息
-        that.$form.showFormError(that.$emailForm.querySelector('.as-frequent-error'))
+        // 展示报错信息
+        if (response.status_code === 429) {
+          that.$form.showFormError(that.$emailForm.querySelector('.as-frequent-error'))
+        } else {
+          that.$form.showFormError(that.$emailForm.querySelector('.as-invalid-error'))
+        }
       }
     })
     // 提交表单
