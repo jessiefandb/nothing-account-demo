@@ -174,9 +174,9 @@ function spliceParams ($source, $token) {
       }
     } else {
       if ($token) {
-        var redirectUrl = "https://fstlnforum.bbxlk.cc/sso/login" + "?token=" + $token
+        var redirectUrl = "https://nothing.community"
       } else {
-        var redirectUrl = "https://fstlnforum.bbxlk.cc"
+        var redirectUrl = "https://nothing.community"
       }
     }
   }
