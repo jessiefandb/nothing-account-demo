@@ -9,9 +9,9 @@ scripts: '/verify/index.js'
   <section class="container py-9">
     <div class="container-form">
       <div class="as-verify-section" data-next-page="set-password/" data-prev-page="register/">
-        <h2 class="fs-3 text-center mb-0">Confirm your email</h2>
+        <h2 class="fs-3 text-center mb-0">Confirm Your Email</h2>
         <div class="text-center mt-3">
-          <p class="mb-0">We have sent a verification code to your Email: <span class="as-render-email text-decoration-underline word-break"></span>  <a href="#" class="as-change btn-link d-block">Change</a></p>
+          <p>We have sent a verification code to your email: <span class="as-render-email text-decoration-underline word-break"></span>  <a href="#" class="as-change btn-link d-block">Change</a></p>
           <p class="mb-0">Please activate your account within 24 hours</p>
         </div>
         <form action="{{ settings.api_host }}/auth/verification/email/verify" method="post" class="as-verification-form mt-3" novalidate autocomplete="off">
@@ -22,7 +22,7 @@ scripts: '/verify/index.js'
             <!-- <div class="as-field-error as-error-tips text-danger d-none small">Please provide a valid verification code</div> -->
           </div>
           <input type="hidden" class="as-email-param" name="email">
-          <div class="text-end mt-3">
+          <div class="text-start mt-3">
             <a href="#" class="as-send-again btn-link" >Send again</a>
             <p class="as-countdown-wrap d-none mb-0" >Send again <span class="as-countdown-number" data-interval="60">60</span>s later</p>
           </div>
