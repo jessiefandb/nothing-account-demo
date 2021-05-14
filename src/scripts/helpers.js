@@ -170,7 +170,7 @@ function spliceParams ($source, $token) {
           var redirectUrl = callback + "/multipass/" + $token
         }
       } else {
-        var redirectUrl = callback
+        var redirectUrl = getUrl('login/')
       }
     } else {
       if ($token) {
