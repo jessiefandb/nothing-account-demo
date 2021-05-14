@@ -107,7 +107,7 @@ function param (a) {
 
 // 存储JWT
 function setToken ($token) {
-  Cookie.set('login_token', $token, { expires: 29 })
+  Cookie.set('login_token', $token, { expires: 1 })
 }
 
 // 获取JWT
@@ -122,7 +122,7 @@ function removeToken () {
 
 // 存储Multipass
 function setMultipass ($token) {
-  Cookie.set('mtp', $token)
+  Cookie.set('mtp', $token, { expires: 1 })
 }
 
 // 获取Multipass
@@ -192,7 +192,7 @@ function getParams (param) {
 // 判断是否是白名单域名
 function isAllowed (url) {
   let link = new URL(url)
-  if (link.host.includes('nothing') || link.host.includes('fstlnforum')) {
+  if (link.host.endsWith('nothing.tech') || link.host.endsWith('nothing.community')) {
     return true
   } else {
     return false
