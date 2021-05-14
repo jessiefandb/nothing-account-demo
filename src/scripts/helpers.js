@@ -14,7 +14,12 @@ function ajax (options) {
 
   if (options.needAuthorization) {
     var token = getToken()
-    token && xhr.setRequestHeader('Authorization', 'Bearer ' + token)
+    if (token) {
+      xhr.setRequestHeader('Authorization', 'Bearer ' + token)
+    } else {
+      goToPage('login/')
+      return
+    }
   }
 
   xhr.withCredentials = true
