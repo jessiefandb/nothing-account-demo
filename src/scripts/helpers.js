@@ -14,7 +14,12 @@ function ajax (options) {
 
   if (options.needAuthorization) {
     var token = getToken()
-    token && xhr.setRequestHeader('Authorization', 'Bearer ' + token)
+    if (token) {
+      xhr.setRequestHeader('Authorization', 'Bearer ' + token)
+    } else {
+      goToPage('login/')
+      return
+    }
   }
 
   xhr.withCredentials = true
@@ -143,6 +148,7 @@ function redirectTo ($source, $token) {
 
 // 拼接url
 function spliceParams ($source, $token) {
+  let currentUrl = new URL(window.self.location.href)
   let redirect_to = getParams('redirect_to')
   let change = getParams('change')
   let return_to = getParams('return_to')
@@ -169,6 +175,8 @@ function spliceParams ($source, $token) {
         } else { 
           var redirectUrl = callback + "/multipass/" + $token
         }
+      } else if (currentUrl.pathname.endsWith('/logout/')){
+        var redirectUrl = callback
       } else {
         var redirectUrl = getUrl('login/')
       }
