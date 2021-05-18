@@ -50,7 +50,11 @@ const Verify = class {
       },
       fail: function (response) {
         if (!that.$form) return
-        this.showFormError(that.$verifyForm.querySelector('.as-invalid-error'))
+        if (response.status_code === 429) {
+          this.showFormError(that.$verifyForm.querySelector('.as-frequent-error'))
+        } else {
+          this.showFormError(that.$verifyForm.querySelector('.as-invalid-error'))
+        }  
       }
     })
   }

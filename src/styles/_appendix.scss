@@ -266,11 +266,18 @@ main {
     }
   }
 }
-
+// brand
 .logo-wrap{
   width: px2rem(134px);
   height: px2rem(42px);
   @include media-breakpoint-down(md) {
       width: px2rem(120px);
   }
+}
+
+.site-footer {
+  min-height: 4.5rem;
+}
+main {
+  min-height: calc(100vh - 130px);
 }

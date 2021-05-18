@@ -14,7 +14,12 @@ function ajax (options) {
 
   if (options.needAuthorization) {
     var token = getToken()
-    token && xhr.setRequestHeader('Authorization', 'Bearer ' + token)
+    if (token) {
+      xhr.setRequestHeader('Authorization', 'Bearer ' + token)
+    } else {
+      goToPage('login/')
+      return
+    }
   }
 
   xhr.withCredentials = true
@@ -107,7 +112,7 @@ function param (a) {
 
 // 存储JWT
 function setToken ($token) {
-  Cookie.set('login_token', $token, { expires: 29 })
+  Cookie.set('login_token', $token, { expires: 1 })
 }
 
 // 获取JWT
@@ -122,7 +127,7 @@ function removeToken () {
 
 // 存储Multipass
 function setMultipass ($token) {
-  Cookie.set('mtp', $token)
+  Cookie.set('mtp', $token, { expires: 1 })
 }
 
 // 获取Multipass
@@ -143,6 +148,7 @@ function redirectTo ($source, $token) {
 
 // 拼接url
 function spliceParams ($source, $token) {
+  let currentUrl = new URL(window.self.location.href)
   let redirect_to = getParams('redirect_to')
   let change = getParams('change')
   let return_to = getParams('return_to')
@@ -169,14 +175,16 @@ function spliceParams ($source, $token) {
         } else { 
           var redirectUrl = callback + "/multipass/" + $token
         }
-      } else {
+      } else if (currentUrl.pathname.endsWith('/logout/')){
         var redirectUrl = callback
+      } else {
+        var redirectUrl = getUrl('login/')
       }
     } else {
       if ($token) {
-        var redirectUrl = "https://fstlnforum.bbxlk.cc/sso/login" + "?token=" + $token
+        var redirectUrl = "https://nothing.community"
       } else {
-        var redirectUrl = "https://fstlnforum.bbxlk.cc"
+        var redirectUrl = "https://nothing.community"
       }
     }
   }
@@ -192,7 +200,7 @@ function getParams (param) {
 // 判断是否是白名单域名
 function isAllowed (url) {
   let link = new URL(url)
-  if (link.host.includes('nothing') || link.host.includes('fstlnforum')) {
+  if (link.host.endsWith('nothing.tech') || link.host.endsWith('nothing.community')) {
     return true
   } else {
     return false

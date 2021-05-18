@@ -12,7 +12,7 @@ scripts: '/invitation-code/index.js'
       <div class="as-invitation-code" data-next-page="set-username/">
         <h2 class="fs-3 text-center mb-0">Invite Code</h2>
         <div class="text-center mt-3">
-          <p class="mb-0">If you have received an access code via email enter it here below for full access of the community</p>
+          <p class="mb-0">If you have received an invite code, enter it below for full access to the community.</p>
         </div>
         <form action="{{ settings.api_host }}/auth/invite/redeem" class="as-invitation-code-form mt-3" method="post" novalidate data-need-authorization="true" autocomplete="off">
           <div class="form-floating form-pristine">
@@ -22,11 +22,11 @@ scripts: '/invitation-code/index.js'
             <!-- <div class="as-field-error text-danger small d-none">Please provide a valid invitation code</div> -->
           </div>
           <div class="as-form-error text-danger d-none small text-center mt-2"></div>
-          <div class="as-invalid-error d-none">Invitation code error, please input again</div>
+          <div class="as-invalid-error d-none">Invalid invite code. Please input again.</div>
           <div class="mt-5 text-center">
             <button type="submit" class="as-submit btn btn-primary w-100 me-4 py-2" type="button">Confirm</button>
             <div class="mt-3">
-              <a class="as-skip-button link-primary" href="#" >Don’t have a code</a>
+              <a class="as-skip-button link-primary" href="#" >I don’t have a code</a>
             </div>
           </div>
         </form>
