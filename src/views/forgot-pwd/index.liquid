@@ -17,7 +17,7 @@ scripts: '/forgot-pwd/index.js'
         <form action="{{ settings.api_host }}/auth/pwd/forget" method="post" class="as-forgot-pwd-form mt-3" novalidate autocomplete="off">
           <div class="form-floating form-pristine">
             <input type="text" name="email" class="as-user-email form-control input-pristine" id="email" placeholder="{{ locales.en.customer.reset_password.email }}" required
-            data-pristine-required-message="{{ locales.en.customer.error.empty_error | replace: "label", locales.en.customer.reset_password.email | downcase | capitalize }}.">
+            data-pristine-required-message="{{ locales.en.customer.error.empty_error | replace: "label", locales.en.customer.reset_password.email | downcase | capitalize }}">
             <label for="email">{{ locales.en.customer.reset_password.email }}</label>
             <!-- <div class="as-field-error as-error-tips text-danger d-none small mt-2">Please enter a valid email address</div> -->
           </div>
