@@ -182,9 +182,9 @@ function spliceParams ($source, $token) {
       }
     } else {
       if ($token) {
-        var redirectUrl = "https://nothing.community"
+        var redirectUrl = "https://fstlnforum.bbxlk.cc/"
       } else {
-        var redirectUrl = "https://nothing.community"
+        var redirectUrl = "https://fstlnforum.bbxlk.cc/"
       }
     }
   }
@@ -200,7 +200,7 @@ function getParams (param) {
 // 判断是否是白名单域名
 function isAllowed (url) {
   let link = new URL(url)
-  if (link.host.endsWith('nothing.tech') || link.host.endsWith('nothing.community')) {
+  if (link.host.endsWith('bbxlk.cc')) {
     return true
   } else {
     return false
