@@ -50,7 +50,7 @@ const Username = class {
       if (that.$usernameParam.value === that.$name) {
         that.$update = false
       } else {
-        that.$update = true
+        that.$update = true 
       } 
     })
   }
