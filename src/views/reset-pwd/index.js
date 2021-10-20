@@ -36,7 +36,11 @@ const ForgotPsw = class {
       },
       fail: function () {
         if (!form) return
-        this.showFormError(that.$resetForm.querySelector('.as-invalid-error'))
+        if (response.status_code === 429) {
+          this.showFormError(that.$resetForm.querySelector('.as-frequent-error'))
+        } else {
+          this.showFormError(that.$resetForm.querySelector('.as-invalid-error'))
+        }
       }
     })
   }
