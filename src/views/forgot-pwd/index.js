@@ -37,6 +37,8 @@ const ForgotPwd = class {
         if (!form) return
         if (response.status_code === 404) {
           this.showFormError(that.$forgotPwdform.querySelector('.as-not-exist-error'))   
+        } else if (response.status_code === 429) {
+          this.showFormError(that.$forgotPwdform.querySelector('.as-frequent-error'))
         } else {
           this.showFormError(that.$forgotPwdform.querySelector('.as-invalid-error'))  
         }     
