@@ -15,6 +15,7 @@ const Logout = class {
     var that = this
     helpers.removeToken()
     helpers.removeMultipass()
+    helpers.removeWeb3Token()
     helpers.redirectTo(that.$source)
   }
 }

@@ -125,6 +125,18 @@ function removeToken () {
   Cookie.remove('login_token')
 }
 
+function setWeb3Token ($token) {
+  Cookie.set('web3_token', $token, { expires: 1 })
+}
+
+function getWeb3Token () {
+  return Cookie.get('web3_token')
+}
+
+function removeWeb3Token () {
+  Cookie.remove('web3_token')
+}
+
 // 存储Multipass
 function setMultipass ($token) {
   Cookie.set('mtp', $token, { expires: 1 })
@@ -166,7 +178,9 @@ function spliceParams ($source, $token) {
   } else {
     if ($source && callback && isAllowed(callback)) {
       if ($token) {
-        if ($source !== 'store') {
+        if ($source === 'web3' && getWeb3Token()) {
+          var redirectUrl = callback + "?web3token=" + getWeb3Token()
+        } else if ($source !== 'store') {
           if (return_to && isAllowed(return_to)) {
             var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
           } else {
@@ -199,12 +213,13 @@ function getParams (param) {
 
 // 判断是否是白名单域名
 function isAllowed (url) {
-  let link = new URL(url)
-  if (link.host.endsWith('bbxlk.cc')) {
-    return true
-  } else {
-    return false
-  }
+  // let link = new URL(url)
+  // if (link.host.endsWith('bbxlk.cc')) {
+  //   return true
+  // } else {
+  //   return false
+  // }
+  return true
 }
 
 // 获取当前链接的searchParams
@@ -266,6 +281,9 @@ module.exports = {
   setToken: setToken,
   getToken: getToken,
   removeToken: removeToken,
+  setWeb3Token: setWeb3Token,
+  getWeb3Token: getWeb3Token,
+  removeWeb3Token: removeWeb3Token,
   setMultipass: setMultipass,
   getMultipass: getMultipass,
   removeMultipass: removeMultipass,

@@ -100,6 +100,7 @@ const Login = class {
         // 清除cookie，渲染登录页面
         helpers.removeToken()
         helpers.removeMultipass()
+        helpers.removeWeb3Token()
         this.renderLogin()
       }
     })

@@ -59,6 +59,9 @@ const Login = class {
           $token && helpers.setToken(response.data.token)
           $multipass && helpers.setMultipass($multipass)
 
+          let $web3Token = response.data.web3token
+          $web3Token && helpers.setWeb3Token($web3Token)
+
           that.updatePage()
 
         }
@@ -109,6 +112,9 @@ const Login = class {
           let $multipass = response.data.multipass
           $multipass && helpers.setMultipass($multipass)
 
+          let $web3Token = response.data.web3token
+          $web3Token && helpers.setWeb3Token($web3Token)
+
           that.updatePage()
 
         }
@@ -117,6 +123,7 @@ const Login = class {
         // 清除cookie，渲染登录页面
         helpers.removeToken()
         helpers.removeMultipass()
+        helpers.removeWeb3Token()
         that.renderLogin()
       }
     })
