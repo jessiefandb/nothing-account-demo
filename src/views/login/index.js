@@ -82,8 +82,12 @@ const Login = class {
     let returnTo = $form.querySelector('.as-return-to-param')
     let store = $form.querySelector('.as-store-param')
     let multipass = $form.querySelector('.as-need-multipass-param')
-
+    let web3token = $form.querySelector('.as-need-web3token-param')
+    
     if (this.$source !== 'store') {
+      if (this.$source == 'web3' && web3token) {
+        web3token.value = 1
+      }
       // 来源不是商城则multipass参数为0
       if(source) source.value = this.$source
       if ($needMultipass && multipass) {
@@ -104,7 +108,11 @@ const Login = class {
     var that = this
     this.$verifyForm = document.querySelector('.as-verify-form')
     this.updateParams(this.$verifyForm, true)
+
     var form = this.$verifyForm && new Form(this.$verifyForm, {
+      params: {
+        "need_web3token": 1
+      },
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {

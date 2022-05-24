@@ -53,14 +53,14 @@ function ajax (options) {
     }
   }, false)
 
-  // if (options.method.toUpperCase() === 'GET') {
-  //   // 如果是 get 请求,无视参数直接发送
-  //   xhr.send()
-  // } else {
-  //   // 如果是 post 请求, 转化下
-  //   xhr.send(decodeURI(options.param))
-  // }
-  xhr.send(decodeURI(options.param))
+  if (options.method.toUpperCase() === 'GET') {
+    // 如果是 get 请求,无视参数直接发送
+    xhr.send()
+  } else {
+    // 如果是 post 请求, 转化下
+    xhr.send(decodeURI(options.param))
+  }
+  // xhr.send(decodeURI(options.param))
 
   // bus.emit(bus.EVENT.SHOW_PROGRESS)
 }

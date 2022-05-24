@@ -38,9 +38,15 @@ Form.prototype = {
           var param = serialize(that.$form)
         }
 
+        if (that.$form.method.toUpperCase() === 'GET') {
+          var action = that.handleAction(that.$form, that.$form.action)
+        } else {
+          var action = that.$form.action
+        }
+        console.log(action)
         var ajaxOptions = {
           method: that.$form.method.toUpperCase(),
-          url: that.$form.action,
+          url: action,
           param: param,
           done:
             function (response) {
@@ -75,6 +81,23 @@ Form.prototype = {
       this.$form.addEventListener('input', function () {
         that.clearErrorMessage()
       })
+    },
+
+  handleAction: 
+    function(form, action) {
+      let q = []
+      for (i = form.elements.length - 1; i >= 0; i = i - 1) {
+        if (form.elements[i].name === '') {
+          continue
+        }
+        switch (form.elements[i].nodeName) {
+          case 'INPUT':
+            if (form.elements[i].value) {
+              q.push(form.elements[i].name + '=' + encodeURIComponent(form.elements[i].value))
+            }
+        }
+      }
+      return `${action}?${q.join('&')}`
     },
   validate:
     function (form) {

@@ -63,6 +63,7 @@ const Social = class {
         if (response.status_code == 200) {
           let $multipass = response.data.multipass
           $multipass && helpers.setMultipass($multipass)
+          
           that.updatePage()
         }
       },
