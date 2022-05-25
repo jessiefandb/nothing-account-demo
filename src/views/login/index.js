@@ -58,7 +58,8 @@ const Login = class {
           let $multipass = response.data.multipass
           $token && helpers.setToken(response.data.token)
           $multipass && helpers.setMultipass($multipass)
-
+          let $web3Token = response.data.web3token
+          $web3Token && helpers.setWeb3Token($web3Token)
           that.updatePage()
 
         }
@@ -79,8 +80,11 @@ const Login = class {
     let returnTo = $form.querySelector('.as-return-to-param')
     let store = $form.querySelector('.as-store-param')
     let multipass = $form.querySelector('.as-need-multipass-param')
-
+    let web3token = $form.querySelector('.as-need-web3token-param')
     if (this.$source !== 'store') {
+      if (this.$source == 'web3' && web3token) {
+        web3token.value = 1
+      }
       // 来源不是商城则multipass参数为0
       if(source) source.value = this.$source
       if ($needMultipass && multipass) {
@@ -108,7 +112,8 @@ const Login = class {
 
           let $multipass = response.data.multipass
           $multipass && helpers.setMultipass($multipass)
-
+          let $web3Token = response.data.web3token
+          $web3Token && helpers.setWeb3Token($web3Token)
           that.updatePage()
 
         }
@@ -117,6 +122,7 @@ const Login = class {
         // 清除cookie，渲染登录页面
         helpers.removeToken()
         helpers.removeMultipass()
+        helpers.removeWeb3Token()
         that.renderLogin()
       }
     })

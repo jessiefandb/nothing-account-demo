@@ -53,14 +53,14 @@ function ajax (options) {
     }
   }, false)
 
-  // if (options.method.toUpperCase() === 'GET') {
-  //   // 如果是 get 请求,无视参数直接发送
-  //   xhr.send()
-  // } else {
-  //   // 如果是 post 请求, 转化下
-  //   xhr.send(decodeURI(options.param))
-  // }
-  xhr.send(decodeURI(options.param))
+  if (options.method.toUpperCase() === 'GET') {
+    // 如果是 get 请求,无视参数直接发送
+    xhr.send()
+  } else {
+    // 如果是 post 请求, 转化下
+    xhr.send(decodeURI(options.param))
+  }
+  // xhr.send(decodeURI(options.param))
 
   // bus.emit(bus.EVENT.SHOW_PROGRESS)
 }
@@ -125,6 +125,16 @@ function removeToken () {
   Cookie.remove('login_token')
 }
 
+function setWeb3Token ($token) {
+  Cookie.set('web3_token', $token, { expires: 1 })
+}
+function getWeb3Token () {
+  return Cookie.get('web3_token')
+}
+function removeWeb3Token () {
+  Cookie.remove('web3_token')
+}
+
 // 存储Multipass
 function setMultipass ($token) {
   Cookie.set('mtp', $token, { expires: 1 })
@@ -166,7 +176,9 @@ function spliceParams ($source, $token) {
   } else {
     if ($source && callback && isAllowed(callback)) {
       if ($token) {
-        if ($source !== 'store') {
+        if ($source === 'web3' && getWeb3Token()) {
+          var redirectUrl = callback + "?web3token=" + getWeb3Token()
+        } else if ($source !== 'store') {
           if (return_to && isAllowed(return_to)) {
             var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
           } else {
@@ -266,6 +278,9 @@ module.exports = {
   setToken: setToken,
   getToken: getToken,
   removeToken: removeToken,
+  setWeb3Token: setWeb3Token,
+  getWeb3Token: getWeb3Token,
+  removeWeb3Token: removeWeb3Token,
   setMultipass: setMultipass,
   getMultipass: getMultipass,
   removeMultipass: removeMultipass,

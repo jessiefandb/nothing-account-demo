@@ -41,6 +41,8 @@ const Register = class {
           // 注册成功，设置cookie
           helpers.setToken(response.data.token)
           that.$multipass = response.data.multipass
+          let $web3Token = response.data.web3token
+          $web3Token && helpers.setWeb3Token($web3Token)
           that.updatePage()
         }
       },
@@ -66,7 +68,7 @@ const Register = class {
       // 没有邀请码页面或者不来自论坛，但有下一页
       helpers.goToPage(that.$path)
     } else if (that.$source && that.$source !== 'store') {
-      // 没有下一页，来自于论坛
+      // 没有下一页，来自于论坛或web3
       helpers.redirectTo(that.$source, helpers.getToken())
     } else {
       // 来自于商城

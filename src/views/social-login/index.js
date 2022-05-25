@@ -6,7 +6,7 @@ const Social = class {
   constructor () { 
     this.$source = helpers.getParams('source')
     this.$token = helpers.getParams('token')
-
+    this.$web3Token = helpers.getParams('web3token')
     this.$returnToParam = helpers.getParams('return_to')
     this.$storeParam = helpers.getParams('store')
 
@@ -21,6 +21,7 @@ const Social = class {
   updateLogin() {
     var that = this
     this.$token && helpers.setToken(this.$token)
+    this.$web3Token && helpers.setWeb3Token(this.$web3Token)
   }
   ifLogin() {
     let token = helpers.getToken()
@@ -68,6 +69,7 @@ const Social = class {
         // 清除cookie
         helpers.removeToken()
         helpers.removeMultipass()
+        helpers.removeWeb3Token()
         // 重定向至登录页面
         this.redirectLogin()
       }
