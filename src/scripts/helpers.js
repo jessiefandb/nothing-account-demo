@@ -155,6 +155,7 @@ function removeMultipass () {
 // 重定向至callback链接
 function redirectTo ($source, $token) {
   let url = spliceParams($source, $token)
+  // console.log(url)
   window.location.href = url
 }
 
@@ -179,7 +180,7 @@ function spliceParams ($source, $token) {
     if ($source && callback && isAllowed(callback)) {
       if ($token) {
         if ($source === 'web3' && getWeb3Token()) {
-          var redirectUrl = callback + "?web3token=" + getWeb3Token()
+          var redirectUrl =  handleWeb3Link(callback)
         } else if ($source !== 'store') {
           if (return_to && isAllowed(return_to)) {
             var redirectUrl = callback + "?token=" + $token + "&return_to=" + return_to
@@ -205,6 +206,23 @@ function spliceParams ($source, $token) {
 
   
   return redirectUrl
+}
+
+function handleWeb3Link (callback) {
+  let url = decodeURIComponent(callback)
+  if (url.includes('?')) {
+    try {
+      let searchParams = new URLSearchParams(new URL(url).search)
+      let origin = new URL(url).origin
+      let hash = new URL(url).hash
+      searchParams.append('web3token', getWeb3Token())
+      return `${origin}?${searchParams}${hash}`
+    } catch {
+      return `${callback}?web3token=${getWeb3Token()}`
+    }
+  } else {
+    return `${callback}?web3token=${getWeb3Token()}`
+  }  
 }
 // 查询参数
 function getParams (param) {

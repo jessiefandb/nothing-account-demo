@@ -43,7 +43,6 @@ Form.prototype = {
         } else {
           var action = that.$form.action
         }
-        console.log(action)
         var ajaxOptions = {
           method: that.$form.method.toUpperCase(),
           url: action,
