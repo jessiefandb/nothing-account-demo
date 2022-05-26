@@ -96,7 +96,7 @@ const Login = class {
         }
       },
       fail: function () {
-        console.log('failed')
+        // console.log('failed')
         // 清除cookie，渲染登录页面
         helpers.removeToken()
         helpers.removeMultipass()
