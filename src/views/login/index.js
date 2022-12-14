@@ -132,7 +132,7 @@ const Login = class {
         }
       },
       fail: function (response) {
-        if (!this.form) return
+        if (this.form) return
         
         if (response.status_code === 401 || response.status_code === 404) {
           this.showFormError(that.$loginForm.querySelector('.as-invalid-error'))
