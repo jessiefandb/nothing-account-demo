@@ -35,7 +35,10 @@
       "password":"Password",
       "privacy_policy":"By logging in, you agree to [Privacy Policy](https://global.xgimi.com/pages/privacy-policy)",
       "privacy_policy_html":"Privacy Policy",
-      "title":"Login"
+      "title":"Login",
+      "verification_code": "Verification code",
+      "confirm_email_button": "Confirm your email",
+      "have_sent_email": "We have sent a verification code to your email."
     },
     "register":{
       "email":"Email address",
