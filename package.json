@@ -55,5 +55,8 @@
     "env": {},
     "componentsDefaultDirectory": "components/{name}",
     "packageManager": "npm"
+  },
+  "volta": {
+    "node": "12.20.1"
   }
 }

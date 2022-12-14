@@ -40,6 +40,19 @@ scripts: '/login/index.js'
           </div>
           <label for="floatingPassword">{{ locales.en.customer.login.password }}</label>
         </div>
+        <div class="as-verify-code-content">
+          <div class="form-floating form-pristine">
+            <input type="verification_code" name="verification_code" class="form-control with-btn input-pristine border-top-0" id="floatingVerificationCode" placeholder="{{ locales.en.customer.login.verification_code }}" required
+            data-pristine-required-message="{{ locales.en.customer.error.empty_error | replace: "label", locales.en.customer.login.verification_code | downcase | capitalize }}">
+            <div class="visible-control content-invisible get-code-btn">
+              <div>
+                <button type="button" disabled data-action="{{ settings.api_host }}/auth/verification/email/send" class="as-get-verify btn btn-link px-0">{{ locales.en.customer.login.confirm_email_button }}</button>
+              </div> 
+            </div>
+            <label for="floatingVerificationCode">{{ locales.en.customer.login.verification_code }}</label>
+          </div>
+          <div class="as-sent-tips mt-2 small d-none">{{ locales.en.customer.login.have_sent_email }}</div>
+        </div>
         <input type="hidden" name="source" class="as-source-param">
         <input type="hidden" name="return_to" class="as-return-to-param">
         <input type="hidden" name="store" class="as-store-param">

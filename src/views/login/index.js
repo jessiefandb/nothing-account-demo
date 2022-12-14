@@ -42,6 +42,73 @@ const Login = class {
     new Links()
     new Visible()
     this.submitLogin()
+    this.initVerification()
+  }
+  initVerification() {
+    const that = this
+    const $verificationContent = document.querySelector('.as-verify-code-content')
+    if (!$verificationContent) return
+    if (this.$source !== 'forum') {
+      $verificationContent.remove()
+      return
+    }
+    
+    const $getCodeBtn = $verificationContent.querySelector('.as-get-verify')
+    const $getCodeTips = $verificationContent.querySelector('.as-sent-tips')
+
+    this.$loginForm.email.addEventListener('input', () => {
+      if (this.$loginForm.email.value && this.$loginForm.password.value) {
+        $getCodeBtn.disabled = false
+      } else {
+        $getCodeBtn.disabled = true
+      }
+    })
+
+    this.$loginForm.password.addEventListener('input', () => {
+      if (this.$loginForm.email.value && this.$loginForm.password.value) {
+        $getCodeBtn.disabled = false
+      } else {
+        $getCodeBtn.disabled = true
+      }
+    })
+
+    $verificationContent.classList.remove('d-none')
+
+    $getCodeBtn && $getCodeBtn.addEventListener('click', () => {
+      if (this.$loginForm.email.value) {
+        fetch($getCodeBtn.dataset.action, {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json'
+          }, 
+          body: JSON.stringify({
+            email: this.$loginForm.email.value,
+            type: 'login'
+          })
+        })
+        .then(response => {
+          if (!response.ok) {
+            this.form.showFormError(that.$loginForm.querySelector('.as-other-error'))
+            throw new Error('Network response was not OK')
+          }
+          return response.json()
+        })
+        .then(response => {
+          $getCodeBtn.classList.add('disabled')
+          $getCodeTips && $getCodeTips.classList.remove('d-none')
+          const changeBtnStatus = setTimeout(() => {
+            clearTimeout(changeBtnStatus)
+            $getCodeBtn.classList.remove('disabled')
+            $getCodeTips && $getCodeTips.classList.add('d-none')
+          }, 60000)
+        })
+        .catch((error) => {
+          this.form.showFormError(that.$loginForm.querySelector('.as-other-error'))
+          throw new Error('Network response was not OK')
+        })
+      }  
+    })
+
   }
   submitLogin() {
     var that = this
@@ -49,7 +116,7 @@ const Login = class {
     // 更新表单参数（是否需要multipass)
     this.updateParams(this.$loginForm, false)
 
-    var form = this.$loginForm && new Form(that.$loginForm, {
+    this.form = this.$loginForm && new Form(that.$loginForm, {
       done: function (response) {
         if (!response.data) return
         if (response.status_code == 200) {
@@ -65,7 +132,7 @@ const Login = class {
         }
       },
       fail: function (response) {
-        if (!form) return
+        if (!this.form) return
         
         if (response.status_code === 401 || response.status_code === 404) {
           this.showFormError(that.$loginForm.querySelector('.as-invalid-error'))
