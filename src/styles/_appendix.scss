@@ -213,10 +213,18 @@ main {
   .form-control {
     border-left: none;
     border-right: none;
+    @include media-breakpoint-down(sm) {
+      &.with-btn {
+        height: calc(5rem + 2px);
+      }
+    }
   }
   > label {
     opacity: 0.7;
     line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 }
 
@@ -265,6 +273,14 @@ main {
       display: block;
     }
   }
+  @include media-breakpoint-down(sm) {
+    &.get-code-btn {
+      height: auto;
+      top: 0;
+      bottom: auto;
+    }
+  }
+ 
 }
 // brand
 .logo-wrap{

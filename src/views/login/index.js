@@ -57,7 +57,15 @@ const Login = class {
     const $getCodeTips = $verificationContent.querySelector('.as-sent-tips')
 
     this.$loginForm.email.addEventListener('input', () => {
-      if (this.$loginForm.email.value) {
+      if (this.$loginForm.email.value && this.$loginForm.password.value) {
+        $getCodeBtn.disabled = false
+      } else {
+        $getCodeBtn.disabled = true
+      }
+    })
+
+    this.$loginForm.password.addEventListener('input', () => {
+      if (this.$loginForm.email.value && this.$loginForm.password.value) {
         $getCodeBtn.disabled = false
       } else {
         $getCodeBtn.disabled = true
@@ -67,8 +75,6 @@ const Login = class {
     $verificationContent.classList.remove('d-none')
 
     $getCodeBtn && $getCodeBtn.addEventListener('click', () => {
-      $getCodeTips && $getCodeTips.classList.add('d-none')
-
       if (this.$loginForm.email.value) {
         fetch($getCodeBtn.dataset.action, {
           method: "POST",
@@ -88,7 +94,13 @@ const Login = class {
           return response.json()
         })
         .then(response => {
+          $getCodeBtn.classList.add('disabled')
           $getCodeTips && $getCodeTips.classList.remove('d-none')
+          const changeBtnStatus = setTimeout(() => {
+            clearTimeout(changeBtnStatus)
+            $getCodeBtn.classList.remove('disabled')
+            $getCodeTips && $getCodeTips.classList.add('d-none')
+          }, 60000)
         })
         .catch((error) => {
           this.form.showFormError(that.$loginForm.querySelector('.as-other-error'))
