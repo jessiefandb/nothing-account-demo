@@ -47,7 +47,7 @@ scripts: '/login/index.js'
             data-pristine-required-message="{{ locales.en.customer.error.empty_error | replace: "label", locales.en.customer.login.verification_code | downcase | capitalize }}">
             <div class="visible-control content-invisible">
               <div>
-                <a data-action="{{ settings.api_host }}/auth/verification/email/send" class="as-get-verify btn-link">{{ locales.en.customer.login.confirm_email_button }}</a>
+                <button type="button" disabled data-action="{{ settings.api_host }}/auth/verification/email/send" class="as-get-verify btn btn-link">{{ locales.en.customer.login.confirm_email_button }}</button>
               </div> 
             </div>
             <label for="floatingVerificationCode">{{ locales.en.customer.login.verification_code }}</label>
@@ -110,7 +110,7 @@ scripts: '/login/index.js'
           Forgot your password? <a class="btn-link text-center w-100 border-1 as-update-link link-primary" data-link="forgot-password/" href="/forgot-password/">Click here</a>
         </p>
       </div>
-      
+
     </div>
   </section>
 </script>

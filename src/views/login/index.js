@@ -56,33 +56,45 @@ const Login = class {
     const $getCodeBtn = $verificationContent.querySelector('.as-get-verify')
     const $getCodeTips = $verificationContent.querySelector('.as-sent-tips')
 
+    this.$loginForm.email.addEventListener('input', () => {
+      if (this.$loginForm.email.value) {
+        $getCodeBtn.disabled = false
+      } else {
+        $getCodeBtn.disabled = true
+      }
+    })
+
     $verificationContent.classList.remove('d-none')
+
     $getCodeBtn && $getCodeBtn.addEventListener('click', () => {
       $getCodeTips && $getCodeTips.classList.add('d-none')
-      fetch( $getCodeBtn.dataset.action, {
-        method: "POST",
-        headers: {
-          'Content-Type': 'application/json'
-        }, 
-        body: JSON.stringify({
-          email: this.$loginForm.email.value,
-          type: 'login'
+
+      if (this.$loginForm.email.value) {
+        fetch($getCodeBtn.dataset.action, {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json'
+          }, 
+          body: JSON.stringify({
+            email: this.$loginForm.email.value,
+            type: 'login'
+          })
         })
-      })
-      .then(response => {
-        if (!response.ok) {
+        .then(response => {
+          if (!response.ok) {
+            this.form.showFormError(that.$loginForm.querySelector('.as-other-error'))
+            throw new Error('Network response was not OK')
+          }
+          return response.json()
+        })
+        .then(response => {
+          $getCodeTips && $getCodeTips.classList.remove('d-none')
+        })
+        .catch((error) => {
           this.form.showFormError(that.$loginForm.querySelector('.as-other-error'))
           throw new Error('Network response was not OK')
-        }
-        return response.json()
-      })
-      .then(response => {
-        $getCodeTips && $getCodeTips.classList.remove('d-none')
-      })
-      .catch((error) => {
-        this.form.showFormError(that.$loginForm.querySelector('.as-other-error'))
-        throw new Error('Network response was not OK')
-      })
+        })
+      }  
     })
 
   }
