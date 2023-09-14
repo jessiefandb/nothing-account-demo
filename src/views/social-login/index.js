@@ -81,19 +81,24 @@ const Social = class {
   }
   updatePage() {
     var that = this
-    if (this.$isFirstParam && this.$isFirstParam == 1) {
-      // 第一次进行第三方认证的话，去到邀请码页面
-      let params = {
-        'change': true
-      }
-      helpers.goToPage('invitation-code/', params)
+    if (that.$source && that.$source === 'store') {
+      helpers.redirectTo(that.$source, helpers.getMultipass())
     } else {
-      if (that.$source && that.$source === 'store') {
-        helpers.redirectTo(that.$source, helpers.getMultipass())
-      } else {
-        helpers.redirectTo(that.$source, helpers.getToken())
-      }
+      helpers.redirectTo(that.$source, helpers.getToken())
     }
+    // if (this.$isFirstParam && this.$isFirstParam == 1) {
+    //   // 第一次进行第三方认证的话，去到邀请码页面
+    //   let params = {
+    //     'change': true
+    //   }
+    //   helpers.goToPage('invitation-code/', params)
+    // } else {
+    //   if (that.$source && that.$source === 'store') {
+    //     helpers.redirectTo(that.$source, helpers.getMultipass())
+    //   } else {
+    //     helpers.redirectTo(that.$source, helpers.getToken())
+    //   }
+    // }
   }
 
 }
