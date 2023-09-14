@@ -63,6 +63,9 @@ const Register = class {
 
     that.$multipass && helpers.setMultipass(that.$multipass)
 
+    console.log(that.$source)
+    console.log(that.$invitationPath)
+
     if (that.$source && that.$source === 'forum' && that.$invitationPath && typeof that.$invitationPath !== 'undefined') { 
       // 来源于论坛，且有邀请码页面，则去邀请码
       helpers.goToPage(that.$invitationPath, this.$param) 
