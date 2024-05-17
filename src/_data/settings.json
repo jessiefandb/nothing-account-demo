@@ -3,6 +3,7 @@
   "api_host": "https://fstlncls.bbxlk.cc/api",
   "brand_name": "Nothing Account",
   "brand_link": "https://nothing.tech/",
+  "account_recaptcha_sitekey": "6LexIo0gAAAAAKY_t7-nBmRm1ADHkB7QjYXYyTn_",
   "theme": {
     "color": "#ffffff",
     "googlefont": "https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&amp;display=swap"
