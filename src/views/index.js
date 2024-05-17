@@ -5,6 +5,8 @@ const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 
 import GoogleRecaptcha from '@fstln/ued-utilities/google-recaptcha'
+console.log(customElements.get('google-recaptcha'))
+
 if (!customElements.get('google-recaptcha')) {
   customElements.define('google-recaptcha', GoogleRecaptcha)
 }
