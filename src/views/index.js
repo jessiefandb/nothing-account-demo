@@ -4,13 +4,6 @@ const Hogan = require('hogan.js')
 const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 
-import GoogleRecaptcha from '@fstln/ued-utilities/google-recaptcha'
-console.log(customElements.get('google-recaptcha'))
-
-if (!customElements.get('google-recaptcha')) {
-  customElements.define('google-recaptcha', GoogleRecaptcha)
-}
-
 const Login = class {
   constructor () {
     this.$loginTempWrap = document.querySelector('.as-login-template-wrap')
