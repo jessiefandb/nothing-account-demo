@@ -101,6 +101,11 @@
   resolved "https://registry.yarnpkg.com/@discoveryjs/json-ext/-/json-ext-0.5.2.tgz#8f03a22a04de437254e8ce8cc84ba39689288752"
   integrity sha512-HyYEUDeIj5rRQU2Hk5HTB2uHsbRQpF70nvMhVzi+VJR0X+xNEhjPui4/kBf3VeH/wqD28PT4sVOm8qqLjBrSZg==
 
+"@fstln/ued-utilities@^1.0.6":
+  version "1.0.6"
+  resolved "https://npm.pkg.github.com/download/@fstln/ued-utilities/1.0.6/23819b6aba9bc512b0ee5f8ba3b9d5bc01516937#23819b6aba9bc512b0ee5f8ba3b9d5bc01516937"
+  integrity sha512-LJNJ396QmnuGqS3ORQBGqMEJlGoy0PHE55bMBUp4OFGqaskhSeR8D5SESr7yWNgwF4Arxz458TdK1ckwfG23Vw==
+
 "@graphql-typed-document-node/core@^3.0.0":
   version "3.1.0"
   resolved "https://registry.yarnpkg.com/@graphql-typed-document-node/core/-/core-3.1.0.tgz#0eee6373e11418bfe0b5638f654df7a4ca6a3950"

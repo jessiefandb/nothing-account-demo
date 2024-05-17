@@ -21,7 +21,8 @@
     "hogan.js": "^3.0.2",
     "js-cookie": "^2.2.1",
     "lodash": "^4.17.20",
-    "pristinejs": "^0.1.9"
+    "pristinejs": "^0.1.9",
+    "@fstln/ued-utilities": "^1.0.6"
   },
   "devDependencies": {
     "@11ty/eleventy": "^0.11.1",
