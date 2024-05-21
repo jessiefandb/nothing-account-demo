@@ -34,7 +34,6 @@ Form.prototype = {
 
 
         if (that.recaptcha) {
-          console.log('recaptcha')
           that.recaptcha.execute(() => {
             // Google reCaptcha验证通过
             that.submitForm()
