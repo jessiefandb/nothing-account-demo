@@ -10,6 +10,8 @@ function Form ($form, options) {
   this.$error = this.$form.querySelector('.as-form-error')
   this.$tips = this.$form.querySelector('.as-form-tips')
 
+  this.recaptcha = this.$form.querySelector('google-recaptcha')
+
   this.init()
 }
 
@@ -31,47 +33,17 @@ Form.prototype = {
         if ((typeof that.options.validate === 'function') && !that.options.validate.call(that)) return false
 
 
-        // 如果有param参数则自定义param
-        if (typeof that.options.params === 'object') {
-          var param = that.options.params
-        } else {
-          var param = serialize(that.$form)
-        }
-        if (that.$form.method.toUpperCase() === 'GET') {
-          var action = that.handleAction(that.$form, that.$form.action)
-        } else {
-          var action = that.$form.action
-        }
-        var ajaxOptions = {
-          method: that.$form.method.toUpperCase(),
-          url: action,
-          param: param,
-          done:
-            function (response) {
-              (typeof that.options.done === 'function') && that.options.done.call(that, response)
-            },
-          fail:
-            function (response) {
-              (typeof that.options.fail === 'function') && that.options.fail.call(that, response)
-            },
-          always:
-            function (response) {
-              // that.unfreeze()
-            }
-        }
-        ajaxOptions.needAuthorization = that.$form.dataset.needAuthorization === 'true' ? true : false
-
-        // 运行异步函数
-        if (typeof that.options.async === 'function') {
-          that.options.async.call(that).then(() => {
-            that.freeze()
-            ajax(ajaxOptions)
-          }).catch((response) => {
-            if ((typeof that.options.catch === 'function') && !that.options.catch.call(that, response)) return false
+        if (that.recaptcha) {
+          that.recaptcha.execute(() => {
+            // Google reCaptcha验证通过
+            that.submitForm()
+            that.reCAPTCHA?.reset()
+          }, () => {
+            // // 用户关闭Google reCaptcha弹窗，允许用户继续提交表单
+            that.unfreeze()
           })
         } else {
-          that.freeze() 
-          ajax(ajaxOptions)
+          that.submitForm()
         }
         
         return false
@@ -81,6 +53,53 @@ Form.prototype = {
       })
     },
 
+  submitForm: 
+    function () {
+      var that = this;
+      // 如果有param参数则自定义param
+      if (typeof that.options.params === 'object') {
+        var param = that.options.params
+      } else {
+        var param = serialize(that.$form)
+      }
+
+      if (that.$form.method.toUpperCase() === 'GET') {
+        var action = that.handleAction(that.$form, that.$form.action)
+      } else {
+        var action = that.$form.action
+      }
+      var ajaxOptions = {
+        method: that.$form.method.toUpperCase(),
+        url: action,
+        param: param,
+        done:
+          function (response) {
+            (typeof that.options.done === 'function') && that.options.done.call(that, response)
+          },
+        fail:
+          function (response) {
+            (typeof that.options.fail === 'function') && that.options.fail.call(that, response)
+          },
+        always:
+          function (response) {
+            // that.unfreeze()
+          }
+      }
+      ajaxOptions.needAuthorization = that.$form.dataset.needAuthorization === 'true' ? true : false
+
+      // 运行异步函数
+      if (typeof that.options.async === 'function') {
+        that.options.async.call(that).then(() => {
+          that.freeze()
+          ajax(ajaxOptions)
+        }).catch((response) => {
+          if ((typeof that.options.catch === 'function') && !that.options.catch.call(that, response)) return false
+        })
+      } else {
+        that.freeze() 
+        ajax(ajaxOptions)
+      }
+    },
   handleAction: 
     function(form, action) {
       let q = []
@@ -97,7 +116,6 @@ Form.prototype = {
       }
       return `${action}?${q.join('&')}`
     },
-    
   validate:
     function (form) {
       let defaultConfig = {

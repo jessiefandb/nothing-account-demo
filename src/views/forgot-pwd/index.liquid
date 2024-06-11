@@ -15,6 +15,7 @@ scripts: '/forgot-pwd/index.js'
           <p class="mb-0">Don’t worry, happens to the best of us</p>
         </div>
         <form action="{{ settings.api_host }}/auth/pwd/forget" method="post" class="as-forgot-pwd-form mt-3" novalidate autocomplete="off">
+          <input type="hidden" name="source" class="as-source-param" value="forum">
           <div class="form-floating form-pristine">
             <input type="text" name="email" class="as-user-email form-control input-pristine" id="email" placeholder="{{ locales.en.customer.reset_password.email }}" required
             data-pristine-required-message="{{ locales.en.customer.error.empty_error | replace: "label", locales.en.customer.reset_password.email | downcase | capitalize }}">
@@ -29,6 +30,7 @@ scripts: '/forgot-pwd/index.js'
           <div class="as-not-exist-error d-none">{{ locales.en.customer.error.account_not_exist_error }}</div>
           <div class="as-invalid-error d-none">{{ locales.en.customer.error.other_error }}</div>
           <div class="as-frequent-error d-none">{{ locales.en.customer.error.too_many_requests }}</div>
+          <google-recaptcha data-sitekey="{{ settings.account_recaptcha_sitekey }}" data-container-class="as-verify-forget-recaptcha"></google-recaptcha>
           <button type="submit" class="as-submit btn btn-primary w-100 mt-5 py-2">Email me a recovery link</button>
         </form>
         <div class="mt-3 text-center">

@@ -53,6 +53,7 @@ scripts: '/login/index.js'
           </div>
           <div class="as-sent-tips mt-2 small d-none">{{ locales.en.customer.login.have_sent_email }}</div>
         </div>
+        <input type="hidden" name="source" class="as-source-param" value="forum">
         <input type="hidden" name="source" class="as-source-param">
         <input type="hidden" name="return_to" class="as-return-to-param">
         <input type="hidden" name="store" class="as-store-param">
@@ -86,6 +87,7 @@ scripts: '/login/index.js'
         <div class="mt-3">
           <p class="mb-0 small">By logging in, you agree to our <a target="_blank" rel="noopener" href="https://nothing.tech/pages/privacy-policy">Privacy Policy</a>.</p>
         </div>
+        <google-recaptcha data-sitekey="{{ settings.account_recaptcha_sitekey }}" data-container-class="as-verify-login-recaptcha"></google-recaptcha>
         <button type="submit" class="as-submit btn btn-primary w-100 mt-5 py-2">Login</button>
       </form>
       <div class="mt-3 text-center">

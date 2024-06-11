@@ -1,6 +1,10 @@
 import { Toast, Modal } from 'bootstrap/dist/js/bootstrap.esm'
 var hogan = require('hogan.js')
 var $message = document.getElementById('message-toast')
+import GoogleRecaptcha from '@fstln/ued-utilities/google-recaptcha'
+if (!customElements.get('google-recaptcha')) {
+  customElements.define('google-recaptcha', GoogleRecaptcha)
+}
 
 if ($message) {
   var toast = new Toast($message)
