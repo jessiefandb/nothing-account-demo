@@ -83,7 +83,7 @@ const Login = class {
           }, 
           body: JSON.stringify({
             email: this.$loginForm.email.value,
-            type: 'login'
+            channel: 'login'
           })
         })
         .then(response => {
