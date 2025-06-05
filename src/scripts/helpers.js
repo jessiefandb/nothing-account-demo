@@ -229,7 +229,7 @@ function getParams (param) {
 // 判断是否是白名单域名
 function isAllowed (url) {
   let link = new URL(url)
-  if (link.host.endsWith('nothing.tech') || link.host.endsWith('nothing.community') || link.host.endsWith('o2.myshopify.dev')) {
+  if (link.host.endsWith('nothing.tech') || link.host.endsWith('nothing.community') || link.host.endsWith('o2.myshopify.dev') || link.host.endsWith('lamb-exotic-friendly.ngrok-free.app')) {
     return true
   } else {
     return false
