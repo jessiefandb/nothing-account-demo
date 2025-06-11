@@ -151,13 +151,19 @@ function removeMultipass () {
 }
 
 // 重定向至callback链接
-function redirectTo ($source, $token) {
-  let url = spliceParams($source, $token)
+function redirectTo ($source, $token, $storeToken) {
+  let url = spliceParams($source, $token, $storeToken)
   window.location.href = url
 }
 
-// 拼接url
-function spliceParams ($source, $token) {
+/**
+ * 拼接url
+ * @param {string} $source 来源，如store, web3、forum
+ * @param {string} $token multipass token
+ * @param {string} $storeToken 用于用户系统验证用户是否登录的token
+ * @returns 
+ */
+function spliceParams ($source, $token, $storeToken) {
   let currentUrl = new URL(window.self.location.href)
   let redirect_to = getParams('redirect_to')
   let change = getParams('change')
@@ -184,8 +190,12 @@ function spliceParams ($source, $token) {
           } else {
             var redirectUrl = callback + "?token=" + $token
           }
-        } else { 
-          var redirectUrl = callback + "/multipass/" + $token
+        } else {
+          if ($storeToken != null) {
+            var redirectUrl = callback + "/multipass/" + $token + '?token=' + $storeToken
+          } else {
+            var redirectUrl = callback + "/multipass/" + $token
+          }
         }
       } else if (currentUrl.pathname.endsWith('/logout/')){
         var redirectUrl = callback
