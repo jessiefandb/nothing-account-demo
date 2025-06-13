@@ -52,7 +52,7 @@ document.addEventListener('click', function (event) {
   }
 })
 
-(function () {
+;(function () {
   try {
     // 参数
     const from = helpers.getParams('from')
