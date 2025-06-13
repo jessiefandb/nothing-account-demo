@@ -199,7 +199,7 @@ const Login = class {
   updatePage() {
     var that = this
     if (that.$source && that.$source === 'store') {
-      helpers.redirectTo(that.$source, helpers.getMultipass(), helpers.getToken())
+      helpers.redirectTo(that.$source, helpers.getMultipass())
     } else {
       helpers.redirectTo(that.$source, helpers.getToken())
     }
