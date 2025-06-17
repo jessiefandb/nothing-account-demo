@@ -55,20 +55,21 @@ document.addEventListener('click', function (event) {
 ;(function () {
   try {
     // 参数
-    const from = helpers.getParams('from')
-    const returnTo = helpers.getParams('return_to')
-    const urlData = new URL(returnTo)
-    const origin = `https://${urlData}`
-    const $privacyPolicies = document.querySelectorAll('.as-privacy-policy')
-    const $brandLink = document.querySelector('.as-navbar-brand')
-    if (from != null && from === 'hydrogen') {
+    const source = helpers.getParams('source');
+    const returnTo = helpers.getParams('return_to');
+    const urlData = new URL(returnTo);
+    const origin = urlData.origin;
+
+    const $privacyPolicies = document.querySelectorAll('.as-privacy-policy');
+    const $brandLink = document.querySelector('.as-navbar-brand');
+    if (source != null && source === 'store') {
       $privacyPolicies && $privacyPolicies.forEach(function (item) {
-        item.setAttribute('href', item.getAttribute('href').replace('https://nothing.tech', origin))
+        item.setAttribute('href', item.getAttribute('href').replace('https://nothing.tech', origin));
       })
   
-      $brandLink && $privacyPolicies.setAttribute('href', $privacyPolicies.getAttribute('href').replace('https://nothing.tech', origin))
+      $brandLink && $brandLink.setAttribute('href', $brandLink.getAttribute('href').replace('https://nothing.community', origin));
     }
   } catch (error) {
-    console.error(error)
+    console.error(error);
   }
 })();
