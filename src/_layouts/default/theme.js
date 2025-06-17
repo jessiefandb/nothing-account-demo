@@ -1,6 +1,7 @@
 import { Toast, Modal } from 'bootstrap/dist/js/bootstrap.esm'
 var hogan = require('hogan.js')
 var $message = document.getElementById('message-toast')
+const helpers = require('scripts/helpers.js')
 import GoogleRecaptcha from '@fstln/ued-utilities/google-recaptcha'
 if (!customElements.get('google-recaptcha')) {
   customElements.define('google-recaptcha', GoogleRecaptcha)
@@ -50,3 +51,25 @@ document.addEventListener('click', function (event) {
     event.preventDefault()
   }
 })
+
+;(function () {
+  try {
+    // 参数
+    const source = helpers.getParams('source');
+    const returnTo = helpers.getParams('return_to');
+    const urlData = new URL(returnTo);
+    const origin = urlData.origin;
+
+    const $privacyPolicies = document.querySelectorAll('.as-privacy-policy');
+    const $brandLink = document.querySelector('.as-navbar-brand');
+    if (source != null && source === 'store') {
+      $privacyPolicies && $privacyPolicies.forEach(function (item) {
+        item.setAttribute('href', item.getAttribute('href').replace('https://nothing.tech', origin));
+      })
+  
+      $brandLink && $brandLink.setAttribute('href', $brandLink.getAttribute('href').replace('https://nothing.community', origin));
+    }
+  } catch (error) {
+    console.error(error);
+  }
+})();

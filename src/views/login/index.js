@@ -35,9 +35,19 @@ const Login = class {
   }
   renderLogin() {
     document.body.classList.remove('invisible')
+    const source = helpers.getParams('source')
+    const returnTo = helpers.getParams('return_to')
+    const urlData = new URL(returnTo)
+    const origin = urlData.origin
+    let domain = 'https://nothing.tech'
+    if (source != null && source === 'store') {
+      domain = origin
+    }
     if (this.$loginTemp && this.$loginTempWrap) {
-      let html = Hogan.compile(this.$loginTemp.innerHTML)
-      this.$loginTempWrap.innerHTML = html && html.render()
+      let html = Hogan.compile(this.$loginTemp.innerHTML, {delimiters: '<% %>'})
+      this.$loginTempWrap.innerHTML = html && html.render({
+        domain
+      })
     }
     new Links()
     new Visible()
