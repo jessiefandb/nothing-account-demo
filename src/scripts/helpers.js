@@ -1,5 +1,6 @@
 // let bus = require('@assets/scripts/events.js')
 const Cookie = require('js-cookie')
+const domainConfig = require('../config/domains.js')
 /**
  * 请求头可能需要Authorization
  */
@@ -194,9 +195,9 @@ function spliceParams ($source, $token) {
       }
     } else {
       if ($token) {
-        var redirectUrl = "https://nothing.community"
+        var redirectUrl = domainConfig.nothingCommunityDomain
       } else {
-        var redirectUrl = "https://nothing.community"
+        var redirectUrl = domainConfig.nothingCommunityDomain
       }
     }
   }
@@ -229,11 +230,7 @@ function getParams (param) {
 // 判断是否是白名单域名
 function isAllowed (url) {
   let link = new URL(url)
-  if (link.host.endsWith('nothing.tech') || link.host.endsWith('nothing.community') || link.host.endsWith('o2.myshopify.dev') || link.host.endsWith('lamb-exotic-friendly.ngrok-free.app')) {
-    return true
-  } else {
-    return false
-  }
+  return domainConfig.allowedDomains.some(domain => link.host.endsWith(domain))
 }
 
 // 获取当前链接的searchParams

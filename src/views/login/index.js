@@ -4,6 +4,7 @@ const Form = require('scripts/form.js')
 const helpers = require('scripts/helpers.js')
 const Links = require('scripts/renderLinks.js')
 const Visible = require('scripts/visibleControl.js')
+const domainConfig = require('../../config/domains.js')
 
 const Login = class {
   constructor () {
@@ -37,12 +38,22 @@ const Login = class {
     document.body.classList.remove('invisible')
     const source = helpers.getParams('source')
     const returnTo = helpers.getParams('return_to')
-    const urlData = new URL(returnTo)
-    const origin = urlData.origin
-    let domain = 'https://nothing.tech'
-    if (source != null && source === 'store') {
-      domain = origin
+    
+    // 默认域名
+    let domain = domainConfig.nothingTechDomain
+    
+    // 只有当returnTo是有效URL且source为store时才进行域名替换
+    if (source === 'store' && returnTo && returnTo !== 'null' && returnTo !== 'undefined') {
+      try {
+        const urlData = new URL(returnTo)
+        const origin = urlData.origin
+        domain = origin
+      } catch (error) {
+        console.warn('Invalid returnTo URL:', returnTo, error)
+        // 使用默认域名，不做处理
+      }
     }
+    
     if (this.$loginTemp && this.$loginTempWrap) {
       let html = Hogan.compile(this.$loginTemp.innerHTML, {delimiters: '<% %>'})
       this.$loginTempWrap.innerHTML = html && html.render({

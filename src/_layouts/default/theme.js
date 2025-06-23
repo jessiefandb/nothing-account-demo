@@ -1,8 +1,9 @@
 import { Toast, Modal } from 'bootstrap/dist/js/bootstrap.esm'
 var hogan = require('hogan.js')
 var $message = document.getElementById('message-toast')
-const helpers = require('scripts/helpers.js')
+const helpers = require('../../scripts/helpers.js')
 import GoogleRecaptcha from '@fstln/ued-utilities/google-recaptcha'
+const domainConfig = require('../../config/domains.js')
 if (!customElements.get('google-recaptcha')) {
   customElements.define('google-recaptcha', GoogleRecaptcha)
 }
@@ -57,6 +58,12 @@ document.addEventListener('click', function (event) {
     // 参数
     const source = helpers.getParams('source');
     const returnTo = helpers.getParams('return_to');
+    
+    // 检查returnTo是否是有效的URL
+    if (!returnTo || returnTo === 'null' || returnTo === 'undefined') {
+      return; // 如果没有有效的returnTo参数，直接返回
+    }
+    
     const urlData = new URL(returnTo);
     const origin = urlData.origin;
 
@@ -64,10 +71,10 @@ document.addEventListener('click', function (event) {
     const $brandLink = document.querySelector('.as-navbar-brand');
     if (source != null && source === 'store') {
       $privacyPolicies && $privacyPolicies.forEach(function (item) {
-        item.setAttribute('href', item.getAttribute('href').replace('https://nothing.tech', origin));
+        item.setAttribute('href', item.getAttribute('href').replace(domainConfig.nothingTechDomain, origin));
       })
   
-      $brandLink && $brandLink.setAttribute('href', $brandLink.getAttribute('href').replace('https://nothing.community', origin));
+      $brandLink && $brandLink.setAttribute('href', $brandLink.getAttribute('href').replace(domainConfig.nothingCommunityDomain, origin));
     }
   } catch (error) {
     console.error(error);

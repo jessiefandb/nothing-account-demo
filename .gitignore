@@ -15,3 +15,6 @@ src/pages/demo
 yarn-error.log
 relx-shopify
 *.LICENSE.txt
+
+# 环境变量文件
+.env

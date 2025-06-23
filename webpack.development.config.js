@@ -4,6 +4,7 @@ const glob = require('glob')
 const webpack = require('webpack')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const __ = require('lodash')
+require('dotenv').config()
 
 // 将所有入口文件自动整理成 [路径名：文件路径] 键值对
 function getEntry () {
@@ -218,6 +219,16 @@ module.exports = function (env, argv) {
         //   name = name.replace('.css','.css.liquid')
         //   return name
         // }
+      }),
+      // 注入环境变量到前端代码
+      new webpack.DefinePlugin({
+        'process.env.ALLOWED_DOMAINS': JSON.stringify(process.env.ALLOWED_DOMAINS),
+        'process.env.NOTHING_TECH_DOMAIN': JSON.stringify(process.env.NOTHING_TECH_DOMAIN),
+        'process.env.NOTHING_COMMUNITY_DOMAIN': JSON.stringify(process.env.NOTHING_COMMUNITY_DOMAIN),
+        'process.env.API_HOST': JSON.stringify(process.env.API_HOST),
+        'process.env.BRAND_NAME': JSON.stringify(process.env.BRAND_NAME),
+        'process.env.BRAND_LINK': JSON.stringify(process.env.BRAND_LINK),
+        'process.env.RECAPTCHA_SITEKEY': JSON.stringify(process.env.RECAPTCHA_SITEKEY)
       })
     ],
 

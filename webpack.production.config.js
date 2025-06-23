@@ -190,6 +190,16 @@ module.exports = function (env, argv) {
       new MiniCssExtractPlugin({
         // Name of the result file. May contain [name], [id] and [contenthash]
         filename: '[name].css'
+      }),
+      // 注入环境变量到前端代码
+      new webpack.DefinePlugin({
+        'process.env.ALLOWED_DOMAINS': JSON.stringify(process.env.ALLOWED_DOMAINS),
+        'process.env.NOTHING_TECH_DOMAIN': JSON.stringify(process.env.NOTHING_TECH_DOMAIN),
+        'process.env.NOTHING_COMMUNITY_DOMAIN': JSON.stringify(process.env.NOTHING_COMMUNITY_DOMAIN),
+        'process.env.API_HOST': JSON.stringify(process.env.API_HOST),
+        'process.env.BRAND_NAME': JSON.stringify(process.env.BRAND_NAME),
+        'process.env.BRAND_LINK': JSON.stringify(process.env.BRAND_LINK),
+        'process.env.RECAPTCHA_SITEKEY': JSON.stringify(process.env.RECAPTCHA_SITEKEY)
       })
 
     ],
